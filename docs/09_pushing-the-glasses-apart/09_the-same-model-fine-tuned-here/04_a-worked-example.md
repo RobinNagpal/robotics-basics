@@ -109,4 +109,4 @@ still often comes down on a glass instead of behind one. The refusal, the
 topple limit, the destinations and the loop stay where they were. They were
 never the model's job.
 
-← [How it works](03_how-it-works.md) · [What it needs](05_what-it-needs.md) →
+← [How it works](03_how-it-works.md) · [How it compares](06_how-it-compares.md) →

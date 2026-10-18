@@ -5,7 +5,7 @@
 > written for this cell and trained here. There are five copies of it, and no
 > weights are downloaded from anybody. A second way, TD-MPC2, is described but
 > **not built**, so no number on these pages belongs to it. [What it
-> needs](05_what-it-needs.md) lists the libraries and their licences.
+> needs](02_the-code.md#4-what-it-needs) lists the libraries and their licences.
 > **What it does** — it learns what a push does. Then it tries many candidate
 > pushes against that learned model, not against the table, and makes only the
 > best one. The model takes the table and one push, and it answers with the
@@ -17,7 +17,7 @@
 > the examiner, which turns it into a path for the jaw.
 > **What it costs** — pushes recorded in the simulator, which nobody has to
 > label. Training takes about half an hour on a laptop processor. [What it
-> needs](05_what-it-needs.md) gives the full bill.
+> needs](02_the-code.md#4-what-it-needs) gives the full bill.
 
 > **The cell is described once, in [the cell](../../08_seeing-the-glasses/01_the-cell.md)**.
 > That page shows the layout, the two camera positions, all four sensors, and
@@ -65,7 +65,45 @@ the shared rule for refusing a glass.
 
 ![The eleven steps of the world-model solution: collect pushes, train five copies of a network, then search for the best push before every push the arm makes.](../../images/pushing-the-glasses-apart/a-world-model-then-plan-with-it/worldmodel-flow-what-it-does.png)
 
-Each numbered box is explained, one by one, on [the summary of this solution](../03_the-seven-solutions/05_a-world-model-then-plan-with-it.md).
+The picture gives each step a short heading and a number. The steps are in
+three groups. Collecting the pushes and fitting the network each happen once.
+Planning happens before every push the arm makes.
+
+1. **Round one: random pushes.** 7,686 pushes are made at random on 4,000
+   tables. Each one is real: look, push, look again. Nobody can say in advance
+   what a push will do, because the friction is not measured anywhere.
+2. **Round two: pushes the planner picks.** 7,693 more pushes are made on 5,000
+   new tables. The planner, using the round-one model, picks most of them. It
+   finds the pushes the model is wrong about in its own favour, so these fill
+   exactly those gaps.
+3. **Nobody labels the pushes.** The answer to each example is what the second
+   look found. So the model learns what the camera will report.
+4. **Train five copies of one small network.** Each copy starts from its own
+   random weights and learns from all 15,379 pushes. It takes in 34 numbers:
+   the glasses as the camera measured them, and the push. It gives back 14: how
+   far each glass moved, whether anything toppled, and whether the jaw was
+   blocked on the way down.
+5. **Draw candidate pushes.** For each crowded glass, candidates differ in the
+   jaw's heading, where it meets the glass, and how far it travels.
+6. **Put every candidate to all five copies.** Asking the model is only
+   arithmetic, so a wide search costs nothing on the real table.
+7. **Drop candidates that might topple a glass.** A candidate is dropped if
+   any copy gives it more than a 1% chance of toppling something. The check is
+   also made on four copies of the table moved by about the camera's error.
+8. **Drop candidates that break the map.** A candidate is dropped if a glass
+   would land outside the zone, or the jaw would leave the arm's reach. This
+   is written-down arithmetic. The model was never shown it.
+9. **Score the survivors.** Each is scored on the table the model predicts:
+   the clear room still missing, plus a small cost for each millimetre pushed.
+10. **Refine the good ones, in rounds.** The first round draws 600 candidates.
+    Each of three more rounds draws 300 around the best 30 so far. That is about
+    1,500 candidates for each crowded glass. The dashed arrow is this loop.
+11. **Make the one best push, then look again.** Only the best push over all
+    crowded glasses is made. Then the arm looks again and the search starts
+    afresh, so the model's mistakes are measured away.
+
+No step holds a friction value or a tipping rule. What a push does is learned
+from the recorded pushes. What counts as a good table is plain arithmetic.
 
 ![Five networks fitted on the same data from different random starts agree where the training data covered that kind of push and diverge where it did not, which is a measure of ignorance that costs almost nothing — and where the data was thin in a way none of them noticed, all five agree and are wrong together.](../../images/pushing-the-glasses-apart/a-world-model-then-plan-with-it/worldmodel-flow-the-five-copies.png)
 

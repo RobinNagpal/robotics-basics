@@ -91,7 +91,7 @@ weight sits under the glass. A ranker is not asked about those quantities.
 [Solution 4](../07_a-world-model-then-plan-with-it/01_what-it-is.md) fits a
 model of exactly them.
 
-This example showed what the model gets to choose from. The next page, [what it
-needs](05_what-it-needs.md), lists what the solution costs to run.
+This example showed what the model gets to choose from. The next page, [how it
+compares](06_how-it-compares.md), judges the solution.
 
-← [How it works](03_how-it-works.md) · [What it needs](05_what-it-needs.md) →
+← [How it works](03_how-it-works.md) · [How it compares](06_how-it-compares.md) →

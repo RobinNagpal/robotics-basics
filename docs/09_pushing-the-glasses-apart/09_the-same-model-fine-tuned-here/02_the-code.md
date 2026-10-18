@@ -9,6 +9,7 @@ hands back to the rest of the cell. It follows [what it is](01_what-it-is.md).
 1. [The code that does the work](#1-the-code-that-does-the-work)
 2. [The pushes are what this contributes](#2-the-pushes-are-what-this-contributes)
 3. [How the concepts fit together](#3-how-the-concepts-fit-together)
+4. [What it needs](#4-what-it-needs)
 
 ## 1. The code that does the work
 
@@ -159,6 +160,39 @@ will see. It also puts the actions on this cell's scale. It does not add
 anything the model has no input for, or anything the teacher never did.
 [What fine-tuning closes, and what it cannot
 touch](03_how-it-works.md#5-what-fine-tuning-closes-and-what-it-cannot-touch)
-takes these gains and limits one at a time.
+takes these gains and limits one at a time. The next section lists what these
+five steps need.
+
+## 4. What it needs
+
+The steps above need LeRobot, under Apache-2.0, and PyTorch. The library
+downloads the SmolVLA weights by itself, so they are not committed with the
+code. Read the terms on the weights, not only on the library. A file trained
+from those weights keeps their terms.
+
+It needs the same two examiner parts as solution 3. One is the view from
+straight above, in
+[`bench/top_view.py`](https://github.com/RobinNagpal/robotics-basics/blob/main/code/src/09_pushing-the-glasses-apart/bench/top_view.py).
+The other is `Bench.follow()`, which carries out a chunk of waypoints. It needs solution
+2 as the teacher, and simulator time to record its pushes. It also needs the
+held-out tables, to check that the policy learned pushing and not the tables.
+
+It needs no rented hardware. The training ran on this Apple Silicon Mac, with no
+NVIDIA card, through Metal. It held 1.02 GiB of memory. [Low-rank
+adaptation](03_how-it-works.md#2-low-rank-adaptation--a-small-correction-instead-of-a-large-change)
+explains why so little.
+
+Time is what it lacks. The thousand steps took 47 minutes, about three seconds a
+step.
+[`correction/training.json`](https://github.com/RobinNagpal/robotics-basics/blob/main/code/src/09_pushing-the-glasses-apart/06-smolvla-fine-tuned/correction/training.json)
+records this. LeRobot's own recipe is twenty thousand steps at a batch of
+sixty-four. This run was a thousand steps at a batch of four. That is **about
+one part in three hundred of the recipe's compute**. Every number this solution
+reports carries that limit. Renting would buy time, not memory. A weekend of a
+small accelerator costs about a hundred dollars.
+
+Once trained, the correction must stay in step with the cell. Change the camera,
+the top view, the glass shapes or the teacher, and it is out of date. No test of
+the code will notice.
 
 ← [What it is](01_what-it-is.md) · [How it works](03_how-it-works.md) →

@@ -20,7 +20,7 @@
 > push, and the examiner turns it into jaw movements. Then it looks again.
 > **What it costs.** It costs nothing you have to buy: no data, no training and
 > no rented hardware. Its only cost is arm time, which
-> [what it needs](05_what-it-needs.md) explains.
+> [what it needs](02_the-code.md#4-what-it-needs) explains.
 
 > **The cell is described once, in [the cell](../../08_seeing-the-glasses/01_the-cell.md).**
 > That page covers the layout, the two camera positions, the four sensors and

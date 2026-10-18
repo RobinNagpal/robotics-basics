@@ -2,13 +2,14 @@
 
 This page judges this solution. It says where the solution is strong and where
 it breaks, names the general ideas behind it, and places it beside the other
-six.
+six. Last, it says when to choose it.
 
 ## Contents
 
 1. [Where it is strong and where it breaks](#1-where-it-is-strong-and-where-it-breaks)
 2. [The general ideas behind this](#2-the-general-ideas-behind-this)
 3. [Where it sits among the others](#3-where-it-sits-among-the-others)
+4. [When to choose it](#4-when-to-choose-it)
 
 ## 1. Where it is strong and where it breaks
 
@@ -52,7 +53,7 @@ keep](03_how-it-works.md#3-choosing-which-demonstrations-to-keep-and-the-bias-it
 explains it.
 
 **It needed extra work from the examiner.** [What it
-needs](05_what-it-needs.md) describes the two parts that had to be built. Two
+needs](02_the-code.md#4-what-it-needs) describes the two parts that had to be built. Two
 small costs also come on every push. The glass and the aim must be read off the
 waypoints afterwards. And every chunk must be pulled inside the jaw's reach,
 and the pulls counted.
@@ -172,71 +173,43 @@ solutions](../03_the-seven-solutions/01_how-the-six-compare.md) form a ladder,
 ordered by how much of each one was trained in this cell. This solution is the
 first where everything was trained here.
 
-Against [one fixed nudge](../04_one-fixed-nudge/01_what-it-is.md), the question
-is whether any learning beats a fixed rule. Every learned solution must pass
-that test.
-
 Against [geometry generates, a model
 ranks](../05_geometry-generates-a-model-ranks/01_what-it-is.md), the student
 meets its teacher. This is the most useful pair for this solution. The gap
 does not say which method is better. It says whether a good push can be learned
-from a picture. A student close to its teacher would mean yes. A student far
-behind means no, at least for this kind of policy.
-
-This student is far behind. The table below gives the median of three seeds,
-with the range in brackets, on the 50 test tables. Read each row as one
-measure, with the student on the left and the teacher on the right.
-
-| | ACT (this solution) | Teacher |
-|---|---|---|
-| Tables done | 2 (1–3) | 14 |
-| Tables wrong | 11 (7–13) | 1 |
-| Glasses racked | 63 (51–64) | 107 |
-| Glasses toppled | 12 (7–13) | 1 |
-| Pushes spent | 438 (414–497) | 182 |
-| Thinking per push | 11 ms | 102 ms |
-
-The student clears far fewer tables and topples far more glasses. Most of its
-pushes are stopped on the way down, for the reason [the worked
-example](04_a-worked-example.md#2-a-worked-example) gives. It is faster to
-think, but the arm, not the thinking, sets the pace. A variant told where the
-glasses are scored about the same, as [telling the policy where the glasses
+from a picture. This student is far behind: 63 glasses racked against 107.
+Most of its pushes are stopped on the way down, for the reason [the worked
+example](04_a-worked-example.md#2-a-worked-example) gives. A variant told where
+the glasses are scored about the same, as [telling the policy where the glasses
 are](04_a-worked-example.md#5-telling-the-policy-where-the-glasses-are) shows.
-[The results](../11_the-results.md#2-the-results) compare the six measured so
-far.
+[The results](../11_the-results.md#2-the-results) give every column.
 
 Against [a world model, then plan with
 it](../07_a-world-model-then-plan-with-it/01_what-it-is.md), the question is
-whether to plan with a model or learn the push directly. That solution learns
-how the world changes. It tries many pushes in its model before acting, so
-**it can find a push nobody ever showed it.** This solution cannot. But the
-world model costs much more on every push. And it needs a model of the world
-good enough to plan with, which is harder to learn than a mapping. So this
-solution is cheap but limited by its teacher. That one is costly but limited
-only by its own model.
-
-Against [SmolVLA as it downloads](../08_a-foundation-model-as-it-downloads/01_what-it-is.md),
-the question is training here against borrowing a large model. SmolVLA brings
-much experience of robots in general, but none of this cell. This solution
-brings the opposite: a small network that knows only this cell.
+whether to plan with a model or learn the push directly. That solution tries
+many pushes in its model before acting. So **it can find a push nobody ever
+showed it.** This solution cannot. But the world model costs much more on every
+push. So this solution is cheap but limited by its teacher. That one is costly
+but limited only by its own model.
 
 Against [SmolVLA fine-tuned](../09_the-same-model-fine-tuned-here/01_what-it-is.md),
-the question is where training starts. That solution uses this same method,
-copying examples made here. But it starts from SmolVLA's borrowed weights, not
-from random numbers. So the pair separates what the examples are worth from
-what the pretraining is worth.
+the question is where training starts. That solution copies the same examples.
+But it starts from SmolVLA's borrowed weights, not from random numbers. So the
+pair separates what the examples are worth from what the pretraining is worth.
 
-The seventh solution, Evo-1, is a newer and larger borrowed model. It was
-fitted three times, the same way as SmolVLA fine-tuned, and did not learn the
-task. So it has no score. [A newer, larger model fine-tuned
-here](../10_a-newer-larger-model-fine-tuned-here/01_what-it-is.md) explains why.
+These comparisons lead to one practical question. The next section says when to
+choose this method.
 
-On the ladder, this solution is the first rung where all the learning happens
-here, from nothing, on free examples. It is the cheapest real attempt at
-learning this task in the book. Its limits are also the easiest to state in
-advance.
+## 4. When to choose it
+
+The comparisons above make the advice short. Choose it when a good teacher
+already exists, and you only want a faster copy of it. Do not choose it to beat
+the teacher. For that you need a method that compares outcomes, such as the
+world model. When several good pushes exist for one table, copying them all
+returns something in between. Four times the examples did not fix this. [Mode
+averaging](#mode-averaging-under-a-single-answer-loss) explains the fix.
 
 The next page answers common questions about this solution, each with a link to
 the full explanation.
 
-← [What it needs](05_what-it-needs.md) · [Questions and answers](07_questions-and-answers.md) →
+← [A worked example](04_a-worked-example.md) · [Questions and answers](07_questions-and-answers.md) →

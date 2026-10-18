@@ -155,7 +155,7 @@ Any solution that fails because its model of pushing was wrong fails on a
 claim this one never makes.
 
 The price is more pushes, and so more arm time.
-[What it needs](05_what-it-needs.md) counts that cost. The other six solutions
+[What it needs](02_the-code.md#4-what-it-needs) counts that cost. The other six solutions
 each pay for a way to need fewer pushes. Solution 4 learns what a push does and
 plans with it. Solutions 3, 6 and 7 learn a policy from many pushes. Solution 2
 ranks many possible pushes and picks the best one. **The comparison between

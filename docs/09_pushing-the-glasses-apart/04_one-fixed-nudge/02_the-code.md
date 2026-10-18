@@ -9,6 +9,7 @@ hands back to the rest of the cell. It follows [what it is](01_what-it-is.md).
 1. [The code at the heart of it](#1-the-code-at-the-heart-of-it)
 2. [The pushes are what this contributes](#2-the-pushes-are-what-this-contributes)
 3. [How the concepts fit together](#3-how-the-concepts-fit-together)
+4. [What it needs](#4-what-it-needs)
 
 ## 1. The code at the heart of it
 
@@ -206,6 +207,23 @@ As a loop, it is:
 
 The loop ends when no glass is short of room, when the push budget is used up,
 or when every glass left has been refused. [How it works](03_how-it-works.md)
-explains each of these steps in turn.
+explains each of these steps in turn. The next section lists what this loop
+needs to run, because the list is short.
+
+## 4. What it needs
+
+The loop above reads only what `look()` measures. For each glass, that is the
+position, the widest width, the foot width and the height. From the force report
+it reads one thing: whether the jaw touched anything. It also uses the gripper's
+fixed sizes, such as the 76 mm of clear room. None of these is tuned. Its one
+constant of its own is the gain. [The convergence
+argument](03_how-it-works.md#3-why-the-push-is-a-fraction-of-the-shortfall-rather-than-all-of-it)
+sets it, and then it is frozen.
+
+The whole decision is a few hundred sums. So it needs no rented compute. On the
+examiner's compute column, it is the zero the others are read against. Its one
+real cost is arm time. A small gain means more pushes for the same gap. So it may
+use four pushes where a method that predicts uses one. More pushes mean more
+travel, and travel is when a glass can be knocked.
 
 ← [What it is](01_what-it-is.md) · [How it works](03_how-it-works.md) →

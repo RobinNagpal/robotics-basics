@@ -65,8 +65,8 @@ export const PARTS: Part[] = [
     title: 'Robotics by Example',
     shortTitle: 'By Example',
     blurb:
-      'Two problems from one work cell, each followed the whole way down. Instead of explaining a method and then showing a use for it, these books start with a table, a camera and a job to do, build six quite different answers to the same job, and measure all six against one another with the same examiner. The first book is about seeing, and the second is about moving.',
-    books: ['seeing-the-glasses', 'pushing-the-glasses-apart'],
+      'Three problems from one work cell, each followed the whole way down. Instead of explaining a method and then showing a use for it, these books start with a table, a camera and a job to do, build six quite different answers to the same job, and measure all six against one another with the same examiner. The first book is about seeing, the second is about moving, and the third removes the help the second was given.',
+    books: ['seeing-the-glasses', 'pushing-the-glasses-apart', 'clearing-the-table'],
   },
 ];
 
@@ -126,6 +126,14 @@ export const BOOK_INFO: Record<string, BookInfo> = {
     description:
       'The glasses stand too close together for the gripper to reach between them, so the arm has to drag them apart without knocking any of them over. This book answers that six ways, from a single fixed nudge with nothing learned at all, through a model that ranks pushes the geometry proposed, to a borrowed robot foundation model fine-tuned on this cell. All six are built and scored by one examiner, and the result is worth the reading: nothing learned beats the written rule here, the one learned method that wins is the one that learned the quantity the geometry gets wrong, and every method that learns something topples at least one glass where the geometry topples none.',
     accent: 'slate',
+  },
+  'clearing-the-table': {
+    title: 'Clearing the Table',
+    shortTitle: 'Clearing',
+    subtitle: 'The same pushing problem, with nobody helping the arm',
+    description:
+      'The task of the pushing book with two helps removed. The camera above the table is gone, so the arm carries its own camera and has to travel to see. Nothing counts its pushes or tells it when to stop, so it must say itself when the table is done. The same six answers are run again, with fifteen arm minutes for a queue of fifty tables. This book covers only what changed: why looking became most of the work, why every learned answer at first broke glasses or froze, the shared arithmetic that made them safe, and how a learned world model came to lead.',
+    accent: 'gold',
   },
   'neural-networks': {
     title: 'Neural Networks and AI Models',
@@ -219,4 +227,5 @@ export const CHAPTER_TITLES: Record<string, string> = {
   'the-same-model-fine-tuned-here': 'Solution 6: The Same Model, Fine-Tuned Here',
   'a-newer-larger-model-fine-tuned-here': 'Solution 7: A Newer, Larger Model, Fine-Tuned Here',
   'the-seven-solutions': 'The Seven Solutions',
+  'what-every-solution-had-to-add': 'What Every Solution Had to Add',
 };

@@ -7,7 +7,7 @@ answer costs one wasted push and nothing worse.
 
 This is solution 2 of [the six](../../../../docs/09_pushing-the-glasses-apart/03_the-seven-solutions/01_how-the-six-compare.md),
 specified by [geometry generates, a model
-ranks](../../../../docs/09_pushing-the-glasses-apart/03_the-seven-solutions/03_geometry-generates-a-model-ranks.md). Read that
+ranks](../../../../docs/09_pushing-the-glasses-apart/05_geometry-generates-a-model-ranks/01_what-it-is.md). Read that
 for the reasoning; this file is what was built, how to run it, and what it
 measured.
 

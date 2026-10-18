@@ -2,13 +2,14 @@
 
 This page judges this solution. It says where the solution is strong and where
 it breaks. It names the older ideas behind it. Then it places it beside the
-other six.
+other six, and says when to choose it.
 
 ## Contents
 
 1. [Where it is strong and where it breaks](#1-where-it-is-strong-and-where-it-breaks)
 2. [The general ideas behind this](#2-the-general-ideas-behind-this)
 3. [Where it sits among the others](#3-where-it-sits-among-the-others)
+4. [When to choose it](#4-when-to-choose-it)
 
 ## 1. Where it is strong and where it breaks
 
@@ -210,48 +211,22 @@ the other six solutions.
 The last section named the ideas inside the method. This section compares it
 with the other six. [The overview of the
 solutions](../03_the-seven-solutions/01_how-the-six-compare.md) states the question it
-answers: **does any learning beat a fixed nudge?** [What it
-is](01_what-it-is.md#1-introduction) says why a solution that cannot beat it has
-earned nothing. The scores are in [the results](../11_the-results.md#2-the-results).
+answers: **does any learning beat a fixed nudge?** The scores are in [the
+results](../11_the-results.md#2-the-results). Two comparisons belong to this
+chapter.
 
 **Against [solution 2](../05_geometry-generates-a-model-ranks/01_what-it-is.md),**
 the difference is a search and a ranker. Solution 2 uses the same input, room
-test and tipping rule. Then geometry makes many possible pushes for each
-crowded glass, and a model ranks them. Because it can choose its direction, it
-avoids two of this solution's main weaknesses. Its scored pushes are also
-examples that other solutions can learn from. So it teaches solutions 3 and 6,
-and this solution teaches nobody.
-
-**Against [solution 3](../06_imitation-from-demonstrations/01_what-it-is.md),**
-the difference is everything that is fitted. Solution 3 learns from solution
-2's examples, and outputs a chunk of waypoints instead of a push. The examples
-are free, so it pays for training runs on this laptop. If it does not clear
-more tables than a fixed nudge, that training bought nothing.
+test and tipping rule. Then it makes many pushes for each crowded glass, and a
+model ranks them. It can choose its direction, so it avoids two of this
+solution's main weaknesses. Its scored pushes also teach solutions 3 and 6.
+This solution teaches nobody.
 
 **Against [solution 4](../07_a-world-model-then-plan-with-it/01_what-it-is.md),**
-the comparison is the sharpest. Solution 4 learns a model of what a push does,
-and plans with it while it runs. It buys exactly the prediction this solution
-refuses to make. It pays twice: once for training data, and once for planning
-time on every push. So this pair asks the question directly: **is a prediction
-worth more than a repeat?**
-
-**Against [solution 5](../08_a-foundation-model-as-it-downloads/01_what-it-is.md),**
-the link is that both fit nothing in this cell. This one has one argued
-constant. Solution 5 uses a large model trained somewhere else.
-**Against [solution
-6](../09_the-same-model-fine-tuned-here/01_what-it-is.md),** which is that same
-model trained further here, the fixed nudge is the floor. Both solutions 5 and 6
-must clear it before the difference between them matters.
-**Against [solution
-7](../10_a-newer-larger-model-fine-tuned-here/01_what-it-is.md),** which swaps in a
-newer and larger borrowed model, the fixed nudge is the same floor. Its three
-fits did not learn the task, so its scoring run was stopped.
-
-So think of this method as **the first thing to build and the last thing to
-ship**. Build it first. It is the cheapest way to get a real push against a
-real glass. Everything after it needs the same contact steps and the same
-refusals. Do not ship it, because of the weaknesses in [where it is strong and
-where it breaks](#1-where-it-is-strong-and-where-it-breaks).
+the comparison is the sharpest. Solution 4 learns what a push does, and plans
+with it. It buys exactly the prediction this solution refuses to make. It pays
+twice: once for training data, and once for planning time on every push. So
+this pair asks: **is a prediction worth more than a repeat?**
 
 Also read it the other way round, as the book on telling the glasses apart
 reads [its own written
@@ -264,4 +239,17 @@ answer. Each of the other six needs fewer of these promises. So if a fixed
 nudge looks good to you, that says how generous this book's promises are. The
 value of the other six is what they do when those promises fail.
 
-← [What it needs](05_what-it-needs.md) · [Questions and answers](07_questions-and-answers.md) →
+Those comparisons lead to one practical question. The next section says when
+to choose this solution.
+
+## 4. When to choose it
+
+The comparisons above make this the first thing to build and the last thing to
+ship. Build it first. It is the cheapest way to get a real push on a real glass.
+Everything after it needs the same contact steps and the same refusals. It also
+sets the score that every other solution must beat. If a model cannot beat this
+fixed nudge, the model adds nothing. Do not ship it, because of the weaknesses
+in [where it is strong and where it
+breaks](#1-where-it-is-strong-and-where-it-breaks).
+
+← [A worked example](04_a-worked-example.md) · [Questions and answers](07_questions-and-answers.md) →

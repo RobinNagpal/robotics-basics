@@ -68,17 +68,17 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 # Read out of the code and out of the folders' own result files. The comment
 # after each one says where it came from, so a reader can check it in one step.
 
-# 04-a-world-model/README.md, "Training data" and "What it costs".
-ROUND_ONE_PUSHES = "24,759"
+# The project's 04-a-world-model/README.md (robot-arm-projects,
+# v5-pick-glasses/03-push-glasses-apart/), "Training data" and its make targets.
+# This repository's copy of that README still has the older counts.
+ROUND_ONE_PUSHES = "7,686"
 ROUND_ONE_TABLES = "4,000"
-ROUND_TWO_PUSHES = "13,253"
+ROUND_TWO_PUSHES = "7,693"
 ROUND_TWO_TABLES = "5,000"
-ALL_PUSHES = "38,012"
-TRAIN_MINUTES = 31
+ALL_PUSHES = "15,379"
+TRAIN_MINUTES = 5
 INPUTS = 34                 # features.INPUTS, quoted in that README
 OUTPUTS = 14                # features.OUTPUTS, quoted in the same place
-TUNING_TABLES = 100         # the tuning tables one glass went over on
-TUNING_TOPPLED = 1
 
 # 04-a-world-model/model.py and plan.py.
 COPIES = 5                  # model.ENSEMBLE
@@ -558,8 +558,8 @@ def worldmodel_the_five_copies() -> None:
     y = sheet.box(
         50.0, y - 1.6, 84.0,
         "Where the training data is thin in a way the copies did not notice, all five agree and are wrong together.\n"
-        f"On the {TUNING_TABLES} tuning tables {TUNING_TOPPLED} glass went over, and the record says the model had rated as safe every topple\n"
-        "it missed: the jaw met a stemmed glass's stem under the bowl and lifted it over, the jaw's body clipped a\n"
+        "On the tuning tables, the record says the model had rated as safe every topple it missed:\n"
+        "the jaw met a stemmed glass's stem under the bowl and lifted it over, the jaw's body clipped a\n"
         "neighbour behind, and a tapered glass tipped on its own.",
         edge=WARN, face=_tint(WARN, 0.88), lw=1.8,
     )

@@ -2,13 +2,14 @@
 
 This page judges this solution. It says where the solution is strong and where
 it breaks. It names the general ideas behind it. Then it places it beside the
-other solutions.
+other solutions, and says when to choose it.
 
 ## Contents
 
 1. [Where it is strong and where it breaks](#1-where-it-is-strong-and-where-it-breaks)
 2. [The general ideas behind this](#2-the-general-ideas-behind-this)
 3. [Where it sits among the others](#3-where-it-sits-among-the-others)
+4. [When to choose it](#4-when-to-choose-it)
 
 ## 1. Where it is strong and where it breaks
 
@@ -122,7 +123,7 @@ book does not try it. The mistake to avoid is to blame the method when you have
 really measured the gap. This chapter and the next are written as a pair to
 prevent that mistake.
 
-These are the ideas behind the solution. The last section places it among the
+These are the ideas behind the solution. The next section places it among the
 other solutions.
 
 ## 3. Where it sits among the others
@@ -145,34 +146,27 @@ with this cell's own pushes added on top. [Solution
 7](../10_a-newer-larger-model-fine-tuned-here/01_what-it-is.md) adds this cell's pushes to a newer
 and larger borrowed model.
 
-Read in that order, [the seven
-solutions](../03_the-seven-solutions/01_how-the-six-compare.md) show what each
-kind of fitting gives. This one is the borrowed end of the line, and it racks
-the fewest glasses of the six measured so far. It racked 48 of 251 glasses and finished 1 table. The
-arithmetic of solution 1 racked 107 and finished 14 tables. **The 48 it racked
-are exactly the 48 glasses that had room before anything was pushed.** Racking
-a glass gives its neighbours more room. So a solution that freed any glass would
-rack more than 48. This one frees none.
+This one is the borrowed end of the line, and it racks the fewest glasses.
+**The 48 it racked are exactly the 48 glasses that had room before anything was
+pushed.** Racking a glass gives its neighbours more room. So a solution that
+freed any glass would rack more than 48. This one frees none.
 
-One comparison is sharper than the rest, so read this chapter and the next
-together. **Solution 6 is this same model, with the same weights and the same
-examiner.** It only adds more training on this cell's own pushes. The input, the output, the marking, the scale and the topple rule are
-all the same. Only the training changes. So the gap between their scores
-measures what the training gave, and nothing else. No other pair in this book is
-that clean.
+One comparison is sharper than the rest. **Solution 6 is this same model, with
+the same weights and the same examiner.** Only the training changes. So the gap
+between their scores measures what the training gave, and nothing else. No
+other pair in this book is that clean. [Solution 6's comparison
+page](../09_the-same-model-fine-tuned-here/06_how-it-compares.md) reads the gap.
 
-The gap is not a simple improvement. Training raises the glasses racked from 48
-to 56. It also raises the glasses toppled from 12 to 40, and the tables marked
-*wrong* from 9 to 36. These are medians over three runs. So training gave a
-model that reaches the table, but it hits the glasses hard enough to knock them
-over. [Solution 6's comparison
-page](../09_the-same-model-fine-tuned-here/06_how-it-compares.md) explains
-this result in full.
+That pair leads to one practical question. The next section says when to choose
+this solution.
 
-This is also why the solution was worth building, even though it was expected
-to do badly. A baseline is useful when it isolates one change cleanly. This one
-isolates fine-tuning exactly. If it had scored well, solution 6 would have little
-room to show anything. So a poor score here is not a disappointment. It is the
-measurement working.
+## 4. When to choose it
 
-← [What it needs](05_what-it-needs.md) · [Questions and answers](07_questions-and-answers.md) →
+The pair above is why this solution was worth building, though it was expected
+to do badly. Try it first, and expect to replace it. It is the cheapest way to
+learn whether the task needs any training at all. It can be good enough when the
+task looks like the model's own training data. Do not choose it when the scene
+is very different, as it is here. Its poor score is still useful. It isolates
+fine-tuning exactly, so solution 6 has a clean starting point.
+
+← [A worked example](04_a-worked-example.md) · [Questions and answers](07_questions-and-answers.md) →

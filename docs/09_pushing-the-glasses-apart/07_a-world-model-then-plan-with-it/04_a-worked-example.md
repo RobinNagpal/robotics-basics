@@ -113,4 +113,4 @@ This page followed single tables. [Where it sits among the other
 five](06_how-it-compares.md#3-where-it-sits-among-the-others) gives the
 score over all 50 tables.
 
-← [How it works](03_how-it-works.md) · [What it needs](05_what-it-needs.md) →
+← [How it works](03_how-it-works.md) · [How it compares](06_how-it-compares.md) →

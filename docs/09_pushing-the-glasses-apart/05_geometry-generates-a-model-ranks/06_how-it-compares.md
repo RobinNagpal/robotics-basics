@@ -2,13 +2,14 @@
 
 This page judges this solution. It says where the solution is strong and where
 it breaks. It names the general ideas behind it. Then it places it beside the
-other six solutions.
+other six solutions, and says when to choose it.
 
 ## Contents
 
 1. [Where it is strong and where it breaks](#1-where-it-is-strong-and-where-it-breaks)
 2. [The general ideas behind this](#2-the-general-ideas-behind-this)
 3. [Where it sits among the others](#3-where-it-sits-among-the-others)
+4. [When to choose it](#4-when-to-choose-it)
 
 ## 1. Where it is strong and where it breaks
 
@@ -209,46 +210,39 @@ form a ladder, ordered by how much of each solution is fitted here. This one is
 on the lowest step that fits anything at all.
 
 Against [solution 1](../04_one-fixed-nudge/01_what-it-is.md), the question is
-whether choosing is worth anything. Solution 1 pushes a glass straight away
-from its closest neighbour by a fixed share of the room it lacks. It lists
-nothing and fits nothing. This solution lists every safe push and chooses among
-them. So the gap between the two measures the value of the whole geometry. The
-gap between this solution's printed rule and its model measures the value of
-the order alone. These are two separate questions. Keeping them apart is what
-makes each answer mean something.
+whether choosing is worth anything. Solution 1 lists nothing and fits nothing.
+This solution lists every safe push and chooses among them. So two gaps can be
+read. The gap to solution 1 measures the whole geometry. The gap between this
+solution's printed rule and its model measures the order alone. Keeping them
+apart is what makes each answer mean something.
 
 Against [solution 3](../06_imitation-from-demonstrations/01_what-it-is.md), the
-question is copying against listing. Solution 3 fits a policy that outputs the
-push directly. So it can make pushes this solution cannot list. But it has no
-built-in safety, because a policy can output any push at all. It also needs
-demonstrations, and this solution supplies them. So the pair tests whether a
-student can beat its teacher. [It is the
+question is copying against listing. Solution 3 outputs the push directly, so it
+can make pushes this solution cannot list. But nothing in it is safe by
+construction. It also learns from this solution's pushes. So the pair tests
+whether a student can beat its teacher. [It is the
 teacher](03_how-it-works.md#7-it-is-the-teacher) explains why that is hard.
 
 Against [solution 4](../07_a-world-model-then-plan-with-it/01_what-it-is.md),
-the question is which quantity deserved a model. This is the sharpest
-comparison of them all. This solution fits **how much a push would help**. The
-geometry already computes that well. Solution 4 fits **what a push will really
-do**. The geometry gets that wrong, because it needs the friction and the
-weight, which nobody here has. Solution 4 racked more glasses, but it also
-toppled more. [What the comparison
-says](../11_the-results.md#5-what-the-comparison-says) gives the numbers and
-the full argument.
+the question is which quantity deserved a model. This solution fits how much a
+push would help, which the geometry already knows. Solution 4 fits where the
+glass will stop, which the geometry gets wrong. [What the comparison
+says](../11_the-results.md#5-what-the-comparison-says) reads this pair.
 
-Against [solution
-5](../08_a-foundation-model-as-it-downloads/01_what-it-is.md) and [solution
-6](../09_the-same-model-fine-tuned-here/01_what-it-is.md), the question is size
-and origin. Those two are the same large vision-language-action model. One is
-used as it downloads, and one is trained further here. Both read a picture, not
-a list of numbers. Both output waypoints, not push numbers. This solution is the
-other end of the ladder in every way. It is two hundred small trees over eight
-numbers, fitted on a laptop in about a second, with safety held by written
-arithmetic. If this solution ever scores close to those two, the lesson is not
-that the trees are clever. It is that the geometry was doing most of the work.
+Against the large borrowed models of solutions 5 to 7, this solution is the
+other end of the ladder. It is two hundred small trees, fitted in about a
+second. If it scores close to them, the geometry was doing most of the work.
 
-[Solution 7](../10_a-newer-larger-model-fine-tuned-here/01_what-it-is.md) asks
-the same question with a newer and larger borrowed model. Its three fits did
-not learn the task, so it was not scored. [Its
-results](../10_a-newer-larger-model-fine-tuned-here/03_results.md) say why.
+These comparisons lead to one practical question. The next section says when to
+choose this design.
 
-← [What it needs](05_what-it-needs.md) · [Questions and answers](07_questions-and-answers.md) →
+## 4. When to choose it
+
+The safety argued above makes this the design to use when a mistake cannot be
+undone. Deleting the model still leaves a working system. Before you fit a
+ranker, check two things. First, check that the choices really differ. Here the
+safe pushes for a glass all gained about the same room. Second, check that the
+label you train on is the thing you are scored on. Here the label was room
+gained, but the score counts glasses that can be picked up.
+
+← [A worked example](04_a-worked-example.md) · [Questions and answers](07_questions-and-answers.md) →

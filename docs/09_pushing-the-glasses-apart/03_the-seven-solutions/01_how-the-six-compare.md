@@ -14,11 +14,9 @@ This page is the map of all seven. It has three tables. The first says what each
 solution is built from. The second says how each one works. The third says what
 each one scored.
 
-After this page, the chapter has one short page for each solution. Each short
-page takes about eight minutes. Later in the book, seven full chapters cover the
-same seven solutions in about an hour each. So read this page first, then the
-short page for a solution that interests you, and then its full chapter. The
-chapter ends with a page of questions and answers.
+After this page, the chapter ends with a page of questions and answers. Then
+seven chapters cover the seven solutions, one each. Each solution's name in the
+tables below links to its chapter.
 
 ## Contents
 
@@ -82,13 +80,13 @@ the top to everything fitted at the bottom.
 
 | Solution | What it is built from |
 |---|---|
-| **1. [One fixed nudge](02_one-fixed-nudge.md)** | NumPy, and nothing else. Nothing is fitted, so there is no model, no training set and no weights file. No licence condition of any kind. |
-| **2. [Geometry generates, a model ranks](03_geometry-generates-a-model-ranks.md)** | Gradient-boosted regression trees from scikit-learn, about two hundred of them, three levels deep, on top of solution 1's own candidate geometry. Needs a few thousand candidate-and-outcome pairs, which the examiner labels for free. Permissively licensed. |
-| **3. [Imitation from demonstrations](04_imitation-from-demonstrations.md)** | ACT, an action chunking transformer, taken from LeRobot and fitted here from random numbers. Needs demonstrations, which solution 2 produces. A second way swaps ACT for Diffusion Policy. Apache-2.0, and nothing is downloaded but the library. |
-| **4. [A world model, then plan with it](05_a-world-model-then-plan-with-it.md)** | Five copies of a small network written for this cell, in PyTorch, with a sampling search on top. Needs about 15,000 pushes made in a physics engine, which nobody labels. A second way would use TD-MPC2 off the shelf, and is not built. Permissively licensed. |
-| **5. [A foundation model as it downloads](06_a-foundation-model-as-it-downloads.md)** | SmolVLA from LeRobot, about 450 million parameters, used exactly as it downloads. Nothing is fitted here, so there is no training set and no training run. The library is Apache-2.0 and **the weights carry their own terms**, which this project does not record. |
-| **6. [The same model, fine-tuned here](07_the-same-model-fine-tuned-here.md)** | The same SmolVLA and the same downloaded weights as solution 5, with a low-rank correction of about four million numbers trained on this cell's own pushes. Needs the demonstrations solution 2 produces. The same terms on the weights, inherited by anything trained from them. |
-| **7. [A newer, larger model, fine-tuned here](08_a-newer-larger-model-fine-tuned-here.md)** | Evo-1, a newer borrowed model of about 775 million parameters. About 122 million of them are trained, on solution 6's own demonstrations. The weights carry their own terms. |
+| **1. [One fixed nudge](../04_one-fixed-nudge/01_what-it-is.md)** | NumPy, and nothing else. Nothing is fitted, so there is no model, no training set and no weights file. No licence condition of any kind. |
+| **2. [Geometry generates, a model ranks](../05_geometry-generates-a-model-ranks/01_what-it-is.md)** | Gradient-boosted regression trees from scikit-learn, about two hundred of them, three levels deep, on top of solution 1's own candidate geometry. Needs a few thousand candidate-and-outcome pairs, which the examiner labels for free. Permissively licensed. |
+| **3. [Imitation from demonstrations](../06_imitation-from-demonstrations/01_what-it-is.md)** | ACT, an action chunking transformer, taken from LeRobot and fitted here from random numbers. Needs demonstrations, which solution 2 produces. A second way swaps ACT for Diffusion Policy. Apache-2.0, and nothing is downloaded but the library. |
+| **4. [A world model, then plan with it](../07_a-world-model-then-plan-with-it/01_what-it-is.md)** | Five copies of a small network written for this cell, in PyTorch, with a sampling search on top. Needs about 15,000 pushes made in a physics engine, which nobody labels. A second way would use TD-MPC2 off the shelf, and is not built. Permissively licensed. |
+| **5. [A foundation model as it downloads](../08_a-foundation-model-as-it-downloads/01_what-it-is.md)** | SmolVLA from LeRobot, about 450 million parameters, used exactly as it downloads. Nothing is fitted here, so there is no training set and no training run. The library is Apache-2.0 and **the weights carry their own terms**, which this project does not record. |
+| **6. [The same model, fine-tuned here](../09_the-same-model-fine-tuned-here/01_what-it-is.md)** | The same SmolVLA and the same downloaded weights as solution 5, with a low-rank correction of about four million numbers trained on this cell's own pushes. Needs the demonstrations solution 2 produces. The same terms on the weights, inherited by anything trained from them. |
+| **7. [A newer, larger model, fine-tuned here](../10_a-newer-larger-model-fine-tuned-here/01_what-it-is.md)** | Evo-1, a newer borrowed model of about 775 million parameters. About 122 million of them are trained, on solution 6's own demonstrations. The weights carry their own terms. |
 
 The list says what each solution needs. The next table says what each one does
 with it.
@@ -152,13 +150,13 @@ right cell gives three numbers, then one sentence on why.
 
 | Solution | Results, then why |
 |---|---|
-| **1. [One fixed nudge](02_one-fixed-nudge.md)** | Arrangements done, of 50: 14<br>Glasses racked, of 251: 107<br>Glasses toppled: **1**<br>It refuses when unsure, so it almost never breaks a glass. |
-| **2. [Geometry generates, a model ranks](03_geometry-generates-a-model-ranks.md)** | Arrangements done, of 50: 14<br>Glasses racked, of 251: 107<br>Glasses toppled: **1**<br>It reaches exactly the same glasses as the printed rule, with nine more pushes. |
-| **3. [Imitation from demonstrations](04_imitation-from-demonstrations.md)** | Arrangements done, of 50: 2 (1–3)<br>Glasses racked, of 251: 63 (51–64)<br>Glasses toppled: 12 (7–13)<br>Its push heading is often wrong, so the hand hits a neighbour on the way down. |
-| **4. [A world model, then plan with it](05_a-world-model-then-plan-with-it.md)** | Arrangements done, of 50: **20**<br>Glasses racked, of 251: **146**<br>Glasses toppled: 20<br>It racks the most glasses, but its model rated each of the 20 toppling pushes as safe. |
-| **5. [A foundation model as it downloads](06_a-foundation-model-as-it-downloads.md)** | Arrangements done, of 50: 1 (0–1)<br>Glasses racked, of 251: 48 (46–51)<br>Glasses toppled: 12 (10–14)<br>Its 48 racked glasses already had room. Its jaw mostly stays far above the table. |
-| **6. [The same model, fine-tuned here](07_the-same-model-fine-tuned-here.md)** | Arrangements done, of 50: 1 (0–2)<br>Glasses racked, of 251: 56 (50–65)<br>Glasses toppled: 40 (33–44)<br>Its jaw now reaches the table, but about three pushes in five are blocked on the way down. |
-| **7. [A newer, larger model, fine-tuned here](08_a-newer-larger-model-fine-tuned-here.md)** | No score.<br>It was fitted three times and did not learn the task, so its scoring run was stopped. [Its results page](../10_a-newer-larger-model-fine-tuned-here/03_results.md) says why. |
+| **1. [One fixed nudge](../04_one-fixed-nudge/01_what-it-is.md)** | Arrangements done, of 50: 14<br>Glasses racked, of 251: 107<br>Glasses toppled: **1**<br>It refuses when unsure, so it almost never breaks a glass. |
+| **2. [Geometry generates, a model ranks](../05_geometry-generates-a-model-ranks/01_what-it-is.md)** | Arrangements done, of 50: 14<br>Glasses racked, of 251: 107<br>Glasses toppled: **1**<br>It reaches exactly the same glasses as the printed rule, with nine more pushes. |
+| **3. [Imitation from demonstrations](../06_imitation-from-demonstrations/01_what-it-is.md)** | Arrangements done, of 50: 2 (1–3)<br>Glasses racked, of 251: 63 (51–64)<br>Glasses toppled: 12 (7–13)<br>Its push heading is often wrong, so the hand hits a neighbour on the way down. |
+| **4. [A world model, then plan with it](../07_a-world-model-then-plan-with-it/01_what-it-is.md)** | Arrangements done, of 50: **20**<br>Glasses racked, of 251: **146**<br>Glasses toppled: 20<br>It racks the most glasses, but its model rated each of the 20 toppling pushes as safe. |
+| **5. [A foundation model as it downloads](../08_a-foundation-model-as-it-downloads/01_what-it-is.md)** | Arrangements done, of 50: 1 (0–1)<br>Glasses racked, of 251: 48 (46–51)<br>Glasses toppled: 12 (10–14)<br>Its 48 racked glasses already had room. Its jaw mostly stays far above the table. |
+| **6. [The same model, fine-tuned here](../09_the-same-model-fine-tuned-here/01_what-it-is.md)** | Arrangements done, of 50: 1 (0–2)<br>Glasses racked, of 251: 56 (50–65)<br>Glasses toppled: 40 (33–44)<br>Its jaw now reaches the table, but about three pushes in five are blocked on the way down. |
+| **7. [A newer, larger model, fine-tuned here](../10_a-newer-larger-model-fine-tuned-here/01_what-it-is.md)** | No score.<br>It was fitted three times and did not learn the task, so its scoring run was stopped. [Its results page](../10_a-newer-larger-model-fine-tuned-here/03_results.md) says why. |
 
 ![Glasses racked against glasses toppled, one point for each of the six: solutions 1 and 2 share a single point in the bottom right because they reach the same glasses, the world model sits far to the right and well above them, and the three that produce the push themselves are poorer on both axes at once.](../../images/pushing-the-glasses-apart/how-the-six-compare/six-racked-against-toppled.png)
 
@@ -217,17 +215,10 @@ next.
   up, and the least movement the task needs.
 - [Pushing without toppling](../01_the-problem/05_pushing-without-toppling.md) — the limit and
   the loop, shared by all seven.
-- Then the seven short pages of this chapter, in order: [one fixed
-  nudge](02_one-fixed-nudge.md), [geometry generates, a model
-  ranks](03_geometry-generates-a-model-ranks.md), [imitation from
-  demonstrations](04_imitation-from-demonstrations.md), [a world model, then
-  plan with it](05_a-world-model-then-plan-with-it.md), [a foundation model as
-  it downloads](06_a-foundation-model-as-it-downloads.md), and [the same model,
-  fine-tuned here](07_the-same-model-fine-tuned-here.md) and [a newer, larger
-  model, fine-tuned here](08_a-newer-larger-model-fine-tuned-here.md). Each one
-  ends with a link to the chapter that treats it in full.
+- Then the seven solution chapters, in order. Each name in the tables above
+  links to one.
 - [Questions and answers](09_questions-and-answers.md) — short answers about the
   seven as a group.
 - [The results](../11_the-results.md) — the full scorecard, with every column.
 
-← [The problem — questions and answers](../01_the-problem/06_questions-and-answers.md) · [One fixed nudge](02_one-fixed-nudge.md) →
+← [The problem — questions and answers](../01_the-problem/06_questions-and-answers.md) · [Questions and answers](09_questions-and-answers.md) →

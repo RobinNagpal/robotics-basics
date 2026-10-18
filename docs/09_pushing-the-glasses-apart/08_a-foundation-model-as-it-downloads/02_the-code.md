@@ -9,6 +9,7 @@ what the code is doing, part by part.
 1. [The code that does the work](#1-the-code-that-does-the-work)
 2. [The pushes are what this contributes](#2-the-pushes-are-what-this-contributes)
 3. [How the concepts fit together](#3-how-the-concepts-fit-together)
+4. [What it needs](#4-what-it-needs)
 
 ## 1. The code that does the work
 
@@ -184,6 +185,24 @@ movement that does not fit this table.
 All of this follows from one decision: **fit nothing here**. That decision makes
 the solution free to try. It also removes every way to fix the problems above.
 [Solution 6](../09_the-same-model-fine-tuned-here/01_what-it-is.md) uses
-exactly one of those ways.
+exactly one of those ways. The next section lists how little this decision
+leaves to supply.
+
+## 4. What it needs
+
+The decision above means this solution needs less than any other. It uses
+[LeRobot](https://github.com/huggingface/lerobot), under Apache-2.0, and
+PyTorch, under BSD-3-Clause. The weights have their own terms, apart from the
+library's licence. This project does not record those terms, so check them
+before shipping anything.
+
+The weights are downloaded and used unchanged. The first run fetches 2.9 GB.
+That is 907 MB of SmolVLA's own weights and 2.0 GB of the
+`HuggingFaceTB/SmolVLM2-500M-Video-Instruct` backbone. After that, both are
+read from the local cache. A laptop is enough, and there is nothing to train.
+There is no data, so nothing goes out of date when the cell changes.
+
+The examiner had to add two things first: the top-down picture, and a path that
+follows a run of waypoints. Solutions 3 and 6 use them too.
 
 ← [What it is](01_what-it-is.md) · [How it works](03_how-it-works.md) →

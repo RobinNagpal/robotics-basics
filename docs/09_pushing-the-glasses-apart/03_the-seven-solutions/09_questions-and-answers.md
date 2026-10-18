@@ -1,7 +1,7 @@
 # Questions and answers
 
 This page answers four questions about the seven solutions as a group. It is
-for a reader who has read the short pages of this chapter. Each answer is short.
+for a reader who has read the map of the seven on the page before. Each answer is short.
 It links to the page that explains the idea in full.
 
 ## Contents
@@ -50,4 +50,4 @@ topples 1. To beat the geometry, a model must learn what the geometry gets
 wrong: where a pushed glass stops. [What the comparison
 says](../11_the-results.md#5-what-the-comparison-says) gives the evidence.
 
-← [A newer, larger model, fine-tuned here](08_a-newer-larger-model-fine-tuned-here.md) · [One fixed nudge — what it is](../04_one-fixed-nudge/01_what-it-is.md) →
+← [The seven solutions](01_how-the-six-compare.md) · [One fixed nudge — what it is](../04_one-fixed-nudge/01_what-it-is.md) →

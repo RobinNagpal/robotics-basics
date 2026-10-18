@@ -9,6 +9,7 @@ each part of this code.
 1. [The code at the heart of it](#1-the-code-at-the-heart-of-it)
 2. [The pushes are what this contributes](#2-the-pushes-are-what-this-contributes)
 3. [How the concepts fit together](#3-how-the-concepts-fit-together)
+4. [What it needs](#4-what-it-needs)
 
 ## 1. The code at the heart of it
 
@@ -171,7 +172,24 @@ too short is not a disaster. The next pass simply plans from where the glass
 really is. This is why a bad order costs one push and not a whole run.
 
 The loop cannot fix a toppled glass, because nothing here lifts a glass. That
-is why tipping is a refusal and not a risk to weigh. The next page, [how it
-works](03_how-it-works.md), explains each part of this loop in detail.
+is why tipping is a refusal and not a risk to weigh. [How it
+works](03_how-it-works.md) explains each part of this loop in detail. The next
+section lists what the loop costs to run.
+
+## 4. What it needs
+
+The loop above needs scikit-learn and NumPy, both under the BSD licence. It
+loads the list of pushes from solution 1's
+[`plan.py`](https://github.com/RobinNagpal/robotics-basics/blob/main/code/src/09_pushing-the-glasses-apart/01-one-fixed-nudge/plan.py)
+and does not copy it. So the safety tests are written in one place only.
+
+The training set was 4,844 pushes with their results, made on 190 training
+tables. Nobody labelled them by hand. Fitting the two hundred trees took 0.9
+seconds on a laptop processor. Most of the five minutes of `make train` goes on
+making the pushes. So it needs no graphics card, and nothing is rented.
+
+At run time, each candidate costs six hundred comparisons. One pass of the loop
+took 102 milliseconds per push, against 98 for the printed rule. Once fitted,
+the model file matches only this cell. If the cell changes, nothing warns you.
 
 ← [What it is](01_what-it-is.md) · [How it works](03_how-it-works.md) →

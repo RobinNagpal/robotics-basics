@@ -88,4 +88,4 @@ push that looks right and is wrong. [The domain
 gap](03_how-it-works.md#7-the-domain-gap-which-is-the-heart-of-this-document)
 is still the cause. Only the guess about how it would show was wrong.
 
-← [How it works](03_how-it-works.md) · [What it needs](05_what-it-needs.md) →
+← [How it works](03_how-it-works.md) · [How it compares](06_how-it-compares.md) →

@@ -2,7 +2,8 @@
 
 This page judges this solution. It says where the solution is strong and where
 it breaks. It names the general ideas behind it, and places it beside the
-other solutions. Then it asks whether more demonstrations would help.
+other solutions. Then it asks whether more demonstrations would help, and
+says when to choose it.
 
 ## Contents
 
@@ -10,6 +11,7 @@ other solutions. Then it asks whether more demonstrations would help.
 2. [The general ideas behind this](#2-the-general-ideas-behind-this)
 3. [Where it sits among the others](#3-where-it-sits-among-the-others)
 4. [More demonstrations, and a result that did not come back](#4-more-demonstrations-and-a-result-that-did-not-come-back)
+5. [When to choose it](#5-when-to-choose-it)
 
 ## 1. Where it is strong and where it breaks
 
@@ -178,7 +180,7 @@ The verdict on the method is still open. More demonstrations have now been
 tried, and they changed nothing, as [the next
 section](#4-more-demonstrations-and-a-result-that-did-not-come-back) shows. Two
 things are still untried. One is more training steps, because this run used
-[about one part in three hundred of the recipe's compute](05_what-it-needs.md).
+[about one part in three hundred of the recipe's compute](02_the-code.md#4-what-it-needs).
 The other is DAgger. "The jaw came down on a glass" is a state the teacher
 never visits, so these demonstrations cannot teach it.
 
@@ -190,27 +192,7 @@ solution borrows 450 million numbers trained on other robots and adjusts a few.
 So the pair asks whether general knowledge of robot motion beats a small model
 trained only on this cell.
 
-Against [solution 2](../05_geometry-generates-a-model-ranks/01_what-it-is.md),
-the question is teacher against student. Solution 2 explains its refusals and
-needs no borrowed weights. It is also the ceiling on the pushes this solution
-copies. So a large win for this solution would be a question about the
-teacher's ranker, not a success.
-
-Against [solution 1](../04_one-fixed-nudge/01_what-it-is.md), the question is
-the cheapest method against the most expensive. Solution 1 is a fixed nudge,
-and every other solution must beat it. If this solution does not beat it by
-more than its own spread, the 450 million parameters bought nothing.
-
-Against [solution 4](../07_a-world-model-then-plan-with-it/01_what-it-is.md),
-the question is planning against reacting. Solution 4 learns how the table
-changes and searches over pushes at run time. So it can take a new rule by
-changing its search, and it pays in computation on every push. This solution
-holds its whole answer in its weights. It can only change by training again.
-
-On the ladder, this solution is where all the fitting happens on borrowed
-weights. Solution 5, one step below, is where none of it does. The distance
-between those two is the most useful single number this book can give. [The
-results](../11_the-results.md) set the six measured scores side by side.
+The six measured scores are side by side in [the results](../11_the-results.md).
 
 These scores came from 1,074 demonstrations. The next section asks whether six
 and a half times as many would change them.
@@ -279,8 +261,19 @@ down onto glasses. The teacher never does that. So no demonstration shows how
 to get out of that state, however many there are. DAgger would show it,
 because it records the teacher's answer in the states the student reaches.
 
-These results close this chapter's argument. The [questions and
-answers](07_questions-and-answers.md) gather the chapter's main points in
-short form.
+These results close this chapter's argument. The last section turns them into
+advice.
 
-← [What it needs](05_what-it-needs.md) · [Questions and answers](07_questions-and-answers.md) →
+## 5. When to choose it
+
+The results above set the conditions. Choose it when a borrowed model nearly
+works, the examples are cheap, and something outside the model can stop it
+doing damage. Here the safety rule checks whether a glass may be pushed.
+Nothing checks whether the model's own path is safe. That gap cost 40 toppled
+glasses in a run. Do not judge the method on this much training. More
+demonstrations did not help, so more training steps and DAgger come next.
+
+The [questions and answers](07_questions-and-answers.md) gather the chapter's
+main points in short form.
+
+← [A worked example](04_a-worked-example.md) · [Questions and answers](07_questions-and-answers.md) →

@@ -12,8 +12,9 @@ that the newer model is worse.
 
 ## 1. What is being measured
 
-[What it needs](02_what-it-needs.md) gave the costs. This section gives what
-the fitting measured, and why the scoring stopped there.
+[The measured costs](01_what-it-is.md#7-the-measured-costs) gave the costs.
+This section gives what the fitting measured, and why the scoring stopped
+there.
 
 Solution 7 was fitted three times, once for each of three seeds. Each fit ran
 1,000 steps and took about 100 minutes. During each fit the model was asked
@@ -96,4 +97,4 @@ training. Then a longer fit on one seed is worth the time.
 If a score arrives, this page and [the results](../11_the-results.md) will be
 updated. The next page answers common questions about this solution.
 
-← [What it needs](02_what-it-needs.md) · [Questions and answers](04_questions-and-answers.md) →
+← [What it is](01_what-it-is.md) · [Questions and answers](04_questions-and-answers.md) →

@@ -44,7 +44,7 @@ rollout](#8-compounding-error-over-a-rollout) says why.
 
 **The second way is a design, and it claims nothing.** It is TD-MPC2. It has not
 been connected to the examiner, trained or run here. So every number on these
-pages belongs to the first way. [What it needs](05_what-it-needs.md) says where
+pages belongs to the first way. [What it needs](02_the-code.md#4-what-it-needs) says where
 TD-MPC2 would come from.
 
 The next section starts with the object everything else rests on.
@@ -120,7 +120,7 @@ topple examples more weight, until both sides count the same.
 
 **The answers come from the camera, not from the simulator.** Each answer is
 the difference between two looks, one before and one after the push. [What it
-needs](05_what-it-needs.md#1-what-it-needs) explains why this is the right
+needs](02_the-code.md#4-what-it-needs) explains why this is the right
 choice.
 
 The next section looks at one choice inside those 34 numbers: the directions
@@ -245,7 +245,7 @@ The first way draws 600 candidates in the first round and 300 in each of three
 more rounds. It keeps the best 30 each time. **This is 1,500 candidate pushes
 for each crowded glass.** That sounds like a lot, but it is cheap. Each
 candidate is one row of 34 numbers, and each network takes a whole round's rows
-in one call. [What it needs](05_what-it-needs.md#1-what-it-needs) gives the
+in one call. [What it needs](02_the-code.md#4-what-it-needs) gives the
 measured time per push.
 
 ![An early round spreads its candidates over the whole range and most are struck out by the filters, on the table the model predicts for them; by round four the draws have collapsed onto one small region, and the score is the room still missing on the table plus a small penalty per millimetre pushed.](../../images/pushing-the-glasses-apart/a-world-model-then-plan-with-it/10-planning-against-the-model.png)

@@ -140,4 +140,4 @@ stands on the narrowest foot its kind allows, so it tips before it slides at
 any friction the cell might have. No method in the set can push D. The only
 correct answer is to refuse it with the reason.
 
-← [How it works](03_how-it-works.md) · [What it needs](05_what-it-needs.md) →
+← [How it works](03_how-it-works.md) · [How it compares](06_how-it-compares.md) →

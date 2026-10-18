@@ -2,13 +2,14 @@
 
 This page judges this solution. It says where the solution is strong and where
 it breaks. It names the published ideas behind it, and it places it beside the
-other solutions.
+other solutions. Last, it says when to choose it.
 
 ## Contents
 
 1. [Where it is strong and where it breaks](#1-where-it-is-strong-and-where-it-breaks)
 2. [The general ideas behind this](#2-the-general-ideas-behind-this)
 3. [Where it sits among the others](#3-where-it-sits-among-the-others)
+4. [When to choose it](#4-when-to-choose-it)
 
 ## 1. Where it is strong and where it breaks
 
@@ -32,7 +33,7 @@ ignorance](03_how-it-works.md#5-ensembles-as-a-measure-of-ignorance) explains
 this.
 
 **Its training data costs no human time.** [What it
-needs](05_what-it-needs.md#1-what-it-needs) explains why.
+needs](02_the-code.md#4-what-it-needs) explains why.
 
 **The same model can serve a different goal without retraining.** [The main
 idea](01_what-it-is.md#4-the-main-idea) explains this.
@@ -170,7 +171,7 @@ description and predict how that changes. Hansen, Wang and Su's
 [TD-MPC2](https://arxiv.org/abs/2310.16828) (2023) add planning at run time to
 such an internal model. They also learn a value that stands in for everything
 past the end of the plan. This is how they avoid long rollouts. TD-MPC2 is the
-second way, and [what it needs](05_what-it-needs.md#1-what-it-needs) says where
+second way, and [what it needs](02_the-code.md#4-what-it-needs) says where
 it would come from.
 
 This family is usually right when the situation cannot be written down. For
@@ -198,22 +199,13 @@ The next section places this solution beside the other solutions.
 
 ## 3. Where it sits among the others
 
-The ideas above explain how this solution works. This section compares its
-result with the other measured solutions. It is the only solution that learns what will
-happen instead of what to do.
-
-The scores come from one run on the 50 test tables, in
+The ideas above explain how this solution works. This section compares it with
+the other measured solutions. It is the only solution that learns what will
+happen instead of what to do. On the 50 test tables it racks 146 of the 251
+glasses and topples 20, in
 [`results.json`](https://github.com/RobinNagpal/robotics-basics/blob/main/code/src/09_pushing-the-glasses-apart/04-a-world-model/results.json).
-It racks 146 of the 251 glasses in 221 pushes. It finishes 20 tables and leaves
-19 tables wrong. It topples 20 glasses.
-
-**Against [one fixed nudge](../04_one-fixed-nudge/01_what-it-is.md)**, the
-question is whether any learning beats none. The answer is split. This solution
-racks 146 glasses to the fixed nudge's 107, and it finishes 20 tables to its 14.
-But it topples 20 glasses, where the fixed nudge topples one. **So it racks 39
-more glasses and topples 19 more.** That is a trade, not a win, because a
-toppled glass cannot be stood up again. Also, the fixed nudge needs no data, no
-training and no weights, and it can explain each of its own failures.
+[What the comparison says](../11_the-results.md#5-what-the-comparison-says)
+reads that trade against the fixed nudge.
 
 **Against [geometry generates, a model
 ranks](../05_geometry-generates-a-model-ranks/01_what-it-is.md)**, the
@@ -221,9 +213,7 @@ difference is what the learned part returns. Both search over candidate pushes,
 and both score them with something learned. The ranker returns a score. A score
 can choose among candidates, but it cannot say what the table will look like.
 So the ranker can never chain two pushes or aim at a new goal. This solution's
-model returns a table, which costs more to train and allows both. [What the
-comparison says](../11_the-results.md#5-what-the-comparison-says) compares the
-two scores.
+model returns a table, which costs more to train and allows both.
 
 **Against [imitation from
 demonstrations](../06_imitation-from-demonstrations/01_what-it-is.md)**, the
@@ -231,23 +221,23 @@ question is: plan with a model, or learn the push directly? A policy answers in
 one step with no search, so it is much cheaper to run. But it needs
 demonstrations, and a new goal means training again. This solution needs no
 demonstrations and no teacher. It can take a new goal by changing arithmetic.
-It pays for that with computing time and machinery.
-
-**Against [SmolVLA as it
-downloads](../08_a-foundation-model-as-it-downloads/01_what-it-is.md) and
-[SmolVLA fine-tuned](../09_the-same-model-fine-tuned-here/01_what-it-is.md)**,
-the contrast is size. This solution is small and knows only this table.
-SmolVLA is large, has seen many real robot datasets, and knows almost nothing
-about this table. Both SmolVLA solutions are policies, so the contrast with
-imitation above applies to them too. [Solution
-7](../10_a-newer-larger-model-fine-tuned-here/01_what-it-is.md) is a newer and larger borrowed model, fitted
-the same way as solution 6. It was fitted three times, and no fit learned the
-task, so it has no score here. [Its
-results](../10_a-newer-larger-model-fine-tuned-here/03_results.md) explain why.
+It pays for that with computing time. The SmolVLA solutions are policies too,
+so the same contrast applies to them.
 
 **Inside this solution**, the comparison is the hand-built model against
 TD-MPC2. It would show whether building the model by hand was worth it. In a
 cell this narrow, with the state already measured, the hand-built model should
 do about as well. Building the second way is how to find out.
 
-← [What it needs](05_what-it-needs.md) · [Questions and answers](07_questions-and-answers.md) →
+These comparisons lead to one practical question. The next section says when to
+choose this method.
+
+## 4. When to choose it
+
+The comparisons above point to one case. Choose it when you cannot write down
+what your actions do, and a simulator can make the examples. Here the friction
+is unknown, and the simulator makes thousands of pushes for free. Do not choose
+it when a rule already predicts your actions well. Do not choose it when a wrong
+guess is not allowed, unless a separate safety check can stop it.
+
+← [A worked example](04_a-worked-example.md) · [Questions and answers](07_questions-and-answers.md) →

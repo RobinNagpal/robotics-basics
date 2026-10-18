@@ -243,6 +243,6 @@ beside it, in
 The project's [README](https://github.com/RobinNagpal/robot-arm-projects/blob/main/v5-pick-glasses/03-push-glasses-apart/03-imitation-from-demonstrations/README.md#the-readings-variant--the-same-fits-told-where-the-glasses-are)
 gives the full table.
 
-The next page lists what this solution needs in order to run.
+The next page judges this solution and places it beside the other six.
 
-← [How it works](03_how-it-works.md) · [What it needs](05_what-it-needs.md) →
+← [How it works](03_how-it-works.md) · [How it compares](06_how-it-compares.md) →

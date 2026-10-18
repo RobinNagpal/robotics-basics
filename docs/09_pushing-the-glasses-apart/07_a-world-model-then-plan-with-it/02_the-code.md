@@ -10,6 +10,7 @@ part of this code.
 1. [The code at the heart of it](#1-the-code-at-the-heart-of-it)
 2. [The pushes are what this contributes](#2-the-pushes-are-what-this-contributes)
 3. [How the concepts fit together](#3-how-the-concepts-fit-together)
+4. [What it needs](#4-what-it-needs)
 
 ## 1. The code at the heart of it
 
@@ -263,6 +264,49 @@ few times before it is refused. The table also has a budget of pushes for the
 whole run. Both counters belong to the loop, not to the model. The budget must
 be the same for all seven solutions, or their push counts cannot be compared.
 
-[How it works](03_how-it-works.md) explains each of these ideas in turn.
+[How it works](03_how-it-works.md) explains each of these ideas in turn. The
+next section lists what this loop costs to build and run.
+
+## 4. What it needs
+
+The loop above needs a physics engine and thousands of pushes in it. This is the
+main cost. Each training example is one push in the simulator: look, push, look
+again. The project's
+[`README.md`](https://github.com/RobinNagpal/robot-arm-projects/blob/main/v5-pick-glasses/03-push-glasses-apart/04-a-world-model/README.md)
+records 15,379 of them, made in two rounds:
+
+- 7,686 random pushes on 4,000 tables;
+- then 7,693 pushes on 5,000 new tables. The planner chose three quarters of
+  these, using the first round's model. This fills the gaps the search would
+  otherwise use.
+
+Every push is also used mirrored. So the 15,379 pushes give 30,758 examples.
+
+Nobody labels any of it. Each answer is the difference between two looks, one
+before the push and one after. So the model learns what the camera will report
+next, with its error. That is the right target, because the camera's next
+report is what the planner will see. It also means the data costs simulator time
+and no human time.
+
+![One training table yields a dozen examples, because the table is built once and the state after each push starts the next and no push has to be a useful one; a real run makes as few pushes as it can, so gathering the same rows from ordinary runs would take thousands of tables, where the simulator produces them in minutes of processor time and nobody labels any of it.](../../images/pushing-the-glasses-apart/a-world-model-then-plan-with-it/10-the-data-it-takes.png)
+
+The pushes and the training of the five networks take about half an hour on a
+laptop processor. The first way needs no graphics card. The model is small, and
+its input is 34 numbers, not a picture. The second way, TD-MPC2, would need
+rented hardware. One weekend costs about a hundred dollars, which covers one
+training run. Several seeds are needed, so the realistic cost is about five
+hundred dollars for a month.
+
+Each push also costs thinking time. The search asks five networks about 1,500
+candidates for every crowded glass. The run measured 0.37 seconds per push, in
+[`results.json`](https://github.com/RobinNagpal/robotics-basics/blob/main/code/src/09_pushing-the-glasses-apart/04-a-world-model/results.json).
+The machine was busy, so this is rough. An arm movement takes longer, so the arm
+does not wait.
+
+Both ways use PyTorch, and MuJoCo through the examiner. TD-MPC2 would come from
+its own project, under the MIT licence. Neither way downloads weights, so there
+is no model licence. The weights match only this cell. Change the jaw, the
+glasses or the camera's error, and they are out of date. The first way was
+trained once and run once, so its score has no spread.
 
 ← [What it is](01_what-it-is.md) · [How it works](03_how-it-works.md) →

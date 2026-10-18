@@ -162,6 +162,28 @@ export default function BookGlyph({ slug }: { slug: string; accent: Accent }) {
     );
   }
 
+  // Clearing the Table: three glasses that already have room between them, and
+  // the jaw carrying its own small camera, which sees only a short way ahead.
+  // There is no camera above the table, which is the one thing this book changes.
+  if (slug === 'clearing-the-table') {
+    const glass = (x: number, w: number, h: number) =>
+      `M${x - w - 2} ${66 - h} L${x - w + 1.5} 66 L${x + w - 1.5} 66 L${x + w + 2} ${66 - h}`;
+    return (
+      <svg className="book-glyph" viewBox="0 0 120 80" aria-hidden {...common}>
+        <path d="M10 66 L110 66" opacity="0.5" />
+        {/* three glasses, each with room around it */}
+        <path d={glass(20, 7, 22)} />
+        <path d={glass(56, 7, 22)} />
+        <path d={glass(98, 7, 22)} />
+        {/* the jaw, between two of them */}
+        <path d="M77 6 L77 26 M71 26 L83 26 M71 26 L71 40 M83 26 L83 40" />
+        {/* the small camera on the jaw, and its short view */}
+        <rect x="79" y="14" width="8" height="6" rx="1" />
+        <path d="M87 17 L98 28 M87 19 L93 33" strokeDasharray="2 3" opacity="0.6" />
+      </svg>
+    );
+  }
+
   // Frameworks, and the fallback: an arm on a grid, reaching for a part.
   return (
     <svg className="book-glyph" viewBox="0 0 120 80" aria-hidden {...common}>

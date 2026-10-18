@@ -9,6 +9,7 @@ They share a page because each one helps explain the other.
 1. [The code at the heart of it](#1-the-code-at-the-heart-of-it)
 2. [The pushes are what this contributes](#2-the-pushes-are-what-this-contributes)
 3. [How the concepts fit together](#3-how-the-concepts-fit-together)
+4. [What it needs](#4-what-it-needs)
 
 ## 1. The code at the heart of it
 
@@ -276,6 +277,35 @@ understanding. Of the six, it needs the least knowledge from its builder.
 where it breaks](06_how-it-compares.md#1-where-it-is-strong-and-where-it-breaks)
 explains why.
 
-The next page explains how each of these parts works.
+The next section lists what this pipeline needs to run.
+
+## 4. What it needs
+
+The pipeline above needs [LeRobot](https://github.com/huggingface/lerobot),
+which holds ACT, with PyTorch underneath. LeRobot uses the Apache-2.0 licence.
+No weights are downloaded. So the weights file carries nobody else's terms. It
+also needs a working teacher, which is [geometry generates, a model
+ranks](../05_geometry-generates-a-model-ranks/01_what-it-is.md).
+
+It needed two parts the examiner did not have. The first was a picture of the
+table from straight above. The second was a way to follow a chunk of waypoints.
+Both are now built, as
+[`bench/top_view.py`](https://github.com/RobinNagpal/robotics-basics/blob/main/code/src/09_pushing-the-glasses-apart/bench/top_view.py)
+and `Bench.follow` in
+[`bench/bench.py`](https://github.com/RobinNagpal/robotics-basics/blob/main/code/src/09_pushing-the-glasses-apart/bench/bench.py).
+Every LeRobot policy expects pictures and waypoints. So these two parts were the
+real cost of using LeRobot.
+
+Nothing was rented. The network has a few tens of millions of parameters. It
+trained on the graphics processor of an Apple M4. Each of the three seeds took
+54 to 78 minutes. Two choices made this possible, and the project's
+[`README.md`](https://github.com/RobinNagpal/robot-arm-projects/blob/main/v5-pick-glasses/03-push-glasses-apart/03-imitation-from-demonstrations/README.md#does-it-train-on-this-machine)
+records both. The policy reads the picture at half size. And the example set had
+to be four times larger than the first try before the network stopped
+memorising it.
+
+At run time, ACT makes one forward pass per chunk. That is fast next to a push.
+Once trained, the weights match only this examiner. Change how the top picture
+is drawn, and the weights are out of date. No code test would notice.
 
 ← [What it is](01_what-it-is.md) · [How it works](03_how-it-works.md) →

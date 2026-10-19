@@ -86,10 +86,10 @@ One thing did not change. Each reading of a glass has the same measurement
 error as before. So a difference between the two problems comes from the
 moving camera, and not from a worse camera.
 
-The film below shows the simplest solution clearing one table. The small
+The film below shows the simplest solution on five tables in a row. The small
 picture in the corner is what the wrist camera showed the solution.
 
-[One table cleared with the camera on the wrist, 17 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/01-one-fixed-nudge.mp4 "video")
+[Five tables in a row with the camera on the wrist, 107 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/01-one-fixed-nudge-5-tables.mp4 "video")
 
 Watch the corner picture. It changes each time the arm moves, and most of the
 film is the arm moving to see.

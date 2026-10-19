@@ -24,7 +24,7 @@ The next question is about what the arm spends its time on.
 
 The camera is on the wrist, so the arm must move to see. In the film, 3 of 26
 answers are pushes. The rest move the camera.
-[A film of one table](01_what-is-different.md#2-a-film-of-one-table) shows it.
+[A film of five tables](01_what-is-different.md#2-a-film-of-five-tables) shows it.
 
 The next question is about which glasses the chooser is shown.
 

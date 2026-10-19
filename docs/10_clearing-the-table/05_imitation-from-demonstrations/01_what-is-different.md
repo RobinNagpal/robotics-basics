@@ -14,7 +14,7 @@
 ## Contents
 
 1. [Introduction](#1-introduction)
-2. [A film of one table](#2-a-film-of-one-table)
+2. [A film of five tables](#2-a-film-of-five-tables)
 3. [The demonstrations](#3-the-demonstrations)
 4. [The first version did nothing](#4-the-first-version-did-nothing)
 5. [One model decides, one model draws](#5-one-model-decides-one-model-draws)
@@ -46,16 +46,17 @@ bought](02_what-the-repairs-bought.md) gives the results.
 
 The film comes first, because it shows the solution's main weakness.
 
-## 2. A film of one table
+## 2. A film of five tables
 
 The introduction named the change, and this film shows the solution at work on
-one table. It is the first of the three fitted copies, on held-out table 10001.
+five held-out tables in a row, 10001 to 10005. It is the first of the three
+fitted copies.
 
-[The copying solution on one table, 5 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/03-imitation-from-demonstrations.mp4 "video")
+[The copying solution on tables 10001 to 10005, 44 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/03-imitation-from-demonstrations-5-tables.mp4 "video")
 
 The film is short because the solution stops early. [The project's page for this
 solution](https://github.com/RobinNagpal/robot-arm-projects/blob/main/v5-pick-glasses/docs/04-clear-the-table/solutions/03-imitation-from-demonstrations.md)
-describes it. Every answer is a move to look. No answer comes down to a glass.
+describes it. On the first table, 10001, every answer is a move to look. No answer comes down to a glass.
 Then the first model says the table is done. But two glasses still have no
 room. Nothing is broken, because every path stays high above the rims.
 

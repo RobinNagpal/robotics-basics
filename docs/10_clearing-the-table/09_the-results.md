@@ -22,7 +22,7 @@ the scores.
 3. [The same tables for every row](#3-the-same-tables-for-every-row)
 4. [How far short of perfect play](#4-how-far-short-of-perfect-play)
 5. [Three columns that mislead](#5-three-columns-that-mislead)
-6. [The six films, all of the same table](#6-the-six-films-all-of-the-same-table)
+6. [The six films, all of the same five tables](#6-the-six-films-all-of-the-same-five-tables)
 7. [Problem 3 against problem 4](#7-problem-3-against-problem-4)
 8. [What to try next](#8-what-to-try-next)
 9. [Questions and answers](#9-questions-and-answers)
@@ -176,14 +176,16 @@ explains. Solution 6 scores 0.405 and freed no glass, so all of its share was
 there at the start. So always read the share beside glasses freed.
 
 A total over many tables hides what one table looks like. The next section shows
-one table on film.
+single tables on film.
 
-## 6. The six films, all of the same table
+## 6. The six films, all of the same five tables
 
-This section shows each solution on one table, so you can see what the columns
-above hide.
+This section shows each solution on the same five tables, so you can see what
+the columns above hide.
 
-The table is number 10001. It was chosen by a rule. All six solutions had to reach
+Every film starts at table 10001 and goes on to tables 10002 to 10005. At the
+end of each table, the film prints what that table cost and how it ended. The
+first table was chosen by a rule. All six solutions had to reach
 it, so it is inside the first ten. Something had to happen on it. On most of the
 first ten, the fixed nudge looks round the table, finds no push it trusts, and
 says it is done. Table 10001 is the first that passes both tests. It holds four
@@ -193,26 +195,30 @@ In each film, the corner shows the last picture from the wrist camera. That is
 everything the solution knew when it chose its next answer. The films have no
 sound. Each solution's own chapter shows its film as a player.
 
-In the table below, each row is one film. "Answers" counts every move the
+In the table below, each row is one film, and the counts are for table 10001
+only. "Answers" counts every move the
 solution asked for. "Pushes" counts the answers that came down low enough to touch
 a glass. "Arm seconds" is the arm time the film covers. These numbers are from
-[`results/README.md`](https://github.com/RobinNagpal/robot-arm-projects/blob/main/v5-pick-glasses/04-clear-the-table/results/README.md).
+[`results/README.md`](https://github.com/RobinNagpal/robot-arm-projects/blob/main/v5-pick-glasses/04-clear-the-table/results/README.md),
+except solution 6's row. Solution 6 was filmed again in a new run, so its row is
+read from that film. The earlier run gave 17 answers in 56 arm seconds, with the
+same ending.
 
 | | film | answers | of them pushes | arm seconds | how it ends |
 |---|---|---|---|---|---|
-| 1 one fixed nudge | [17 s](https://docs.dodao.io/videos/clearing-the-table/01-one-fixed-nudge.mp4) | 26 | 3 | 28 | separated |
-| 2 geometry ranked | [23 s](https://docs.dodao.io/videos/clearing-the-table/02-geometry-ranked.mp4) | 32 | 5 | 35 | separated |
-| 3 imitation, ACT | [5 s](https://docs.dodao.io/videos/clearing-the-table/03-imitation-from-demonstrations.mp4) | 9 | 0 | 9 | said done, nothing freed |
-| 4 a world model | [11 s](https://docs.dodao.io/videos/clearing-the-table/04-a-world-model.mp4) | 20 | 1 | 22 | separated |
-| 5 SmolVLA as it downloads | [53 s](https://docs.dodao.io/videos/clearing-the-table/05-smolvla-as-it-downloads.mp4) | 16 | 0 | 71 | said done, nothing freed |
-| 6 SmolVLA fine-tuned | [40 s](https://docs.dodao.io/videos/clearing-the-table/06-smolvla-fine-tuned.mp4) | 17 | 1 | 56 | said done, nothing freed |
+| 1 one fixed nudge | [107 s](https://docs.dodao.io/videos/clearing-the-table/01-one-fixed-nudge-5-tables.mp4) | 26 | 3 | 28 | separated |
+| 2 geometry ranked | [129 s](https://docs.dodao.io/videos/clearing-the-table/02-geometry-ranked-5-tables.mp4) | 32 | 5 | 35 | separated |
+| 3 imitation, ACT | [44 s](https://docs.dodao.io/videos/clearing-the-table/03-imitation-from-demonstrations-5-tables.mp4) | 9 | 0 | 9 | said done, nothing freed |
+| 4 a world model | [67 s](https://docs.dodao.io/videos/clearing-the-table/04-a-world-model-5-tables.mp4) | 20 | 1 | 22 | separated |
+| 5 SmolVLA as it downloads | [406 s](https://docs.dodao.io/videos/clearing-the-table/05-smolvla-as-it-downloads-5-tables.mp4) | 16 | 0 | 71 | said done, nothing freed |
+| 6 SmolVLA fine-tuned | [217 s](https://docs.dodao.io/videos/clearing-the-table/06-smolvla-fine-tuned-5-tables.mp4) | 19 | 1 | 61 | said done, nothing freed |
 
 Read down the pushes column. The three solutions that separate this table are the
 three that push. None of them pushes much. The world model needs one push, the
 fixed nudge three, and the ranked chooser five. Every other answer in those films
 moves the arm only to look.
 
-The three that free nothing give 9, 16 and 17 answers. Between them they push
+The three that free nothing give 9, 16 and 19 answers. Between them they push
 once. They cross the table high above the glasses and then say, wrongly, that the
 table needs nothing more. They do no harm, but they do not shove a crowded glass
 either.

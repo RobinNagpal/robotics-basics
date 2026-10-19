@@ -15,7 +15,7 @@ no table.
 ## Contents
 
 1. [Introduction](#1-introduction)
-2. [A film of one table](#2-a-film-of-one-table)
+2. [A film of five tables](#2-a-film-of-five-tables)
 3. [What it was trained on](#3-what-it-was-trained-on)
 4. [The first fit learned to look](#4-the-first-fit-learned-to-look)
 5. [Two changes, and neither is a new model](#5-two-changes-and-neither-is-a-new-model)
@@ -46,15 +46,15 @@ builds on solution 5's
 What is new in this problem is the material the model learns from. The film
 below shows the result first.
 
-## 2. A film of one table
+## 2. A film of five tables
 
-The film shows the trained model as it is now. It uses table 10001, the same
-table as solution 5's film, so the two can be watched side by side.
+The film shows the trained model as it is now. It uses tables 10001 to 10005,
+the same tables as solution 5's film, so the two can be watched side by side.
 
-[Solution 6 on table 10001, 40 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/06-smolvla-fine-tuned.mp4 "video")
+[Solution 6 on tables 10001 to 10005, 3 minutes 37 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/06-smolvla-fine-tuned-5-tables.mp4 "video")
 
-The model gives 17 answers in 56 arm seconds. One of them comes down at a
-glass. That push does not give the glass room. The model is then taken to say
+On the first table, 10001, the model gives 19 answers in 61 arm seconds. One
+of them, the third, comes down at a glass. That push does not give the glass room. The model is then taken to say
 "done", with the table as it found it. Solution 5's film of the same table has
 no push at all. The
 [project's results page](https://github.com/RobinNagpal/robot-arm-projects/blob/main/v5-pick-glasses/04-clear-the-table/results/README.md)

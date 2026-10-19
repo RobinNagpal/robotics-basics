@@ -14,7 +14,7 @@ says why, and what made it harmless again.
 ## Contents
 
 1. [Introduction](#1-introduction)
-2. [A film of one table](#2-a-film-of-one-table)
+2. [A film of five tables](#2-a-film-of-five-tables)
 3. [What stays the same](#3-what-stays-the-same)
 4. [The first walk broke twenty glasses](#4-the-first-walk-broke-twenty-glasses)
 5. [The wrist camera did not bring the answers down](#5-the-wrist-camera-did-not-bring-the-answers-down)
@@ -39,14 +39,15 @@ The answers did come down. But they came down into the glasses. The rest of
 this page explains that result. The film below shows the model as it is now,
 after the repairs.
 
-## 2. A film of one table
+## 2. A film of five tables
 
-The film shows what the model does on one table today, so it comes before the
-history. Every solution in this book is filmed on the same table, table 10001.
+The film shows what the model does on five tables today, so it comes before
+the history. Every solution in this book is filmed on the same five tables,
+10001 to 10005.
 
-[Solution 5 on table 10001, 53 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/05-smolvla-as-it-downloads.mp4 "video")
+[Solution 5 on tables 10001 to 10005, 6 minutes 46 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/05-smolvla-as-it-downloads-5-tables.mp4 "video")
 
-The model gives 16 answers in 71 arm seconds. None of them is a push. The arm
+On the first table, 10001, the model gives 16 answers in 71 arm seconds. None of them is a push. The arm
 crosses the table again and again, well above the glasses. At the end the
 model is taken to say "done", with two of the four glasses still crowded. The
 [comparison table in the project's results

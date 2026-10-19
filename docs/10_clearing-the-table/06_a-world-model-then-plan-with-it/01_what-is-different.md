@@ -16,23 +16,24 @@ holds every number on this page unless a line names another file.
 
 ## Contents
 
-1. [A film of one table](#1-a-film-of-one-table)
+1. [A film of five tables](#1-a-film-of-five-tables)
 2. [Why a prediction is worth more here](#2-why-a-prediction-is-worth-more-here)
 3. [What the model is shown and what it answers](#3-what-the-model-is-shown-and-what-it-answers)
 4. [What the data cost the arm](#4-what-the-data-cost-the-arm)
 5. [Why it still looks after every push](#5-why-it-still-looks-after-every-push)
 
-## 1. A film of one table
+## 1. A film of five tables
 
 The film comes first, because it shows the one thing this solution does best.
-It is table 10001, the table every solution in this book is filmed on.
+It shows tables 10001 to 10005, the five tables every solution in this book is
+filmed on. The counts below are for the first of them, table 10001.
 
-[The world model separates table 10001 with one push, 11 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/04-a-world-model.mp4 "video")
+[The world model on tables 10001 to 10005, 67 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/04-a-world-model-5-tables.mp4 "video")
 
-The solution gives 20 answers and uses 22 arm seconds. Only one of the 20
+On table 10001 the solution gives 20 answers and uses 22 arm seconds. Only one of the 20
 answers is a push. The rest are moves to look.
-[The six films](../09_the-results.md#6-the-six-films-all-of-the-same-table)
-set this beside the other solutions on the same table. The film counts come
+[The six films](../09_the-results.md#6-the-six-films-all-of-the-same-five-tables)
+set this beside the other solutions on the same tables. The film counts come
 from the project's
 [`results/README.md`](https://github.com/RobinNagpal/robot-arm-projects/blob/main/v5-pick-glasses/04-clear-the-table/results/README.md).
 It separated this table in all three walks of the queue, with 20 answers each

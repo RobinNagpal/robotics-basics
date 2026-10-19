@@ -8,7 +8,7 @@
 ## Contents
 
 1. [Introduction](#1-introduction)
-2. [A film of one table](#2-a-film-of-one-table)
+2. [A film of five tables](#2-a-film-of-five-tables)
 3. [What it borrows and what it adds](#3-what-it-borrows-and-what-it-adds)
 4. [Glasses that already have room](#4-glasses-that-already-have-room)
 5. [What it scored](#5-what-it-scored)
@@ -31,16 +31,18 @@ Its code is in
 [`01-one-fixed-nudge/`](https://github.com/RobinNagpal/robot-arm-projects/tree/main/v5-pick-glasses/04-clear-the-table/01-one-fixed-nudge)
 in the project.
 
-The next section shows the solution at work on one table, before any of its
+The next section shows the solution at work on five tables, before any of its
 parts are named.
 
-## 2. A film of one table
+## 2. A film of five tables
 
 The introduction said what this solution is for. The film shows what it does.
+It shows tables 10001 to 10005 in a row. At the end of each table, the film
+prints what that table cost and how it ended.
 
-[The fixed nudge clearing table 10001, 17 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/01-one-fixed-nudge.mp4 "video")
+[The fixed nudge on tables 10001 to 10005, 107 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/01-one-fixed-nudge-5-tables.mp4 "video")
 
-The film shows 26 answers. Only 3 of them are pushes. The other 23 move the
+On the first table, 10001, the solution gives 26 answers. Only 3 of them are pushes. The other 23 move the
 camera. After 28 arm seconds every glass has room, and the solution says it is
 finished. Most of the arm's time goes on looking, and
 [looking, remembering and stopping](../02_what-every-solution-had-to-add/01_looking-remembering-and-stopping.md)

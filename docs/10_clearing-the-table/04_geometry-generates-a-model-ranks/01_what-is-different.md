@@ -9,7 +9,7 @@
 ## Contents
 
 1. [Introduction](#1-introduction)
-2. [A film of one table](#2-a-film-of-one-table)
+2. [A film of five tables](#2-a-film-of-five-tables)
 3. [The trees can still read the table](#3-the-trees-can-still-read-the-table)
 4. [What it scored](#4-what-it-scored)
 5. [Where the three tables went](#5-where-the-three-tables-went)
@@ -42,17 +42,18 @@ learned solutions later on copy its recorded answers, as the project's
 says.
 
 The answer to the question is no. The next section shows the first sign of it
-on one table.
+on film.
 
-## 2. A film of one table
+## 2. A film of five tables
 
-The introduction said the answer is no. The film shows it on table 10001.
+The introduction said the answer is no. The film shows it on tables 10001 to
+10005. The counts below are for the first of them, table 10001.
 
-[The ranked chooser clearing table 10001, 23 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/02-geometry-ranked.mp4 "video")
+[The ranked chooser on tables 10001 to 10005, 129 seconds and no sound](https://docs.dodao.io/videos/clearing-the-table/02-geometry-ranked-5-tables.mp4 "video")
 
-Both solutions separate this table, and neither breaks a glass. But this one
+Both solutions separate table 10001, and neither breaks a glass. But this one
 uses 32 answers, 5 of them pushes, and 35 arm seconds. The
-[fixed nudge's film](../03_one-fixed-nudge/01_what-is-different.md#2-a-film-of-one-table)
+[fixed nudge's film](../03_one-fixed-nudge/01_what-is-different.md#2-a-film-of-five-tables)
 needs fewer of each. The trees picked different pushes, and the different
 pushes were not better ones. The numbers are from table 10001 in
 [`results-tables.json`](https://github.com/RobinNagpal/robot-arm-projects/blob/main/v5-pick-glasses/04-clear-the-table/02-geometry-ranked/results-tables.json).

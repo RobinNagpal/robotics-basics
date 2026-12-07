@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { getLibrary } from '@/lib/content';
+import { ORG_NAME, SITE_NAME, pageMetadata } from '@/lib/site';
 import ContinueReading from '@/components/ContinueReading';
 import BookProgress from '@/components/BookProgress';
 import BookGlyph from '@/components/BookGlyph';
@@ -7,6 +9,19 @@ import { formatMinutes } from '@/lib/format';
 
 /** How many chapters a card lists before it stops and gives a count instead. */
 const CHAPTERS_ON_A_CARD = 5;
+
+export function generateMetadata(): Metadata {
+  const { books } = getLibrary();
+  const title = `Learn robotics in ${books.length} short books`;
+  const meta = pageMetadata({
+    title,
+    description: `Free robotics books by ${ORG_NAME}, from first principles: Python and the maths of a robot arm, cameras and perception, ROS, neural networks and learned models, and real pick-and-place problems worked from start to finish.`,
+    path: '/',
+  });
+  // The home page names the site first, so the template that puts the site's
+  // name after every other title is switched off here.
+  return { ...meta, title: { absolute: `${SITE_NAME} by ${ORG_NAME}: ${title}` } };
+}
 
 export default function Home() {
   const { books, parts } = getLibrary();
@@ -114,9 +129,6 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="site-footer">
-        Content from the <code>robotics-basics</code> repository. Reading progress is stored only in this browser.
-      </footer>
     </main>
   );
 }

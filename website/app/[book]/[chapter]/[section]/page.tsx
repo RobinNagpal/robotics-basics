@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getLibrary, locate } from '@/lib/content';
+import { getLibrary, locate, type Book, type Chapter, type Section } from '@/lib/content';
 import { audioFor } from '@/lib/audio';
 import { renderSection } from '@/lib/markdown';
 import BookSidebar, { type SidebarChapter } from '@/components/BookSidebar';
@@ -9,6 +9,8 @@ import Toc from '@/components/Toc';
 import ReaderEffects from '@/components/ReaderEffects';
 import MobileNavToggle from '@/components/MobileNavToggle';
 import PageAudio from '@/components/PageAudio';
+import JsonLd, { breadcrumbs, graph, organization } from '@/components/JsonLd';
+import { absoluteUrl, pageMetadata } from '@/lib/site';
 
 type Params = { params: Promise<{ book: string; chapter: string; section: string }> };
 
@@ -20,17 +22,45 @@ export function generateStaticParams() {
   );
 }
 
+// A chapter with several sections names itself in the browser tab, because
+// many section titles are only unique within their chapter: every solution
+// chapter has a page called "What it is", and several books have an
+// "Overview". The title alone would then be the same in a dozen tabs.
+function baseTitle(chapter: Chapter, section: Section): string {
+  return chapter.sections.length > 1 ? `${chapter.title} — ${section.title}` : section.title;
+}
+
+// The By Example books share their chapter plan, so the same chapter and
+// section titles appear in more than one book. Search engines read two pages
+// with one title as two copies of one page, so a title that is not unique in
+// the whole library also names its book.
+let titleCounts: Map<string, number> | undefined;
+function pageTitle(book: Book, chapter: Chapter, section: Section): string {
+  if (!titleCounts) {
+    titleCounts = new Map();
+    for (const b of getLibrary().books)
+      for (const c of b.chapters)
+        for (const s of c.sections) {
+          const t = baseTitle(c, s);
+          titleCounts.set(t, (titleCounts.get(t) ?? 0) + 1);
+        }
+  }
+  const title = baseTitle(chapter, section);
+  return (titleCounts.get(title) ?? 0) > 1 ? `${title} (${book.title})` : title;
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = await params;
   const found = locate(p.book, p.chapter, p.section);
   if (!found) return {};
-  // A chapter with several sections names itself in the browser tab, because
-  // many section titles are only unique within their chapter: every solution
-  // chapter has a page called "What it is", and several books have an
-  // "Overview". The title alone would then be the same in a dozen tabs.
-  const { chapter, section } = found;
-  const title = chapter.sections.length > 1 ? `${chapter.title} — ${section.title}` : section.title;
-  return { title, description: section.summary || chapter.summary };
+  const { book, chapter, section } = found;
+  const title = pageTitle(book, chapter, section);
+  return pageMetadata({
+    title,
+    description: section.summary || chapter.summary || book.description,
+    path: section.url,
+    type: 'article',
+  });
 }
 
 export default async function SectionPage({ params }: Params) {
@@ -54,6 +84,34 @@ export default async function SectionPage({ params }: Params) {
 
   return (
     <div className="reader" data-accent={book.accent}>
+      <JsonLd
+        data={graph(
+          {
+            '@type': 'TechArticle',
+            headline: section.title,
+            description: section.summary || chapter.summary || undefined,
+            url: absoluteUrl(section.url),
+            mainEntityOfPage: absoluteUrl(section.url),
+            articleSection: chapter.title,
+            inLanguage: 'en',
+            wordCount: section.words,
+            timeRequired: `PT${section.minutes}M`,
+            isAccessibleForFree: true,
+            author: { '@id': organization['@id'] },
+            publisher: { '@id': organization['@id'] },
+            isPartOf: { '@id': `${absoluteUrl(book.url)}#book`, '@type': 'Book', name: book.title, url: absoluteUrl(book.url) },
+          },
+          breadcrumbs([
+            { name: 'Library', path: '/' },
+            { name: book.title, path: book.url },
+            // The same trail the page shows: the chapter is its place on the
+            // book's page. A chapter with one section is named only once,
+            // because its one section usually carries the chapter's title.
+            ...(chapter.sections.length > 1 ? [{ name: chapter.title, path: `${book.url}#${chapter.slug}` }] : []),
+            { name: section.title, path: section.url },
+          ]),
+        )}
+      />
       <ReaderEffects
         url={section.url}
         title={section.title}

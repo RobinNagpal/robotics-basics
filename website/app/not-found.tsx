@@ -1,4 +1,8 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+// Next marks this page noindex by itself, so only the title is set here.
+export const metadata: Metadata = { title: 'Page not found' };
 
 export default function NotFound() {
   return (

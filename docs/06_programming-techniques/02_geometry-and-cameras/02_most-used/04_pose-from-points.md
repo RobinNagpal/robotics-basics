@@ -335,9 +335,8 @@ can find points on it in a colour picture, and here are the concrete places.
   the camera's frame. Hand-eye calibration then compares those poses with the arm's,
   as the [calibration](03_calibration.md#a-x--x-b-in-plain-words) page shows.
 - **Keypoint models.** A neural network finds named points on an object, such as a
-  mug's handle and rim, and PnP turns them into a pose. Book 7's
-  [keypoints and object pose](../../../07_learned-models/03_seeing-models/02_most-used/04_keypoints-and-object-pose.md#from-keypoints-to-pose)
-  describes this split: the network finds the points, and geometry does the rest.
+  mug's handle and rim, and PnP turns them into a pose. The network finds the
+  points, and geometry does the rest.
 - **Matching against a stored picture.** A program stores a picture of a boxed
   product with the 3D position of each of its features. At run time it matches
   features in the new picture to the stored ones, then runs PnP inside RANSAC.
@@ -419,13 +418,12 @@ viewing angle, because a face-on marker gives a poor rotation.
 
 ## 9. The learned alternative
 
-Book 7's
-[keypoints and object pose](../../../07_learned-models/03_seeing-models/02_most-used/04_keypoints-and-object-pose.md)
-describes two learned ways to get the same six numbers. A keypoint model, such
+There are two learned ways to get the same six numbers. A keypoint model, such
 as DOPE, finds named points on the object in a messy picture, and PnP from this
 page still turns those points into the pose. In other words, the network does
 the finding and the geometry does the rest. A render-and-compare model, such as MegaPose or
-FoundationPose, draws the object's CAD model at a guessed pose and corrects the
+[FoundationPose](../../../07_lay-of-the-land/02_vision/03_architecture-overviews/07_foundationpose.md),
+draws the object's CAD model at a guessed pose and corrects the
 guess until the drawing matches the photo. It needs no chosen points, and it
 works on an object it was not trained on. The learned models win in clutter, and
 on objects with no marker or clear corners to find. PnP alone still wins when

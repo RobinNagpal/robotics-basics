@@ -156,31 +156,19 @@ the most used techniques first and the ones used less often second. Each page
 works a real example, says where the technique is used on an arm and where it
 fails, and lists the libraries that already provide it.
 
-**[Learned models](docs/07_learned-models/01_what-models-are/01_what-a-model-is.md)**
-is the catalogue of models for an arm, and it assumes you have never met a
-model. Its first chapter explains
-what a model is, how one learns from examples, what is inside a neural network,
-the kinds of learning, and where the training data comes from. Its second
-chapter covers classical machine learning, the learned methods that are not
-neural networks: regression, decision trees and forests, Gaussian processes,
-nearest neighbours, mixture models, movement primitives and more.
-[The map of models](docs/07_learned-models/01_what-models-are/06_the-map-of-models.md)
-then splits the neural network models into seven families — models that see, that work in 3D,
-that choose a grasp, that move the arm, that understand words, that predict
-what happens next, and that make sense of touch and force — and each family has
-an overview page and one page per kind of model, with diagrams on every page. The
-most used kinds come first in each family, then the ones used less often. The
-last chapter takes a model onto the arm: fine-tuning it, running it, testing it
-properly, and knowing when it is unsure.
-
-Programming techniques and learned models are written to be read together.
-Every programming techniques page ends with the learned model that does the same
-job, every learned models page ends with the written technique, and both maps
-share one table that starts from the job the arm has to do.
+**[Robotics: Lay of the Land](docs/07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md)**
+is a map of what goes into a robot arm today, as of November 2026. Each chapter
+is one area: vision, grasping, action and policies, motion planning and control,
+and touch and force sensing. Each area sorts its models into those in use now,
+those coming next and those recently replaced, with a table to compare them, and
+gives every model an architecture overview: its layers in the order data flows,
+what is new about it, where it is better or falls short, and how far it is used
+in real products. Vision and action also have pages on the techniques, pipelines
+and tools around the models.
 
 **[Neural networks and AI models](docs/05_neural-networks/01_what-learning-means/01_how-rules-do-the-work.md)**
 comes before both of them, and it is the one book that explains the machinery
-rather than cataloguing it. It is for a reader who knows some maths, some
+rather than mapping it. It is for a reader who knows some maths, some
 science and some programming, and nothing at all about machine learning, so it
 starts with why some jobs cannot be written as rules, works one neuron out by
 hand, and builds up through layers, loss, gradient descent and
@@ -203,7 +191,7 @@ docs/03_frameworks/       tools and simulators, gripping, arm movement, training
 docs/04_ros-and-rviz/     ROS and the RViz 3D viewer
 docs/05_neural-networks/        how a neural network works and how a model is trained
 docs/06_programming-techniques/ the algorithms arm software is built from
-docs/07_learned-models/         every kind of learned model a robot arm uses
+docs/07_lay-of-the-land/        the models and tools in use on robot arms in 2026, by area
 docs/08_seeing-the-glasses/     one perception problem, answered six ways
 docs/09_pushing-the-glasses-apart/  one manipulation problem, answered six ways
 ```

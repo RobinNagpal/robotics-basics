@@ -556,10 +556,10 @@ claim to check with a measurement rather than a rule to apply.
 - [Fine-tuning and adapters](../07_pretraining-and-adapting/03_fine-tuning-and-adapters.md)
   is where overfitting does the most damage, because a fine-tune often has only
   a few dozen demonstrations.
-- [Evaluation and failure](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/03_evaluation-and-failure.md)
-  is the catalogue page for testing a model on a real arm.
-- [Where the data comes from](../../07_learned-models/01_what-models-are/05_where-the-data-comes-from.md)
-  describes how robot datasets are collected, which decides where the seams are.
+- [Evaluating policies](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#5--evaluating-policies)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) describes how teams test a robot policy on a real arm and in simulation.
+- [Collecting demonstrations](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#1--collecting-demonstrations)
+  describes how robot datasets are recorded, which decides where the seams are.
 
 ---
 

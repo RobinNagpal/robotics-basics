@@ -636,14 +636,14 @@ the model rather than its punctuation.
 - [Depth and the third dimension](../09_models-that-see/04_depth-and-3d.md) gives
   the stereo arithmetic, and the difference between relative depth and metric
   depth that section 4 leans on.
-- [Object
-  detection](../../07_learned-models/03_seeing-models/02_most-used/01_object-detection.md)
-  is the catalogue of real detectors, with what each one costs and where each one
-  fails. Turn to it when the recipe in section 2 has you choosing a starting
-  point.
-- [Vision-language
-  models](../../07_learned-models/07_language-models/02_most-used/02_vision-language-models.md)
-  is the matching catalogue for section 6, listing the models that take a picture
+- [Vision models: now, next and recently
+  retired](../../07_lay-of-the-land/02_vision/02_vision-models-now-next-and-recently-retired.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the real detectors
+  and says which ones teams use in 2026. Turn to it when the recipe in section 2 has you
+  choosing a starting point.
+- [Reasoning and planning
+  models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)
+  is the matching page for section 6, naming the models that take a picture
   and a question.
 
 ---

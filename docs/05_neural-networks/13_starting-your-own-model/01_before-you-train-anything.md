@@ -553,12 +553,8 @@ labels can be trusted, and which set you may read only once. The next page start
   explains why the split of section 5 is needed, and the other ways information leaks across it.
 - [Running and evaluating a model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md)
   takes the one number of section 2 onto a real arm, where every trial costs time.
-- [Nearest neighbours and locally weighted regression](../../07_learned-models/02_classical-machine-learning/02_most-used/04_nearest-neighbours-and-locally-weighted-regression.md)
-  is the catalogue entry for the third baseline of section 3, including when it is worth
-  keeping as the finished answer.
-- [Evaluation and failure](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/03_evaluation-and-failure.md)
-  lists what people actually report when they measure a model on an arm, and what those
-  reports leave out.
+- [Evaluating policies](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#5--evaluating-policies)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) describes how teams measure a model on an arm, in trials and in simulation.
 
 ---
 

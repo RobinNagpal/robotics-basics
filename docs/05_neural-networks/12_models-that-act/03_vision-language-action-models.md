@@ -720,10 +720,6 @@ have to be. Once the task arrives as input, teaching a robot something new stops
 problem and becomes a recording problem, and that is a different kind of engineering from
 everything else in this book.
 
-The next book works through what each route costs, and measures the trade-off on a worked
-example, in [prompting with a
-demonstration](../../07_learned-models/10_making-models-work-on-an-arm/03_also-used/02_prompting-with-a-demonstration.md).
-
 ---
 
 ## 9. Where to read next
@@ -738,10 +734,9 @@ demonstration](../../07_learned-models/10_making-models-work-on-an-arm/03_also-u
   changes none of its weights.
 - [Running and evaluating a model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md)
   takes section 7's latency arithmetic further and says how to test a policy honestly.
-- [Vision-language-action models](../../07_learned-models/07_language-models/02_most-used/01_vision-language-action-models.md)
-  in the next book is the catalogue for this family, with the named models and their costs.
-- [Vision-language models](../../07_learned-models/07_language-models/02_most-used/02_vision-language-models.md)
-  is the catalogue for the body these models are built from.
+- [Robot policy models (VLAs)](../../07_lay-of-the-land/04_action-and-policies/03_robot-policy-models-vlas.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the models of this family that teams use in 2026, the ones still coming,
+  and the ones recently overtaken.
 
 ---
 

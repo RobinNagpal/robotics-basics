@@ -216,15 +216,17 @@ is why this chapter comes first after the introduction.
   where the camera should look next, which needs the camera's pose for each
   candidate view.
 
-Book 6 has learned models that do parts of this job differently.
-[Depth from pictures](../../07_learned-models/03_seeing-models/03_also-used/02_depth-from-pictures.md)
+[Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md)
+describes learned models that do parts of this job differently.
+[Depth from pictures](../../07_lay-of-the-land/02_vision/03_architecture-overviews/04_depth-anything-3.md)
 guesses a depth for every pixel from a colour picture alone, or from a stereo
 pair, which replaces the depth sensor but not the pinhole model, because the
 guessed depth still goes through the same formula. So multi-view geometry is the
 measured alternative to that guess.
-[Keypoints and object pose](../../07_learned-models/03_seeing-models/02_most-used/04_keypoints-and-object-pose.md)
+An object pose model, such as
+[FoundationPose](../../07_lay-of-the-land/02_vision/03_architecture-overviews/07_foundationpose.md),
 estimates an object's full pose, a rotation and a shift, which is a rigid
-transform in the camera's frame. Most of those models find keypoints and then
+transform in the camera's frame. Some pose models find keypoints and then
 hand them to [pose from points](02_most-used/04_pose-from-points.md) for the
 last step. Both kinds of model still need the lens numbers and the camera's pose
 that calibration measures, so no learned model removes the need for this

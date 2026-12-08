@@ -658,9 +658,10 @@ one of those counts further.
   further, to depth pictures, point clouds and gripper states.
 - [Scale, data and compute](../07_pretraining-and-adapting/02_scale-data-and-compute.md)
   takes this counting up to whole training runs and explains what a graphics card is.
-- [Running a model on a robot](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/02_running-a-model-on-a-robot.md)
-  is the catalogue page for the practical side of
-  [the memory bill](#6-the-memory-bill-in-gigabytes).
+- [Running it on the robot](../../07_lay-of-the-land/02_vision/04_vision-techniques-and-pipelines-for-robot-arms.md#5--running-it-on-the-robot)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) covers the practical side of
+  [the memory bill](#6-the-memory-bill-in-gigabytes): lower precision, compiled
+  engines and the small computers that arms carry.
 
 ---
 

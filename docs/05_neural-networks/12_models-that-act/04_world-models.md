@@ -536,12 +536,9 @@ deliberately recording contact rather than only success.
   steps to produce one frame.
 - [The map of models](../14_using-a-model-for-real/02_the-map-of-models.md) is the closing
   page of this book, and it puts world models beside every other family in one place.
-- [World models](../../07_learned-models/08_world-models/01_overview.md) in the next book
-  is the catalogue for this family, and
-  [learned dynamics models](../../07_learned-models/08_world-models/02_most-used/01_learned-dynamics-models.md),
-  [video prediction models](../../07_learned-models/08_world-models/03_also-used/01_video-prediction-models.md)
-  and [learned simulators](../../07_learned-models/08_world-models/03_also-used/02_learned-simulators.md)
-  give the named models of each kind and what each one costs.
+- [World foundation models](../../07_lay-of-the-land/04_action-and-policies/04_architecture-overviews/03_world-foundation-models.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) describes the named video prediction models of this family and where they
+  fall short.
 
 ---
 

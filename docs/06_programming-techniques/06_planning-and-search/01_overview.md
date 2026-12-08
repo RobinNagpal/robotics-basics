@@ -10,7 +10,8 @@ rules that a program follows, so none of them is trained on examples.
 This page is the overview of the chapter, and it answers four questions. The first
 two are what job these techniques do for an arm, and what each of the six does in
 one line. The other two are how they work together on one real move, and how this
-chapter connects to the rest of the book and to the learned planners of Book 6.
+chapter connects to the rest of the book and to the learned planners of
+[Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md).
 
 It is for a reader who knows what a joint, a joint angle and a frame are, at the
 level of Book 1's
@@ -267,11 +268,11 @@ input from the first four categories and hands its result to the sixth.
   decides which move to plan next, and when the choice is between several places
   to go, it may use graph search itself.
 
-Book 6 has learned versions of some of these techniques, because
-[learned motion planners](../../07_learned-models/06_movement-models/03_also-used/02_learned-motion-planners.md)
-covers networks that suggest routes, networks that check for collisions, and
-networks that do inverse kinematics. That page's advice agrees with this chapter,
-since for moving through open space an ordinary planner is usually the better
+Some of these techniques have learned versions: networks that suggest routes,
+networks that check for collisions, and networks that do inverse kinematics.
+[Neural motion planners](../../07_lay-of-the-land/05_motion-planning-and-control/03_architecture-overviews/04_neural-motion-planners.md)
+describes the first kind, and it notes that they are still mostly research.
+For moving through open space an ordinary planner is usually the better
 tool. This is because it is fast enough, it checks every move, and it needs no
 training. So learned helpers earn their place only when the same kind of problem
 comes up many thousands of times and the answer is needed in the same short time

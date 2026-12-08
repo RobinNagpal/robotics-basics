@@ -318,9 +318,7 @@ arm, and here are the concrete places.
 
 - **Turning a detection into a grasp target.** A detector gives a box around a mug.
   The program takes the middle pixel, reads its depth, and back-projects it. That
-  point, moved into the base frame, is where the gripper goes. Book 7's
-  object detection
-  page walks through this.
+  point, moved into the base frame, is where the gripper goes.
 - **Making a point cloud for the rest of the pipeline.** Plane removal, clustering,
   nearest-neighbour search and ICP all start from back-projected points. The
   project [v1-touch-biggest-face](https://github.com/RobinNagpal/robot-arm-projects/blob/main/v1-touch-biggest-face/docs/step2-pictures-to-points.md)
@@ -422,16 +420,17 @@ one model per lens, plus the transform between them.
 ## 7. The learned alternative
 
 No learned model replaces the pinhole model itself, because learned models that
-measure need the same rule. Book 7's
-[depth from pictures](../../../07_learned-models/03_seeing-models/03_also-used/02_depth-from-pictures.md)
+measure need the same rule.
+[Depth Anything 3](../../../07_lay-of-the-land/02_vision/03_architecture-overviews/04_depth-anything-3.md)
 guesses a depth for each pixel from colour alone, and
-[keypoints and object pose](../../../07_learned-models/03_seeing-models/02_most-used/04_keypoints-and-object-pose.md)
-finds named points on an object in the picture. Both answers still go through
+[FoundationPose](../../../07_lay-of-the-land/02_vision/03_architecture-overviews/07_foundationpose.md)
+finds an object's pose by drawing the object at many guessed poses and comparing
+each drawing with the picture. Both answers still go through
 the projection or back-projection formula on this page. The real alternative is
 to skip the camera model and train a **policy**, a network that turns pictures
-straight into arm movements, as Book 7's
-[movement models](../../../07_learned-models/06_movement-models/01_overview.md)
-do. Such a policy absorbs distortion and odd lenses without anyone describing
+straight into arm movements, as the
+[robot policy models](../../../07_lay-of-the-land/04_action-and-policies/03_robot-policy-models-vlas.md)
+in Robotics: Lay of the Land do. Such a policy absorbs distortion and odd lenses without anyone describing
 them. But it needs tens to hundreds of demonstrations for each task, and a
 camera moved by a few centimetres can confuse it. It also cannot tell you when
 it is wrong, while every number in the pinhole model can be checked with a

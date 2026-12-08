@@ -564,8 +564,8 @@ rather than after it.
   cannot leak.
 - [The training loop](../03_how-training-works/04_the-training-loop.md) is where
   the loop, the optimiser and the checkpoint of section 6 come from.
-- [Evaluation and failure](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/03_evaluation-and-failure.md)
-  in the catalogue book is what the fourth rung becomes once the model is on a real
+- [Evaluating policies](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#5--evaluating-policies)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) is what the fourth rung becomes once the model is on a real
   arm, where the number to beat is counted in trials rather than in loss.
 
 ---

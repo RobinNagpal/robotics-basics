@@ -550,11 +550,13 @@ as a result.
 - [Running and evaluating a model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md)
   explains how to measure the real job honestly, which is the hold-out check this
   page leaned on.
-- [Reward and progress models](../../07_learned-models/06_movement-models/03_also-used/03_reward-and-progress-models.md)
-  is the catalogue page for learned rewards on arms, and it names the real models.
-- [Evaluation and failure](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/03_evaluation-and-failure.md)
-  covers what failure looks like on a real arm, and how often it is measured
-  wrongly.
+- [Learned reward
+  models](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#learned-reward-models)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) covers learned rewards on arms, and names the real tools.
+- [Evaluating
+  policies](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#5--evaluating-policies)
+  describes how teams test a policy on a real arm, and why small changes swing
+  the result.
 
 ---
 

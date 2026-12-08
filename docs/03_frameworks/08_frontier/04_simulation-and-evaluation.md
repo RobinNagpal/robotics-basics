@@ -501,9 +501,10 @@ License but OpenMDW 1.1, so the warning above about the code licence differing f
 the model licence has to be checked again rather than carried over. And the newer
 family takes a sequence of actions as an input and predicts the video those actions
 would cause, which is the property that makes a video model usable as a world model
-rather than only as a way of making pictures. The models catalogue works through what
-that is good for, and what it costs to run, in
-[video prediction models](../../07_learned-models/08_world-models/03_also-used/01_video-prediction-models.md#51-cosmos-3).
+rather than only as a way of making pictures.
+[Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md)
+describes how these models work and where they fall short, in
+[world foundation models](../../07_lay-of-the-land/04_action-and-policies/04_architecture-overviews/03_world-foundation-models.md).
 
 ### 4.4 World models that actually shipped, inside policies
 

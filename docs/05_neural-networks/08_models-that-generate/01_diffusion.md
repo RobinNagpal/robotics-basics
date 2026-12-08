@@ -624,9 +624,9 @@ where the next page starts.
   a camera picture becomes the numbers a conditioned denoiser is handed.
 - [World models](../12_models-that-act/04_world-models.md) generates what the
   scene will look like after an action rather than what action to take.
-- [Diffusion and flow policies in the model
-  catalogue](../../07_learned-models/06_movement-models/02_most-used/03_diffusion-and-flow-policies.md)
-  lists the named models of this kind that people run on arms.
+- [Diffusion Policy and
+  ACT](../../07_lay-of-the-land/04_action-and-policies/04_architecture-overviews/09_diffusion-policy-act.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) describes the diffusion policy that people most often run on arms.
 
 ---
 

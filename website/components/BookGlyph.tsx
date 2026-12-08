@@ -100,8 +100,9 @@ export default function BookGlyph({ slug }: { slug: string; accent: Accent }) {
     );
   }
 
-  // Learned Models: a small network, three layers of neurons joined by weights.
-  if (slug === 'learned-models') {
+  // Robotics: Lay of the Land: a small network, three layers of neurons joined by
+  // weights, for a book that is mostly a map of models.
+  if (slug === 'lay-of-the-land') {
     const left = [18, 40, 62];
     const mid = [12, 30, 50, 68];
     const right = [28, 52];

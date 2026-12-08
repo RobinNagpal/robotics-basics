@@ -13,7 +13,8 @@ This page is for a reader who knows what a point cloud, a camera frame and a
 joint angle are, as Books 1 and 2 explain, but who has not met these techniques
 before. It says what the chapter's five technique pages cover, which question
 each one answers for an arm, how they compare, and how they connect to the rest
-of this book and to the learned models in Book 6.
+of this book and to the learned models in
+[Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md).
 
 ## Contents
 
@@ -225,15 +226,14 @@ chapters and feeds its results to later ones.
   contain the masses and friction numbers that
   [system identification](03_also-used/01_system-identification.md) measures.
 
-Book 6 covers learned models that do some of the same jobs in a different way.
-For example, a
-[point cloud model](../../07_learned-models/04_3d-models/02_most-used/01_point-cloud-models.md)
-can label which points are table and which are object, and a
-[keypoint and pose model](../../07_learned-models/03_seeing-models/02_most-used/04_keypoints-and-object-pose.md)
+Learned models do some of the same jobs in a different way. For example, a
+point cloud model can label which points are table and which are object, and a
+pose model such as
+[FoundationPose](../../07_lay-of-the-land/02_vision/03_architecture-overviews/07_foundationpose.md)
 can give an object's position and direction directly from a picture. A learned
-tracker, described in
-[tracking and motion](../../07_learned-models/03_seeing-models/03_also-used/03_tracking-and-motion.md),
-can follow objects that a constant-speed model cannot. However, the written
+tracker, such as the
+[4D point trackers](../../07_lay-of-the-land/02_vision/03_architecture-overviews/11_4d-point-tracking.md),
+can follow motion that a constant-speed model cannot. However, the written
 techniques in this chapter need no training data, give the same answer for the
 same input (apart from RANSAC's random choices), and state how far off they
 might be. The learned models, in return, handle shapes and movements that are
@@ -242,9 +242,9 @@ finds the object, and a fit measures it.
 
 Even the learned models rest on this chapter, because training a neural network
 means making the sum of its squared errors, or a similar number, as small as
-possible. That is the same idea as least squares, as the page
-[how a model learns](../../07_learned-models/01_what-models-are/02_how-a-model-learns.md)
-explains.
+possible. That is the same idea as least squares, as
+[the score of being wrong](../../05_neural-networks/03_how-training-works/01_the-score-of-being-wrong.md)
+in the Neural Networks book explains.
 
 ---
 

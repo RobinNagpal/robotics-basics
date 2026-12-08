@@ -253,9 +253,6 @@ network.
 - [The score of being wrong](../03_how-training-works/01_the-score-of-being-wrong.md)
   starts the chapter that searches for the weights and biases this page chose by
   hand.
-- [Inside a neural network](../../07_learned-models/01_what-models-are/03_inside-a-neural-network.md)
-  is the short version of the same ideas in the catalogue of models, and it
-  carries on into the layer types used for pictures and sentences.
 
 ---
 

@@ -604,13 +604,10 @@ verifiers](../11_learning-from-outcomes/02_rewards-preferences-and-verifiers.md)
   verifiers](../11_learning-from-outcomes/02_rewards-preferences-and-verifiers.md)
   is the general treatment of sections 4, 6 and 7, including where a reward comes
   from when nobody can write one.
-- [Language models](../../07_learned-models/07_language-models/01_overview.md) in
-  the catalogue of learned models describes what this family is used for on a robot
-  arm.
-- [Language models as
-  planners](../../07_learned-models/07_language-models/03_also-used/01_language-models-as-planners.md)
-  shows an instruction-tuned model turning a sentence into a sequence of steps for
-  an arm.
+- [Reasoning and planning
+  models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the instruction-tuned models that turn a sentence into a sequence
+  of steps for an arm.
 
 ---
 

@@ -306,10 +306,8 @@ wherever two lists of things must be paired one to one.
 
 - **Following objects from frame to frame.** This is the example on this page:
   matching each detected mug to the mug seen one frame ago, so that the robot keeps
-  a steady name for each object while it plans. Book 7's
-  [tracking and motion](../../../07_learned-models/03_seeing-models/03_also-used/03_tracking-and-motion.md)
-  page describes learned trackers, and most of them pair their boxes with the
-  Hungarian algorithm in exactly this way.
+  a steady name for each object while it plans. Most learned trackers pair their
+  boxes with the Hungarian algorithm in exactly this way.
 - **Matching detections to the robot's list of known objects.** A robot that keeps a
   list of objects on the table, with their poses, must decide after each new picture
   which detection is which listed object. This is the same problem as before, with
@@ -331,10 +329,9 @@ wherever two lists of things must be paired one to one.
   common rule keeps a match only if each patch is the other's nearest neighbour, and
   that rule is called a **mutual nearest neighbour** check, which is a cheap form of
   one-to-one matching.
-- **Training a learned detector.** Book 7's
-  [object detection](../../../07_learned-models/03_seeing-models/02_most-used/01_object-detection.md#transformers-a-fixed-set-of-answers)
-  page describes the DETR detector, which is trained by matching each real object to
-  exactly one of the model's answers, and that match is made with the Hungarian
+- **Training a learned detector.** The DETR family of detectors, which includes
+  [RF-DETR](../../../07_lay-of-the-land/02_vision/03_architecture-overviews/06_rf-detr.md),
+  is trained by matching each real object to exactly one of the model's answers, and that match is made with the Hungarian
   algorithm.
 
 ---
@@ -427,12 +424,13 @@ objects" needs a more general solver.
 Section 6 named a poor cost as the main weakness, and that is exactly where learning
 helps. There is no learned model that replaces the pairing step itself, because once
 the costs are known, the Hungarian algorithm finds the best pairing exactly and
-quickly. What learning improves is therefore the cost, not the pairing. Book 7's
-[tracking and motion](../../../07_learned-models/03_seeing-models/03_also-used/03_tracking-and-motion.md)
-describes trackers that also compare how the objects look, using an **embedding**,
+quickly. What learning improves is therefore the cost, not the pairing. Some learned
+trackers also compare how the objects look, using an **embedding**,
 which is a list of numbers that describes each box. Two look-alike objects that pass
 close to each other are then less likely to swap names, and a matching step still
-makes the pairs. SAM 2 works differently: you click once on an object, and it follows
+makes the pairs.
+[SAM 2](../../../07_lay-of-the-land/02_vision/03_architecture-overviews/12_sam-2.md)
+works differently: you click once on an object, and it follows
 the object's outline through a video from its memory of how it looked, with no
 pairing step. However, it needs a smooth video, and it cannot bridge a gap between
 separate photos. Position costs and this page's method are enough when objects stand

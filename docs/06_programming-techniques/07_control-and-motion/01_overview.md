@@ -9,7 +9,8 @@ means none of them is trained from data.
 This page is the overview of the chapter, and it answers four questions. What job
 do these techniques do for an arm, and what does each of the five do in one line?
 How do they work together on one real move, and how does this chapter connect to
-the rest of the book and to the learned movement models in Book 6?
+the rest of the book and to the learned movement models in
+[Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md)?
 
 It is written for a reader who knows what a joint, a joint angle and a motor are,
 at the level of Book 1's [arm overview](../../01_robotics-intro/03_arm/01_overview.md).
@@ -220,7 +221,7 @@ The move above hid one thing, which is that the three layers do not run at the s
 speed. A planner runs once per move and may take a tenth of a second or more, while
 a controller runs every millisecond. But some sources of targets sit in between those
 two: a camera-based loop may send a new target 30 times a second, and a learned
-policy from Book 6 often sends one 10 to 15 times a second.
+policy often sends one 10 to 15 times a second.
 
 Because of that gap, something has to fill it between a slow stream of targets and a
 fast controller. The picture below shows why that matters, by sending the same 10
@@ -274,16 +275,15 @@ actually happen.
   guarded move for the last 30 millimetres, then switch to impedance control to
   press.
 
-Book 6 has learned models that do parts of this job as well. For example, a
-[movement model](../../07_learned-models/06_movement-models/01_overview.md)
+Learned models do parts of this job as well. For example, a
+[robot policy model](../../07_lay-of-the-land/04_action-and-policies/03_robot-policy-models-vlas.md)
 decides where the arm should go next, from camera pictures, so it replaces the
 planner and sometimes the trajectory layer, but not the controller: its output is
-still a stream of joint targets that a PID loop must follow. A
-[learned arm model](../../07_learned-models/09_touch-and-body-models/03_also-used/02_learned-arm-models.md)
-predicts the torque a joint needs, and it usually corrects the physics model from the
+still a stream of joint targets that a PID loop must follow. A learned model of
+the arm's body predicts the torque a joint needs, and it usually corrects the physics model from the
 [arm dynamics](02_most-used/03_arm-dynamics.md) page rather than replacing it, so
 that the result can be added to a PID loop to make it follow more closely. A
-[force and slip model](../../07_learned-models/09_touch-and-body-models/02_most-used/01_force-and-slip-models.md)
+[touch model](../../07_lay-of-the-land/06_touch-and-force-sensing/02_touch-models.md)
 reads the touch signals that a force controller could then act on. None of these
 removes the need for the programmed loops on this chapter's pages, because they sit
 on top of those loops rather than in place of them.
@@ -306,8 +306,9 @@ on top of those loops rather than in place of them.
   shows these layers in ROS 2, with the settings that ship with them.
 - Book 3's [holding on](../../03_frameworks/02_gripping/05_holding-on.md#3-compliance-impedance-and-admittance)
   covers impedance and admittance from the gripper's point of view.
-- Book 7's [movement models overview](../../07_learned-models/06_movement-models/01_overview.md)
-  shows what a learned policy takes over, and what it still leaves to these loops.
+- [Robot policy models](../../07_lay-of-the-land/04_action-and-policies/03_robot-policy-models-vlas.md)
+  in Robotics: Lay of the Land shows the learned policies that send targets to
+  these loops.
 
 ---
 

@@ -623,15 +623,9 @@ amount of further training will fix.
   patches of section 2 through a whole vision transformer.
 - [Depth and 3D](../09_models-that-see/04_depth-and-3d.md) takes the depth
   pictures and point clouds of section 3 much further.
-- [Actions and
-  observations](../../07_learned-models/06_movement-models/02_most-used/04_actions-and-observations.md)
-  is the catalogue page on the action spaces real robot policies use.
-- [Point cloud
-  models](../../07_learned-models/04_3d-models/02_most-used/01_point-cloud-models.md)
-  lists the real models that read the order-free lists of section 3.
-- [Depth from
-  pictures](../../07_learned-models/03_seeing-models/03_also-used/02_depth-from-pictures.md)
-  covers the models that produce a depth picture from a colour one.
+- [Depth Anything
+  3](../../07_lay-of-the-land/02_vision/03_architecture-overviews/04_depth-anything-3.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) describes a current model that produces a depth picture from colour ones.
 
 ---
 

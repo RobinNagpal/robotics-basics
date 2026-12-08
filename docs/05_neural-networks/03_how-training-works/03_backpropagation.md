@@ -505,9 +505,6 @@ So clipping is the better trade.
 - [The shape of the numbers](../02_inside-a-network/10_the-shape-of-the-numbers.md)
   explains the tensors whose memory section 4 counted, and what fewer bytes per
   number buys you.
-- [How a model learns](../../07_learned-models/01_what-models-are/02_how-a-model-learns.md)
-  in the catalogue book gives the same story at the level of a whole robot
-  model.
 
 ---
 

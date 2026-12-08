@@ -138,9 +138,9 @@ ticks a second, that comes to 0.025 rad per tick.
 
 The joint limits above apply to any command source, but one source needs more care
 than the rest. A learned policy is a neural network that turns camera pictures and
-joint angles into commands, and Book 7's
-[movement models](../../../07_learned-models/06_movement-models/01_overview.md)
-chapter describes them. Unlike a planner, a policy has no built-in idea of the
+joint angles into commands, and the
+[robot policy models](../../../07_lay-of-the-land/04_action-and-policies/03_robot-policy-models-vlas.md)
+page of Robotics: Lay of the Land lists them. Unlike a planner, a policy has no built-in idea of the
 arm's limits or of obstacles, and Book 3's
 [learned motion](../../../03_frameworks/03_arm-movement/05_learned-motion.md#5-the-four-things-a-policy-does-not-have)
 page lists what it lacks. So its output must be checked every single time.
@@ -180,10 +180,6 @@ checks are these.
    keep-out zone. The tool position is computed from the joint targets with
    forward kinematics.
 6. The expected force is within limits, and the measured force is too.
-
-Book 7's
-[safety checks around a model](../../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/02_running-a-model-on-a-robot.md#7-safety-checks-around-a-model)
-gives the same list from the model's side.
 
 ### Workspace boxes and keep-out zones
 
@@ -303,10 +299,10 @@ and the measured joint torques. It uses a filtered signal, a threshold with
 hysteresis, and a short debounce, as the
 [sensor streams](../../04_fitting-and-estimation/02_most-used/04_sensor-streams.md#thresholds-that-do-not-flicker-hysteresis-and-debouncing)
 page explains. But the debounce must be short, because every millisecond of
-waiting lets the force grow further. Book 7's
-[collision and failure detection](../../../07_learned-models/09_touch-and-body-models/02_most-used/02_collision-and-failure-detection.md)
-page covers the expected-against-measured torque method, and the learned
-versions of it.
+waiting lets the force grow further. The page on
+[force-torque contact and collision detection](../../../07_lay-of-the-land/06_touch-and-force-sensing/03_architecture-overviews/01_force-torque-contact-collision-detection.md)
+in Robotics: Lay of the Land describes the expected-against-measured method that
+cobots use.
 
 ### The steps as pseudocode
 
@@ -354,9 +350,7 @@ are the common places.
 
 - **Running a learned policy.** Every output is checked for limits, jumps and
   workspace before it reaches the arm. The first runs are made slowly with a
-  person holding the emergency stop, as Book 7's
-  [running a model on a robot](../../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/02_running-a-model-on-a-robot.md#7-safety-checks-around-a-model)
-  page describes.
+  person holding the emergency stop.
 - **Teleoperation.** A person steers the arm with a joystick or a second arm. A
   watchdog stops the arm if the link drops, and a workspace box stops the person
   steering it into the table.
@@ -494,15 +488,12 @@ not.
 ## 9. The learned alternative
 
 Because the value of this layer is that every rule is plain, can be read, and does
-the same thing every time, there is no learned model that replaces it. Book 6 says
-the same from the model's side: its
-[safety checks around a model](../../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/02_running-a-model-on-a-robot.md#7-safety-checks-around-a-model)
-are rules written by people, like the ones on this page. Learned models can add
-to one part of the layer, the contact checks. Book 7's
-[collision and failure detection](../../../07_learned-models/09_touch-and-body-models/02_most-used/02_collision-and-failure-detection.md)
-page covers detectors that learn the normal gap between expected and measured
-torque, or notice a dropped object, and says they are worth adding when the
-textbook model's errors force the stop line so high that gentle bumps are missed.
+the same thing every time, there is no learned model that replaces it. Learned models can add to one part
+of the layer, the contact checks. Small learned classifiers on top of the force
+signals, described in
+[force-torque contact and collision detection](../../../07_lay-of-the-land/06_touch-and-force-sensing/03_architecture-overviews/01_force-torque-contact-collision-detection.md),
+can learn the normal gap between expected and measured torque, or notice a
+dropped object. They are worth adding when the textbook model's errors force the stop line so high that gentle bumps are missed.
 Like this layer, they sit on top of the certified safety function, never instead
 of it.
 

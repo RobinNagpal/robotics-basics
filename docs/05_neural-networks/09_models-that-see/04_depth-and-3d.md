@@ -366,9 +366,9 @@ glass before the fingers close. It therefore drives into the glass and knocks it
 over, and nothing in the depth map warned it. The usual answers are to find the
 transparent object in the colour picture and fill its depth in from a model
 trained for that job, or to feel for the surface with a force sensor instead of
-trusting the camera. The catalogue page on [depth from
-pictures](../../07_learned-models/03_seeing-models/03_also-used/02_depth-from-pictures.md)
-names the models built for transparent objects.
+trusting the camera. The section on [transparent and shiny
+objects](../../07_lay-of-the-land/02_vision/04_vision-techniques-and-pipelines-for-robot-arms.md#transparent-and-shiny-objects)
+in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) lists the methods teams use for them.
 
 ---
 
@@ -540,9 +540,7 @@ nobody stood at the mug fills 56, drawn from the same fitted scene.
 
 Asking what the shelf looks like from above, without moving the camera there, is
 worth a great deal to a grasp planner. A grasp is chosen from a shape, and a
-shape built from one viewpoint is missing its back. The catalogue page on [scene
-reconstruction](../../07_learned-models/04_3d-models/02_most-used/02_scene-reconstruction.md)
-lists the real systems of both kinds. In 2026 a depth camera is still what
+shape built from one viewpoint is missing its back. In 2026 a depth camera is still what
 measures the table in front of the arm, while a fitted scene is what you build
 when you need the whole object or a view from somewhere the camera cannot go.
 
@@ -565,15 +563,10 @@ when you need the whole object or a view from somewhere the camera cannot go.
   before section 6's layers.
 - [World models](../12_models-that-act/04_world-models.md) uses learned scene
   descriptions of the kind in section 7 to predict what happens next.
-- [Depth from
-  pictures](../../07_learned-models/03_seeing-models/03_also-used/02_depth-from-pictures.md)
-  is the catalogue of the real single-picture and stereo depth models, including
-  those built for transparent objects.
-- [Point cloud
-  models](../../07_learned-models/04_3d-models/02_most-used/01_point-cloud-models.md)
-  is the catalogue for section 6's networks that read points directly, inside the
-  wider [3D models](../../07_learned-models/04_3d-models/01_overview.md)
-  chapter.
+- [Depth Anything
+  3](../../07_lay-of-the-land/02_vision/03_architecture-overviews/04_depth-anything-3.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) describes a current model that estimates depth and camera position from
+  ordinary pictures.
 
 ---
 

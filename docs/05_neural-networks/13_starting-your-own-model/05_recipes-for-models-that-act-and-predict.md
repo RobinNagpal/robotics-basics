@@ -702,10 +702,10 @@ arm itself, and at the start that is worth more than everything the other famili
   on.
 - [Running and evaluating a model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md)
   takes over once a policy works, and sets out the timing budget in full.
-- [Behaviour cloning](../../07_learned-models/06_movement-models/02_most-used/01_behaviour-cloning.md)
-  in the catalogue of movement models lists the published policies of this kind.
-- [Vision-language-action models](../../07_learned-models/07_language-models/02_most-used/01_vision-language-action-models.md)
-  in the same catalogue gives the current models and their licences.
+- [Behaviour cloning with action chunks](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#behaviour-cloning-with-action-chunks)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the published policies of this kind.
+- [Robot policy models (VLAs)](../../07_lay-of-the-land/04_action-and-policies/03_robot-policy-models-vlas.md)
+  in the same book gives the current models and their licences.
 
 ---
 

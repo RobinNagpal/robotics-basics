@@ -845,14 +845,15 @@ what falls between two checks.
 
 ## 11. The learned alternative
 
-Section 10 weighed sampling against the two written alternatives, and Book 7's
-[learned motion planners](../../../07_learned-models/06_movement-models/03_also-used/02_learned-motion-planners.md)
-page covers a third one, which is networks that either help this planner or stand
-in for it. A
-[learned sampler](../../../07_learned-models/06_movement-models/03_also-used/02_learned-motion-planners.md#3-how-a-learned-route-planner-works)
-picks its samples where routes usually pass, such as the front of a gap between
+Section 10 weighed sampling against the two written alternatives, and there is a
+third one, which is networks that either help this planner or stand in for it. A
+learned sampler picks its samples where routes usually pass, such as the front of a gap between
 shelves, which is exactly the fix for the narrow gap in section 8. A learned route
-planner, such as Motion Policy Networks, gives a whole route from a point cloud in
+planner, such as
+[Motion Policy Networks](../../../07_lay-of-the-land/05_motion-planning-and-control/03_architecture-overviews/07_mpinets.md)
+or the newer
+[neural motion planners](../../../07_lay-of-the-land/05_motion-planning-and-control/03_architecture-overviews/04_neural-motion-planners.md),
+gives a whole route from a point cloud in
 about the same short time every run. A learned collision checker also gives a
 quick guess for the thousands of checks a search makes. These win when planning is
 usually fast but sometimes far too slow, in a cell with a strict cycle time. In

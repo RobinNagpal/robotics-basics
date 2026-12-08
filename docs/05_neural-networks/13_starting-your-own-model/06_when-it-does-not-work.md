@@ -453,9 +453,8 @@ Training again with the colour readings left out gives 98.5% on the trained kind
 99.7% with them, and 59.7% on kinds it never saw, against 1.2% with them.
 
 So removing the colour readings cost 1.2 points on familiar objects and gained 58.5 points
-on new ones. [Where the data comes
-from](../../07_learned-models/01_what-models-are/05_where-the-data-comes-from.md)
-describes how robot datasets come to contain such shortcuts in the first place.
+on new ones. Robot datasets come to contain such shortcuts because each one is recorded
+in a few rooms, with a few objects, by a few people.
 
 ---
 
@@ -616,9 +615,8 @@ thing in the second column next, and expect the cause named in the third column.
 - [Overfitting and generalisation](../04_making-training-work/01_overfitting-and-generalisation.md)
   is the full treatment of section 3, including how to split robot data along the right
   seam.
-- [Evaluation and failure](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/03_evaluation-and-failure.md)
-  is the catalogue page for testing a model on a real arm, with a worked evaluation of a
-  picking job.
+- [Evaluating policies](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#5--evaluating-policies)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) describes how teams test a model on a real arm.
 
 ---
 

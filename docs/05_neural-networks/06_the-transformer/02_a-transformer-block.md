@@ -469,9 +469,10 @@ it usually is not.
   faster](../07_pretraining-and-adapting/04_making-a-model-smaller-and-faster.md)
   explains how the 209 MiB of section 5 becomes small enough for a robot's own
   computer.
-- [Language models](../../07_learned-models/07_language-models/01_overview.md)
-  in the catalogue lists the named models built from these blocks, including the
-  mixture-of-experts ones, with their sizes.
+- [Reasoning and planning
+  models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the models built from these blocks that plan what a robot arm
+  should do.
 
 ---
 

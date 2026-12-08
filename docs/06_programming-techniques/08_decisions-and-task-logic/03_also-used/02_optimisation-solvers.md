@@ -487,10 +487,10 @@ use.
 
 ## 8. The learned alternative
 
-No model in Book 6 finds the best assignment, order or packing under hard rules. This
+No learned model finds the best assignment, order or packing under hard rules. This
 is because a network gives no proof that its answer obeys every rule, or of how far it
 is from the best, while a solver gives both. The nearest learned model is a
-[language model as planner](../../../07_learned-models/07_language-models/03_also-used/01_language-models-as-planners.md),
+[language model as planner](../../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md),
 which turns a request in plain words into a sequence of steps. It wins when the
 task itself changes from day to day and is easier to say than to write as a
 model, but it can write steps that sound right and are wrong, so its plan needs a

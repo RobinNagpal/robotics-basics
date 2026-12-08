@@ -531,8 +531,8 @@ lengthen the warmup, or to look again at section 4.
   costs.
 - [Making a model smaller and faster](../07_pretraining-and-adapting/04_making-a-model-smaller-and-faster.md)
   takes precision down to 8 and 4 bits, where the model runs rather than trains.
-- [Running a model on a robot](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/02_running-a-model-on-a-robot.md)
-  is the catalogue page for getting a trained model onto an arm's own computer.
+- [Running it on the robot](../../07_lay-of-the-land/02_vision/04_vision-techniques-and-pipelines-for-robot-arms.md#5--running-it-on-the-robot)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) covers getting a trained vision model onto an arm's own computer.
 
 ---
 

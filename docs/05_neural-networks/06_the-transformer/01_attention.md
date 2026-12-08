@@ -568,9 +568,10 @@ subject of [why the transformer won](04_why-the-transformer-won.md).
 - [Vision-language-action
   models](../12_models-that-act/03_vision-language-action-models.md) shows the
   mixed token stream of section 6 driving a real arm.
-- [Language models](../../07_learned-models/07_language-models/01_overview.md)
-  in the catalogue lists the named models built from this machinery, with their
-  sizes and their costs.
+- [Reasoning and planning
+  models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the models built from this machinery that plan what a robot arm
+  should do.
 
 ---
 

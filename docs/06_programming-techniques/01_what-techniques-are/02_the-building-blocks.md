@@ -341,11 +341,11 @@ in which it does most of the work.
 | Cost functions | [fitting and estimation](../04_fitting-and-estimation/01_overview.md), [planning and search](../06_planning-and-search/01_overview.md), [decisions and task logic](../08_decisions-and-task-logic/01_overview.md) | the sum of squared differences |
 | Loops at a rate | [control and motion](../07_control-and-motion/01_overview.md), [fitting and estimation](../04_fitting-and-estimation/01_overview.md) | the 1,000 Hz joint loop |
 
-Learned models in Book 6 use the same building blocks. A model's input is an
-array, and its training minimises a cost function, which Book 6 calls a loss. A
-trained model then runs inside a loop at a rate, as
-[running a model on a robot](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/02_running-a-model-on-a-robot.md)
-describes.
+Learned models use the same building blocks. A model's input is an array, and
+its training minimises a cost function, which is called a loss when it trains a
+model. A trained model then runs inside a loop at a rate, as
+[running it on the robot](../../07_lay-of-the-land/02_vision/04_vision-techniques-and-pipelines-for-robot-arms.md#5--running-it-on-the-robot)
+in Robotics: Lay of the Land describes.
 
 ---
 
@@ -357,8 +357,8 @@ describes.
   in Book 1 explains the maths behind rotations and translations.
 - [Rigid transforms](../02_geometry-and-cameras/02_most-used/02_rigid-transforms.md) takes
   section 1 into three dimensions.
-- [How a model learns](../../07_learned-models/01_what-models-are/02_how-a-model-learns.md)
-  in Book 6 shows a cost function being used to train a model.
+- [The score of being wrong](../../05_neural-networks/03_how-training-works/01_the-score-of-being-wrong.md)
+  in the Neural Networks book shows a cost function being used to train a model.
 
 ---
 

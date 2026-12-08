@@ -635,9 +635,9 @@ extended so that some of the tokens the model writes are movements.
   movements as well as words.
 - [Fine-tuning and adapters](../07_pretraining-and-adapting/03_fine-tuning-and-adapters.md)
   explains freezing, unfreezing and catastrophic forgetting properly.
-- [Vision-language models in the model catalogue](../../07_learned-models/07_language-models/02_most-used/02_vision-language-models.md)
-  lists the real models of this kind, what they cost to run, and where they fail
-  on an arm.
+- [Reasoning and planning models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the real
+  vision-language models used on an arm, and what each one is for.
 
 ---
 

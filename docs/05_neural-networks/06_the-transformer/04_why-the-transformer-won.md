@@ -495,9 +495,10 @@ needs no labels. No cheaper design has yet matched all three of those at once.
 - [Running and evaluating a
   model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md)
   turns the latency arithmetic here into a budget for a real robot.
-- [Language models](../../07_learned-models/07_language-models/01_overview.md)
-  in the catalogue book lists the named models built this way and what each one
-  costs to run on a robot.
+- [Reasoning and planning
+  models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the models built this way that a robot uses, and where each one
+  runs.
 
 ---
 

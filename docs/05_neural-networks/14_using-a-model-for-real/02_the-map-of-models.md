@@ -316,10 +316,9 @@ that was crossed and move it. A network fails in a way you can only measure, by 
 trials of the page before. That difference, rather than accuracy, is usually what should
 decide which one you use. The
 [map of techniques](../../06_programming-techniques/01_what-techniques-are/04_the-map-of-techniques.md)
-lists the written methods in full, and
-[classical machine learning](../../07_learned-models/02_classical-machine-learning/01_overview.md)
-covers the fitted methods that are not neural networks and that often win on a few hundred
-examples.
+lists the written methods in full. Between the two sit the fitted methods that are not
+neural networks, such as linear regression and nearest neighbours, and they often win on a
+few hundred examples.
 
 ---
 
@@ -422,15 +421,15 @@ the box is how many chapters that book holds.
 
 ![Nine book boxes standing on a shelf, with chapter counts running from 2 to 14, and this book highlighted in red in the middle](../../images/using-a-model-for-real/the-map-of-models/library-shelf.svg)
 
-The library is nine books and 71 chapters, and this one is the fourteen chapters in the
+The library is nine books and 67 chapters, and this one is the fourteen chapters in the
 middle that explain how the machinery works.
 
 Its two neighbours matter most. On one side, Programming Techniques holds the methods
 nobody had to train, which section 4 said are the right answer more often than people
-expect. On the other side, Learned Models is the catalogue: for each family of model that
-an arm uses, it names the real models, what they cost, how they are licensed and where they
-fail. This book explains how a diffusion policy works, and that book tells you which
-diffusion policies exist.
+expect. On the other side, [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) is the map of real models: for each area of
+arm work, it names the models teams use in 2026, the ones still coming, and the ones recently
+overtaken. This book explains how a diffusion policy works, and that book tells you which
+diffusion policies are in use.
 
 The picture below is more specific. Each row pairs one thing this book leaves out with the
 book that covers it.
@@ -454,11 +453,11 @@ one suggested order, with a note under each book saying what it is for.
 
 ![Seven boxes in a row showing a suggested reading order after this book, starting at Neural Networks and ending at Pushing the Glasses Apart, covering 64 chapters](../../images/using-a-model-for-real/the-map-of-models/reading-order.svg)
 
-One suggested path onwards covers 64 chapters in seven books, starting with the catalogue
-of real models and ending with one manipulation problem solved several ways.
+One suggested path onwards covers 60 chapters in seven books, starting with the map of real
+models and ending with one manipulation problem solved several ways.
 
-The order is a suggestion rather than a rule. Learned Models comes first because it is the
-direct continuation of this book. Programming Techniques comes second, because section 4's
+The order is a suggestion rather than a rule. Robotics: Lay of the Land comes first because
+it names the real models built from the machinery this book explained. Programming Techniques comes second, because section 4's
 argument only lands once you can see the written methods in full. Perception and Frameworks
 fill in the camera and the simulator. The last two books come last because each of them
 takes a single real problem and answers it several ways, written and learned side by side,
@@ -472,12 +471,9 @@ this book's closing question asked once more, with an answer attached.
 
 This is the last page of the book, so these links point outwards rather than onwards.
 
-- [The map of models](../../07_learned-models/01_what-models-are/06_the-map-of-models.md)
-  in Learned Models is the catalogue's own map, and it sorts the real models an arm uses
-  into seven kinds, which is the next thing to read after this page.
-- [Making models work on an arm](../../07_learned-models/10_making-models-work-on-an-arm/01_overview.md)
-  is that book's chapter on fine-tuning, running, testing and trusting a model, with named
-  tools.
+- [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md)
+  sorts the real models an arm uses into five areas, from vision to touch, which is the next
+  thing to read after this page.
 - [The map of techniques](../../06_programming-techniques/01_what-techniques-are/04_the-map-of-techniques.md)
   lists every written method a robot arm uses, which is section 4's half of the answer.
 - [Cameras](../../02_perception/01_camera/01_basics.md) explains what a camera measures,

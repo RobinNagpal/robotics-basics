@@ -540,20 +540,20 @@ resolution.
 
 ## 10. The learned alternative
 
-No model in Book 6 measures a camera's lens numbers or its place on the arm. So
-the learned alternative is to skip calibration altogether. A **policy**, a
-network from Book 7's
-[movement models](../../../07_learned-models/06_movement-models/01_overview.md),
+No model in
+[Robotics: Lay of the Land](../../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md)
+measures a camera's lens numbers or its place on the arm. So the learned
+alternative is to skip calibration altogether. A **policy**, a network such as
+the [robot policy models](../../../07_lay-of-the-land/04_action-and-policies/03_robot-policy-models-vlas.md),
 turns pictures straight into arm movements, so no lens numbers or hand-eye
 transform appear anywhere in the plan. But the policy then learns one camera in
-one place. Book 7's
-[diffusion and flow policies](../../../07_learned-models/06_movement-models/02_most-used/03_diffusion-and-flow-policies.md)
-notes that a camera moved by a few centimetres can confuse it, and the fix is
+one place. The page on
+[Diffusion Policy and ACT](../../../07_lay-of-the-land/04_action-and-policies/04_architecture-overviews/09_diffusion-policy-act.md)
+notes that a change in camera position can confuse such a policy, and the fix is
 more demonstrations, while a calibrated camera can be moved and recalibrated in
-half an hour. For the arm's own geometry, Book 7's
-[learned arm models](../../../07_learned-models/09_touch-and-body-models/03_also-used/02_learned-arm-models.md#34-calibration)
-describes a small network that learns what kinematic calibration leaves out,
-such as links that bend under their own weight. It then adds that on top of the
+half an hour. For the arm's own geometry, a small network can learn what
+kinematic calibration leaves out, such as links that bend under their own
+weight. It then adds that on top of the
 calibrated numbers rather than replacing them.
 
 ---

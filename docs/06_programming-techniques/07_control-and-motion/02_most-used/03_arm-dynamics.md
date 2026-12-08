@@ -460,14 +460,17 @@ this page is where that model comes from.
 actually using with the torque that inverse dynamics says it should need. So a large
 gap means something the model does not know about is pushing on the arm, such as a
 person.
-Book 7's [collision and failure detection](../../../07_learned-models/09_touch-and-body-models/02_most-used/02_collision-and-failure-detection.md#31-the-gap-between-expected-and-measured)
-page calls this the "expected torque". The better the model, the lower the alarm
+The page on
+[force-torque contact and collision detection](../../../07_lay-of-the-land/06_touch-and-force-sensing/03_architecture-overviews/01_force-torque-contact-collision-detection.md)
+in Robotics: Lay of the Land calls this a model of expected force. The better the model, the lower the alarm
 line can be set. The [safety monitoring](04_safety-monitoring.md) page covers the
 checks that act on such alarms.
 
 **Simulators.** Gazebo, MuJoCo, Drake and Isaac Sim all run forward dynamics, a
 thousand or more times per simulated second, to move a simulated arm. So a policy
-trained in simulation, as described in Book 6, only works on the real arm if the
+trained in simulation, as described in
+[scaling data with simulation](../../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#4--scaling-data-with-simulation),
+only works on the real arm if the
 simulator's masses are close to the real ones.
 
 **Checking a trajectory before running it.** Inverse dynamics along a planned move
@@ -496,7 +499,7 @@ sign you would see and what people use instead or add to fix it.
 | Situation | The sign you would see | What people use instead or add |
 | --- | --- | --- |
 | The payload in the model is wrong or missing | the arm sags or lags after a grasp; false collision alarms while carrying a load | set the payload in the controller after each grasp; estimate it from the holding torques; keep an integral term |
-| Friction in the gearboxes is large, as in most geared arms | the model's torque is right in theory but the arm still lags, worst when it starts or reverses | identify a friction model with the masses; a [learned arm model](../../../07_learned-models/09_touch-and-body-models/03_also-used/02_learned-arm-models.md) for the part physics leaves out |
+| Friction in the gearboxes is large, as in most geared arms | the model's torque is right in theory but the arm still lags, worst when it starts or reverses | identify a friction model with the masses; a learned correction for the part physics leaves out |
 | Cables, hoses and springs pull on the arm | a steady error that changes with pose but not with load | identify the pull as an extra term; a learned correction |
 | The link masses in the description are rounded or wrong | gravity compensation leaves a small sag that changes with pose | identification from still poses and an exciting trajectory |
 | The links or gearboxes bend | the arm rings after fast moves even with an accurate model | lower speeds and smoother [trajectories](02_trajectory-generation.md); a flexible-joint model |
@@ -564,9 +567,7 @@ torque commands, which many arms do not.
 
 ## 8. The learned alternative
 
-Book 7's
-[learned arm models](../../../07_learned-models/09_touch-and-body-models/03_also-used/02_learned-arm-models.md)
-are the learned version of this page. Most keep this physics model and add a small
+Learned models of the arm's body are the learned version of this page. Most keep this physics model and add a small
 network that learns only what is left over: the gearbox friction, cable pull and
 wear that the equations leave out. A learned correction wins when those effects do
 not fit a simple number, such as friction that changes with speed and temperature.
@@ -575,9 +576,7 @@ the physics model still wins as the base, because it needs only a handful of num
 per link and gives sensible answers everywhere. A learned model, in contrast, needs
 hours of varied data and can give strange answers for moves it has not seen. That is why
 the usual practice is to keep the physics model and let a learned model correct
-it. Book 7's
-[learned dynamics models](../../../07_learned-models/08_world-models/02_most-used/01_learned-dynamics-models.md)
-do a wider job: they predict how the whole scene moves when the arm acts, not just
+it. Learned dynamics models do a wider job: they predict how the whole scene moves when the arm acts, not just
 the arm.
 
 ---

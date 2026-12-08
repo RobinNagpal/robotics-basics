@@ -508,10 +508,10 @@ always does.
   spaces of section 4 to predict what happens next rather than what to do next.
 - [Large language models](../10_language-and-multimodal-models/01_large-language-models.md)
   is the autoregressive generation of section 3 at full size.
-- [Video prediction
-  models](../../07_learned-models/08_world-models/03_also-used/01_video-prediction-models.md)
-  in the model catalogue lists the named latent video generators and what they
-  cost to run.
+- [World foundation
+  models](../../07_lay-of-the-land/04_action-and-policies/04_architecture-overviews/03_world-foundation-models.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) describes the named models that generate video of what an action will
+  do.
 
 ---
 

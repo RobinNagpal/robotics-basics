@@ -496,6 +496,5 @@ results these models reach are yet good enough for most production work.
 - [Running and evaluating a model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md)
   covers the measurement side, which section 6 showed is harder and more
   important than it looks.
-- [Where the data comes from](../../07_learned-models/01_what-models-are/05_where-the-data-comes-from.md)
-  is the catalogue entry for section 3, and lists the collections a robot
-  project can actually draw on.
+- [Collecting demonstrations](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#1--collecting-demonstrations)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) describes how teams record the robot data that section 3 said is scarce.

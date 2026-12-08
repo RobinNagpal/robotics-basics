@@ -33,10 +33,10 @@ Every number in the pictures is worked out by the script that draws them. The
 camera scene is simulated, which means that it is drawn out of rectangles and
 ellipses rather than photographed. The small networks in the last two sections
 are really trained, in NumPy, on simulated pictures of shapes. This page
-describes the machinery. The catalogue of real seeing models that you can
-download is the chapter on [seeing
-models](../../07_learned-models/03_seeing-models/01_overview.md) in the next
-book.
+describes the machinery. The real seeing models that teams use are listed in
+[vision models: now, next and recently
+retired](../../07_lay-of-the-land/02_vision/02_vision-models-now-next-and-recently-retired.md),
+in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md).
 
 ## Contents
 
@@ -644,10 +644,9 @@ own. That is the plainest statement of what a pretrained backbone gives you.
   pretraining](../07_pretraining-and-adapting/01_self-supervised-pretraining.md)
   explains how these backbones are trained without anybody labelling the
   pictures, which is where their quality comes from.
-- [Image
-  classification](../../07_learned-models/03_seeing-models/03_also-used/01_image-classification.md)
-  is the catalogue page for the simplest head of all, with the real models you
-  can download.
+- [DINOv3](../../07_lay-of-the-land/02_vision/03_architecture-overviews/03_dinov3.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) describes a current pretrained vision backbone of the kind this page
+  built.
 
 ---
 

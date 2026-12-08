@@ -459,10 +459,10 @@ error sits at 18.9 centimetres, which is 9.8 centimetres behind the quick takes 
 
 The extra numbers let the network answer the question "how was this particular take
 done?" instead of averaging the takes together. When the robot runs, those numbers
-are set to zero, which stands for the most ordinary way of doing the task. The
-[action chunking transformers
-page](../../07_learned-models/06_movement-models/02_most-used/02_action-chunking-transformers.md)
-of the catalogue gives the published versions and what they were tested on.
+are set to zero, which stands for the most ordinary way of doing the task. The page on
+[Diffusion Policy and
+ACT](../../07_lay-of-the-land/04_action-and-policies/04_architecture-overviews/09_diffusion-policy-act.md)
+in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) describes the published model and where it is used.
 
 ---
 
@@ -537,13 +537,9 @@ and it is the second half of the next page.
 - [World models](04_world-models.md) is the other way out of covariate shift,
   because a model that predicts what happens next can be practised against with
   nobody in the room.
-- [Behaviour
-  cloning](../../07_learned-models/06_movement-models/02_most-used/01_behaviour-cloning.md)
-  in the catalogue of movement models lists the published policies of this kind
-  and what each costs to run.
-- [Actions and
-  observations](../../07_learned-models/06_movement-models/02_most-used/04_actions-and-observations.md)
-  goes through every choice about what to feed a policy and what to ask it for.
+- [Behaviour cloning with action
+  chunks](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#behaviour-cloning-with-action-chunks)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the published policies of this kind and how much data each needs.
 
 ---
 

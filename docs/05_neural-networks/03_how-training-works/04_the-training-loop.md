@@ -480,9 +480,10 @@ so three times the file size.
 - [Scale, data and compute](../07_pretraining-and-adapting/02_scale-data-and-compute.md)
   takes section 6's arithmetic up to the size of real training runs, and
   explains what a graphics processing unit does with it.
-- [Fine-tuning](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/01_fine-tuning.md)
-  in the catalogue book is this loop applied to a real robot model, with the
-  settings people actually use.
+- [Fine-tuning a pretrained
+  VLA](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#fine-tuning-a-pretrained-vla)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) is this loop applied to a real robot model, with the tools people
+  actually use.
 
 ---
 

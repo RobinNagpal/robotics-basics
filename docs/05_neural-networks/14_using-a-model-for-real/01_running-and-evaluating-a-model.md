@@ -635,10 +635,10 @@ describes the controller that sits underneath it.
   list of steps.
 - [Overfitting and generalisation](../04_making-training-work/01_overfitting-and-generalisation.md)
   explains the split that section 6's loss number comes from.
-- [Running a model on a robot](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/02_running-a-model-on-a-robot.md)
-  is the catalogue page for this subject, written about real named models.
-- [Evaluation and failure](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/03_evaluation-and-failure.md)
-  is the catalogue page for section 6, with a worked mug-picking evaluation.
+- [Running it on the robot](../../07_lay-of-the-land/02_vision/04_vision-techniques-and-pipelines-for-robot-arms.md#5--running-it-on-the-robot)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) covers this subject with the real tools named.
+- [Evaluating policies](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#5--evaluating-policies)
+  covers section 6 as teams do it, with real trials and simulation benchmarks.
 
 ---
 

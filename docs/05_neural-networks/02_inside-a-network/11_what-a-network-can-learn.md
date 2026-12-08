@@ -489,9 +489,6 @@ network finds its weights.
   the convolution at the top end of vision, worked out with real numbers.
 - [Vision backbones](../09_models-that-see/01_vision-backbones.md) compares
   convolutional and transformer backbones for pictures and says where each still wins.
-- [Image classification](../../07_learned-models/03_seeing-models/03_also-used/01_image-classification.md)
-  is the catalogue page for the simplest job a convolutional network does on a robot,
-  with the named models that do it.
 
 ---
 

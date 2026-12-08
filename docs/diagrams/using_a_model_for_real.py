@@ -2552,7 +2552,7 @@ BOOKS: list[tuple[str, str]] = [
     ('04_ros-and-rviz', 'ROS and RViz'),
     ('06_programming-techniques', 'Programming Techniques'),
     ('05_neural-networks', 'Neural Networks and AI Models'),
-    ('07_learned-models', 'Learned Models'),
+    ('07_lay-of-the-land', 'Robotics: Lay of the Land'),
     ('08_seeing-the-glasses', 'Seeing the Glasses'),
     ('09_pushing-the-glasses-apart', 'Pushing the Glasses Apart'),
 ]
@@ -2591,7 +2591,7 @@ def library_shelf() -> None:
                 linespacing=1.35)
         ax.text(x + w / 2, 0.345, f'{c} chapters', ha='center', va='center', fontsize=8.6,
                 color=MUTED)
-    ax.text(0.5, 0.17, 'Written methods on the left, the catalogue of real models on '
+    ax.text(0.5, 0.17, 'Written methods on the left, the map of real models on '
                        'the right.',
             ha='center', va='center', fontsize=10.5, color=INK)
     _save(fig, MAP_DOC, 'library-shelf.svg')
@@ -2604,7 +2604,7 @@ HANDOFFS: list[tuple[str, str]] = [
     ('PID, force control and safety monitoring', 'Programming Techniques'),
     ('simulators, and training an arm in one', 'Frameworks and Manipulation'),
     ('the software the parts talk through', 'ROS and RViz'),
-    ('which models exist, what they cost, their licences', 'Learned Models'),
+    ('which models exist, what they cost, their licences', 'Robotics: Lay of the Land'),
     ('one perception problem, answered six ways', 'Seeing the Glasses'),
     ('one manipulation problem, where the rule wins', 'Pushing the Glasses Apart'),
 ]
@@ -2648,7 +2648,7 @@ def reading_order() -> None:
     counts = {f: _chapter_count(f) for f, _ in BOOKS}
     steps = [
         ('you are here', '05_neural-networks', 'the machinery, from one neuron up'),
-        ('next', '07_learned-models', 'which models exist for an arm, and what each costs'),
+        ('next', '07_lay-of-the-land', 'which models exist for an arm, and what each costs'),
         ('then', '06_programming-techniques', 'the methods nobody had to train'),
         ('then', '02_perception', 'what the camera really measures'),
         ('then', '03_frameworks', 'simulators, and training an arm in one'),

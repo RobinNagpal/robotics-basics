@@ -577,10 +577,7 @@ instead.
   generalisation](../04_making-training-work/01_overfitting-and-generalisation.md)
   explains why reaching the bottom of the training loss is not the same thing as
   having a model that works.
-- [How a model learns](../../07_learned-models/01_what-models-are/02_how-a-model-learns.md)
-  is the catalogue book's short account of the same loop, written for somebody
-  using a model rather than building one.
-- [Fine-tuning](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/01_fine-tuning.md)
+- [Fine-tuning and adapters](../07_pretraining-and-adapting/03_fine-tuning-and-adapters.md)
   runs gradient descent on a model somebody else trained, which is how most robot
   models are made.
 

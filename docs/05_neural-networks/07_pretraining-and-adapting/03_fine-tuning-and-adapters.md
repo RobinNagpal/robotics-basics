@@ -75,10 +75,10 @@ for language models it is the reason most jobs never need any training.
 
 During 2026 the same arrangement was claimed for robots, with a video in place of the
 worked examples. The model is shown one recording of a task, and then performs that
-task, with nothing trained. Book 7 explains what that costs and how little evidence
-there still is, in [prompting with a
-demonstration](../../07_learned-models/10_making-models-work-on-an-arm/03_also-used/02_prompting-with-a-demonstration.md),
-and section 7 of this page says where to read the rest.
+task, with nothing trained. Little evidence for it has been published so far, and
+[vision-language-action
+models](../12_models-that-act/03_vision-language-action-models.md#8-how-the-task-is-given-words-and-then-a-video)
+looks at the one claim in detail.
 
 The second choice freezes the pretrained model and trains one small new layer on top of
 it. That new layer is called a **head**, and it turns the model's internal numbers into
@@ -557,10 +557,9 @@ the conditions its examples contained.
 - [Vision-language-action
   models](../12_models-that-act/03_vision-language-action-models.md) shows a robot
   model that is almost always reached by fine-tuning something larger.
-- [Fine-tuning](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/01_fine-tuning.md)
-  in the models catalogue gives the same choice from the robot's side, and
-  [prompting with a demonstration](../../07_learned-models/10_making-models-work-on-an-arm/03_also-used/02_prompting-with-a-demonstration.md)
-  beside it shows the first choice at its current limit.
+- [Fine-tuning a pretrained
+  VLA](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#fine-tuning-a-pretrained-vla)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) gives the same choice from the robot's side, with the tools people use.
 
 ---
 

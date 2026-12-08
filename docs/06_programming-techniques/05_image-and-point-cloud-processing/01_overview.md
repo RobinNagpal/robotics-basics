@@ -8,7 +8,8 @@ out from the surface they are standing on.
 The page answers four questions: what this family of techniques is for, and which
 question it answers for a robot arm. It then says which techniques are in the
 family and how they differ. Last, it says how the family connects to the other
-families and to the learned models of Book 6.
+families and to the learned models of
+[Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md).
 
 It is for a reader who already knows what a pixel, a camera picture, a depth
 picture and a point cloud are. Book 2 explains all four of those in
@@ -256,10 +257,9 @@ Two other families then use its output.
   groups of points, or a [volumetric map](03_also-used/02_volumetric-maps.md)
   built from many pictures, as its obstacles.
 
-Book 6 has learned models that do the same job. For example, a
-[segmentation model](../../07_learned-models/03_seeing-models/02_most-used/02_segmentation.md)
-gives a mask for each object straight from the picture, and a
-[point cloud model](../../07_learned-models/04_3d-models/02_most-used/01_point-cloud-models.md)
+Learned models do the same job. For example, a segmentation model such as
+[SAM 3](../../07_lay-of-the-land/02_vision/03_architecture-overviews/01_sam-3.md)
+gives a mask for each object straight from the picture, and a point cloud model
 labels each point on its own. A learned model copes with cluttered scenes, mixed
 colours and changing light far better than a written rule. But it needs training
 pictures, a bigger computer and more time for each frame, and when it fails it is
@@ -289,8 +289,9 @@ says which one to open first and where each of the others fits.
   [finding an object in a picture](../../02_perception/01_camera/02_finding-objects.md#3-finding-it-by-colour),
   and it describes many more written methods in
   [methods you write yourself](../../02_perception/02_object-perception/03_programmed-methods.md).
-- [Segmentation](../../07_learned-models/03_seeing-models/02_most-used/02_segmentation.md)
-  in Book 6 is the learned model that does the same job as this whole chapter.
+- [SAM 3](../../07_lay-of-the-land/02_vision/03_architecture-overviews/01_sam-3.md)
+  in Robotics: Lay of the Land is a segmentation model, the kind of learned model
+  that does the same job as this whole chapter.
 
 ---
 

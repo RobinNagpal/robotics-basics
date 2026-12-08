@@ -474,9 +474,10 @@ know is to measure the time it takes.
 - [Vision backbones](../09_models-that-see/01_vision-backbones.md) is where the
   teacher and student of section 4 usually come from, because a small distilled vision
   backbone is the most common thing to put on an arm.
-- [Running a model on a
-  robot](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/02_running-a-model-on-a-robot.md)
-  in the models catalogue gives the same subject from the robot's side.
+- [Running it on the
+  robot](../../07_lay-of-the-land/02_vision/04_vision-techniques-and-pipelines-for-robot-arms.md#5--running-it-on-the-robot)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) gives the same subject from the robot's side, with the tools used on an
+  arm's own computer.
 
 ---
 

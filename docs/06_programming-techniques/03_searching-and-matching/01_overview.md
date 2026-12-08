@@ -166,12 +166,14 @@ all seven, and the list below says how this chapter connects to the others.
   and solves larger assignment problems with the
   [optimisation solvers](../08_decisions-and-task-logic/03_also-used/02_optimisation-solvers.md).
 
-Learned models, described in Book 6, do some of the same jobs. For example, a
-learned tracker can follow objects from frame to frame, as
-[tracking and motion](../../07_learned-models/03_seeing-models/03_also-used/03_tracking-and-motion.md)
+Learned models, described in
+[Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md),
+do some of the same jobs. For example, a learned tracker can follow points from
+frame to frame, as
+[4D point tracking](../../07_lay-of-the-land/02_vision/03_architecture-overviews/11_4d-point-tracking.md)
 explains, and a learned pose model can find where a known part is without ICP, as
-[keypoints and object pose](../../07_learned-models/03_seeing-models/02_most-used/04_keypoints-and-object-pose.md)
-explains. Even then, the programmed techniques stay in the pipeline, because a
+[FoundationPose](../../07_lay-of-the-land/02_vision/03_architecture-overviews/07_foundationpose.md)
+does. Even then, the programmed techniques stay in the pipeline, because a
 learned tracker still usually pairs its boxes with the Hungarian algorithm. A
 learned pose is also often finished off with a few rounds of ICP to make it more
 exact.

@@ -537,10 +537,9 @@ safer.
   models](../10_language-and-multimodal-models/03_vision-language-models.md)
   takes the same idea further, by joining a vision backbone to a language model
   so that the answer can be a sentence rather than a score.
-- [Open-vocabulary
-  models](../../07_learned-models/03_seeing-models/02_most-used/03_open-vocabulary-models.md)
-  is the catalogue of the real models of this kind, with their licences, their
-  costs and what each one is good for.
+- [Vision models: now, next and recently
+  retired](../../07_lay-of-the-land/02_vision/02_vision-models-now-next-and-recently-retired.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the real models of this kind and what each one is good for.
 
 ---
 

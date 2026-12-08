@@ -488,13 +488,14 @@ smoothness, as the 4.7 cm in section 2 shows.
 
 ## 8. The learned alternative
 
-Section 7 weighed this method against a sampler, and Book 6 adds learned helpers
-for it, along with one learned way to replace it. From
-[learned motion planners](../../../07_learned-models/06_movement-models/03_also-used/02_learned-motion-planners.md),
-a learned collision distance gives the obstacle cost a smooth distance without a
-distance field, and a learned route planner gives a quick first guess, which is
-what this method depends on most; the exact check still tests the final path. A
-[diffusion or flow policy](../../../07_learned-models/06_movement-models/02_most-used/03_diffusion-and-flow-policies.md)
+Section 7 weighed this method against a sampler, and there are learned helpers
+for it, along with one learned way to replace it. A learned collision distance
+gives the obstacle cost a smooth distance without a distance field, and a
+learned route planner, such as the
+[neural motion planners](../../../07_lay-of-the-land/05_motion-planning-and-control/03_architecture-overviews/04_neural-motion-planners.md),
+gives a quick first guess, which is
+what this method depends on most; the exact check still tests the final path. A diffusion or flow policy, such as
+[Diffusion Policy](../../../07_lay-of-the-land/04_action-and-policies/04_architecture-overviews/09_diffusion-policy-act.md),
 replaces the optimiser instead. It learns whole stretches of motion from people's
 demonstrations, so it picks one real way round an obstacle rather than a blend of
 them. So it wins when the right motion is easier to show than to write as a cost,

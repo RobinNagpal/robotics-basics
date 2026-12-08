@@ -17,8 +17,8 @@ Beyond that, you do not need to know any programming language well, and you do
 not need any maths past adding, multiplying and square roots.
 
 This book has a partner in
-[Learned Models](../../07_learned-models/01_what-models-are/01_what-a-model-is.md),
-which covers the other way of building robot software: models that are learned
+[Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md),
+which maps the other way of building robot software: models that are learned
 from examples. This book covers the methods that people write by hand instead. A
 real robot arm uses both, so this page also says how they fit together.
 
@@ -226,9 +226,8 @@ The second way is to let a computer find the steps for you. You collect many
 examples of inputs, each with the right output written next to it. A program
 then adjusts millions of numbers inside a **model** until the model gives the
 right outputs for those examples. This adjusting is called **training**, and
-software built this way is called **learned**, which Book 6 explains, starting
-with
-[what a model is](../../07_learned-models/01_what-models-are/01_what-a-model-is.md).
+software built this way is called **learned**. The
+[Neural Networks](../../05_neural-networks/01_what-learning-means/03_what-a-model-is.md) book explains how such a model works.
 
 Here is one job done by a written rule, which shows where a rule is strong and
 where it is weak. A depth camera looks straight down at a table and, for each
@@ -422,9 +421,9 @@ pick up drinking glasses, and the technique pages mention it where it helps.
 
 - [The building blocks](02_the-building-blocks.md) is the next page. It explains
   the ingredients that almost every technique uses.
-- [What a model is](../../07_learned-models/01_what-models-are/01_what-a-model-is.md)
-  is the first page of Book 6. It explains learned models, the other half of
-  robot arm software.
+- [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md)
+  is the first page of the next book. It maps the learned models that robot arms
+  use in 2026, the other half of robot arm software.
 - [Methods you write yourself](../../02_perception/02_object-perception/03_programmed-methods.md)
   in Book 2 shows many programmed perception techniques at work, with code.
 - [Programmed methods for one arm](../../03_frameworks/04_one-arm-training/02_programmed-methods.md)

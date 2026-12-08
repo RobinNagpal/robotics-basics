@@ -606,12 +606,10 @@ directly.
 - [Training and running a
   transformer](../06_the-transformer/03_training-and-running-a-transformer.md)
   explains next-token prediction, the job that gives the table its numbers.
-- [Language models](../../07_learned-models/07_language-models/01_overview.md)
-  is the catalogue of real language models used on robot arms.
-- [Vision-language
-  models](../../07_learned-models/07_language-models/02_most-used/02_vision-language-models.md)
-  covers models that read a picture and a sentence together, which need both
-  this page and the next one.
+- [Reasoning and planning
+  models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the real models that read a picture and a sentence together and
+  plan what an arm should do. They need both this page and the next one.
 
 ---
 

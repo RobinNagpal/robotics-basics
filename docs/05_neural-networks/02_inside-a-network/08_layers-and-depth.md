@@ -532,9 +532,6 @@ Each page below picks up one idea from this page and explains it in more depth.
   stack](#5-residual-connections) from growing.
 - [Backpropagation](../03_how-training-works/03_backpropagation.md) explains the
   training problem that residual connections were invented to solve.
-- [Inside a neural network](../../07_learned-models/01_what-models-are/03_inside-a-neural-network.md)
-  gives the same layer ideas in short, next to the catalogue of models that use
-  them.
 
 ---
 

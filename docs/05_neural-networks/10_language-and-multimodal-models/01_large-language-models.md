@@ -605,13 +605,11 @@ matters, count it in your own code.
   transformer](../06_the-transformer/03_training-and-running-a-transformer.md) is
   worth rereading after this page, because the key-value cache and the sampling
   rules it describes are what section 6 was measuring.
-- [Language models](../../07_learned-models/07_language-models/01_overview.md) in
-  the catalogue of learned models describes what this family is used for on a
-  robot arm and which kinds of model exist.
-- [Language models as
-  planners](../../07_learned-models/07_language-models/03_also-used/01_language-models-as-planners.md)
-  shows the pattern section 6 described, where the model is asked once for a plan
-  and something faster carries it out.
+- [Reasoning and planning
+  models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the real models used on robot arms in the pattern section 6
+  described, where the model is asked once for a plan and something faster
+  carries it out.
 
 ---
 

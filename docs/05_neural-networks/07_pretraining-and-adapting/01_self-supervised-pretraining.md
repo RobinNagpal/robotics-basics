@@ -597,9 +597,10 @@ the page after that.
 - [Large language models](../10_language-and-multimodal-models/01_large-language-models.md)
   follows section 2 to its end, where next-word prediction on a very large amount
   of text becomes a model that can be talked to.
-- [Open-vocabulary models](../../07_learned-models/03_seeing-models/02_most-used/03_open-vocabulary-models.md)
-  is the catalogue page for the real models that this kind of pretraining
-  produced, with what they cost and where they fail.
+- [Vision models: now, next and recently
+  retired](../../07_lay-of-the-land/02_vision/02_vision-models-now-next-and-recently-retired.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the real models that this kind of pretraining produced, and says
+  which ones teams use in 2026.
 
 ---
 

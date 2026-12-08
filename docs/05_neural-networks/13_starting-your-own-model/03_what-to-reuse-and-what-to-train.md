@@ -485,8 +485,9 @@ collect more, climb a rung, or stop.
   predict](05_recipes-for-models-that-act-and-predict.md) does the same for the
   models that move the arm. There the rung you pick matters more, because every
   example costs somebody's time at the robot.
-- [Fine-tuning](../../07_learned-models/10_making-models-work-on-an-arm/02_most-used/01_fine-tuning.md)
-  in the models catalogue gives the same choice from the robot's side, with the
+- [Fine-tuning a pretrained
+  VLA](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#fine-tuning-a-pretrained-vla)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) gives the same choice from the robot's side, with the
   named models people start from.
 
 ---

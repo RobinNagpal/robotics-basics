@@ -424,7 +424,7 @@ sign you would see and what people use instead or add to fix it.
 | Admittance control against a stiff surface | the tool bounces or buzzes on the surface, often loudly | more damping; a softer tool or pad; impedance control on a torque-controlled arm |
 | Too little damping for the contact | the force trace shows repeated peaks with zero force between them | set the damping for the stiffest surface, or raise it on contact |
 | A soft arm holding a heavy tool | the tool sags below its target | accurate gravity compensation; stiffer settings in the vertical direction |
-| A wrong mass model | the arm drifts or creeps as soon as it is made soft | identify the arm's masses; a [learned arm model](../../../07_learned-models/09_touch-and-body-models/03_also-used/02_learned-arm-models.md) for the leftover error |
+| A wrong mass model | the arm drifts or creeps as soon as it is made soft | identify the arm's masses; a learned correction for the leftover error |
 | A guarded move that is too fast | a large force spike and a stop well past the surface | slow down near the expected surface; lower the braking latency |
 | A threshold above the force that moves the object | the object slides away and the move never fires | lower the threshold, above the sensor noise; average the readings |
 | A contact on an axis the sensor does not measure | the guarded move never fires, and never reports an error | watch every axis the contact could appear on; always set a travel limit |
@@ -505,23 +505,22 @@ yourself or buy from the arm's maker, as Book 3 warns.
 
 Because the right reaction to a force can be hard to write down, the learned
 alternative for contact is a
-[reinforcement learning policy](../../../07_learned-models/06_movement-models/03_also-used/01_reinforcement-learning-policies.md),
+[reinforcement learning policy](../../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#3--reinforcement-learning-trial-and-error),
 which learns by trying, usually in simulation, how to react to the force it
-feels; Book 6's worked example pushes a peg into a tight hole. It wins when the
+feels, for example while pushing a peg into a tight hole. It wins when the
 right reaction depends on forces too complicated to write rules for, the task is
 easy to score, and the contact can be simulated. Impedance control with a
 hand-written search pattern still wins when it is good enough, which is often,
 because it is easy to understand and check and needs no simulator, reward or
 training; it also wins when the contact cannot be simulated. A policy does not
 replace the force limits either, because nothing inside it stops it pushing too
-hard, so a programmed layer under it still limits forces and speeds. Book 7's
-[force and slip models](../../../07_learned-models/09_touch-and-body-models/02_most-used/01_force-and-slip-models.md)
-and [collision and failure detection](../../../07_learned-models/09_touch-and-body-models/02_most-used/02_collision-and-failure-detection.md)
-read the same force signals with learned models, to catch slip and unexpected
+hard, so a programmed layer under it still limits forces and speeds. The
+[touch models](../../../07_lay-of-the-land/06_touch-and-force-sensing/02_touch-models.md)
+and the learned classifiers in
+[force-torque contact and collision detection](../../../07_lay-of-the-land/06_touch-and-force-sensing/03_architecture-overviews/01_force-torque-contact-collision-detection.md)
+read the same force signals, to catch slip and unexpected
 contact. For tuning the stiffness and damping of the impedance controller itself,
-Book 7's
-[Bayesian optimisation](../../../07_learned-models/02_classical-machine-learning/02_most-used/03_gaussian-processes-and-bayesian-optimisation.md)
-chooses each next setting to try from the scores of the tries so far, so a good
+Bayesian optimisation chooses each next setting to try from the scores of the tries so far, so a good
 setting is found in a few tens of real insertions.
 
 ---

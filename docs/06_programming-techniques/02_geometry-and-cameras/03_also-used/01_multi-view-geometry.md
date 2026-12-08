@@ -331,9 +331,9 @@ concrete places.
 - **Reading items on a flat table.** A single colour camera above a conveyor or a
   table uses the ground-plane constraint to place flat parts, with no depth sensor.
 - **Building a 3D model of the scene.** A camera that moves through many poses and
-  triangulates many points builds a 3D model. Book 7's
-  [scene reconstruction](../../../07_learned-models/04_3d-models/02_most-used/02_scene-reconstruction.md)
-  covers the learned methods that do this.
+  triangulates many points builds a 3D model. Learned models such as
+  [DUSt3R and MASt3R](../../../07_lay-of-the-land/02_vision/03_architecture-overviews/17_dust3r-mast3r.md)
+  build one from photos instead.
 
 ---
 
@@ -404,17 +404,17 @@ space may not allow.
 
 ## 7. The learned alternative
 
-Book 7's
-[depth from pictures](../../../07_learned-models/03_seeing-models/03_also-used/02_depth-from-pictures.md)
-covers two learned models for this job. A learned stereo model, such as
+There are two kinds of learned model for this job. A learned stereo model, such as
 RAFT-Stereo or FoundationStereo, does the matching with a network, then turns
 each shift into a depth with the same rule as this page, so its answer is still
-in real metres. Book 6 suggests it when you pick your own cameras, or work in
+in real metres. It is a good choice when you pick your own cameras, or work in
 bright light or at longer range, and like a written matcher it still struggles
 on a plain white surface. A **monocular** depth model, one that uses a single
-camera, guesses depth from one picture with no second view and no matching. But
+camera, such as
+[Depth Anything V2](../../../07_lay-of-the-land/02_vision/03_architecture-overviews/14_depth-anything-v2.md),
+guesses depth from one picture with no second view and no matching. But
 its errors are often several centimetres at one metre, many versions give no
-fixed scale, and Book 6 keeps it for rough jobs such as telling the foreground
+fixed scale, and so it is kept for rough jobs such as telling the foreground
 from the background. The geometry on this page still wins when you need a
 measured depth for a grasp, want no graphics processor, or can choose a wide
 baseline by moving the wrist camera.

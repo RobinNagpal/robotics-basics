@@ -133,5 +133,3 @@ of them would be, and often nobody can say afterwards either.
   has far more than four neurons in it, and what a second layer reads.
 - [Backpropagation](../03_how-training-works/03_backpropagation.md) is how the
   weights compared on this page would actually be found.
-- [Inside a neural network](../../07_learned-models/01_what-models-are/03_inside-a-neural-network.md)
-  is a shorter run through the same ideas in the catalogue of models.

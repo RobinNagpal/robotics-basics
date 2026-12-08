@@ -592,9 +592,8 @@ built to run at a fixed rate with no loop around them.
 - [Running and evaluating a model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md)
   takes the time budget of section 7 seriously, and shows how it is measured on
   a real machine.
-- [Language models as planners](../../07_learned-models/07_language-models/03_also-used/01_language-models-as-planners.md)
-  is the catalogue page for this machinery on an arm, with the real models and
-  what they cost.
+- [Reasoning and planning models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the real models that use this machinery on an arm.
 
 ---
 

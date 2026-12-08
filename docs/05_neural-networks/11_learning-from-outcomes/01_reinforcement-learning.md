@@ -613,10 +613,9 @@ measuring on the real arm.
   model of what happens next can take the place of the simulator this page used.
 - [Post-training a language model](../10_language-and-multimodal-models/02_post-training-a-language-model.md)
   shows the same machinery used on text, where one episode is one answer.
-- [Reinforcement learning policies](../../07_learned-models/06_movement-models/03_also-used/01_reinforcement-learning-policies.md)
-  is the catalogue page for arms, and it says which jobs are really done this way.
-- [Learned dynamics models](../../07_learned-models/08_world-models/02_most-used/01_learned-dynamics-models.md)
-  lists the real models that predict what the world does next.
+- [Reinforcement learning (trial and
+  error)](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#3--reinforcement-learning-trial-and-error)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) says how teams use this on real arms, in simulation and on the arm itself.
 
 ---
 

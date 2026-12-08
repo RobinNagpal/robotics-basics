@@ -319,9 +319,8 @@ Dividing every logit by 4 gives the probabilities 0.4430, 0.2093, 0.1847 and
 Nothing about which object is really in front of the camera has changed between
 those three sets of bars. Only how strongly the model states its answer has
 changed. This is one reason models often sound more confident than they deserve
-to be. The [uncertainty and confidence
-page](../../07_learned-models/10_making-models-work-on-an-arm/03_also-used/01_uncertainty-and-confidence.md)
-describes how that confidence is measured and corrected.
+to be. A model's stated confidence therefore has to be checked against how often
+it is really right before anything relies on it.
 
 Three particular cases run through the rest of this page, and the next picture
 introduces them. In all three the object really in front of the camera is a mug,
@@ -627,14 +626,6 @@ and shows how a model walks down it.
   generalisation](../04_making-training-work/01_overfitting-and-generalisation.md)
   explains why a small loss on the examples you trained on is not the same thing
   as a model that works.
-- [Linear and logistic
-  regression](../../07_learned-models/02_classical-machine-learning/02_most-used/01_linear-and-logistic-regression.md)
-  is the classical method built on exactly these losses, with the software that
-  fits it.
-- [Uncertainty and
-  confidence](../../07_learned-models/10_making-models-work-on-an-arm/03_also-used/01_uncertainty-and-confidence.md)
-  describes what to do when softmax probabilities are more confident than the
-  model deserves.
 
 ---
 

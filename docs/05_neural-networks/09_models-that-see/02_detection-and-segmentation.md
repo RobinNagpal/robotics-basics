@@ -31,10 +31,10 @@ ellipses rather than photographed. The detector's guesses are simulated as
 well. Each true box is moved by a small random amount, and each guess is given
 a score that is higher when the guess covers the object better, which is how a
 trained detector behaves. Every method that is then run on those guesses is the
-real method. The models you can download are catalogued in [object
-detection](../../07_learned-models/03_seeing-models/02_most-used/01_object-detection.md)
-and
-[segmentation](../../07_learned-models/03_seeing-models/02_most-used/02_segmentation.md).
+real method. The real detectors are listed in [vision
+models](../../07_lay-of-the-land/02_vision/02_vision-models-now-next-and-recently-retired.md),
+and the leading mask model is described in
+[SAM 3](../../07_lay-of-the-land/02_vision/03_architecture-overviews/01_sam-3.md).
 
 ## Contents
 
@@ -426,8 +426,8 @@ for standing too close to another one. What you give up is that the number of
 slots is a fixed limit, so a model with 20 slots can never report 21 objects.
 These models also take considerably longer to train, because early in training
 the matching keeps changing its mind about which slot owns which object. Named
-models of both kinds are listed in [object
-detection](../../07_learned-models/03_seeing-models/02_most-used/01_object-detection.md).
+models of both kinds are listed in [vision
+models](../../07_lay-of-the-land/02_vision/02_vision-models-now-next-and-recently-retired.md).
 
 ---
 
@@ -557,13 +557,13 @@ how wide to open the fingers, only the mask will do.
   chunks](../12_models-that-act/01_behaviour-cloning-and-action-chunks.md)
   shows what happens after the seeing, when a model turns what it saw into
   movement.
-- [Object
-  detection](../../07_learned-models/03_seeing-models/02_most-used/01_object-detection.md)
-  is the catalogue page for real detectors, with what each one costs and where
-  each one fails.
-- [Segmentation](../../07_learned-models/03_seeing-models/02_most-used/02_segmentation.md)
-  does the same for mask models, including the promptable ones and how they are
-  used on an arm.
+- [Vision models: now, next and recently
+  retired](../../07_lay-of-the-land/02_vision/02_vision-models-now-next-and-recently-retired.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the real detectors
+  and says which ones teams use in 2026.
+- [SAM 3](../../07_lay-of-the-land/02_vision/03_architecture-overviews/01_sam-3.md)
+  describes the promptable mask model most used in 2026, and how it is used on
+  an arm.
 
 ---
 

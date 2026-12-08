@@ -554,9 +554,10 @@ The wait for one conversation's next token falls from 873 microseconds at one se
 - [Large language
   models](../10_language-and-multimodal-models/01_large-language-models.md)
   describes what the finished thing can and cannot do.
-- [Language models](../../07_learned-models/07_language-models/01_overview.md)
-  in the catalogue book lists the named models of this kind that a robot uses,
-  and what each costs to run.
+- [Reasoning and planning
+  models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) names the models of this kind that a robot uses, and where each one
+  runs.
 
 ---
 

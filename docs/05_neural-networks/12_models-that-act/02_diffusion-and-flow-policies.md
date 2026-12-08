@@ -470,10 +470,9 @@ person able to stop it.
   model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md) is
   where the latency budget of section 5 is set out in full, together with how to
   test a policy honestly.
-- [Diffusion and flow
-  policies](../../07_learned-models/06_movement-models/02_most-used/03_diffusion-and-flow-policies.md)
-  in the catalogue of movement models lists the published policies of this kind
-  and what each needs to run.
+- [Diffusion Policy and
+  ACT](../../07_lay-of-the-land/04_action-and-policies/04_architecture-overviews/09_diffusion-policy-act.md)
+  in [Robotics: Lay of the Land](../../07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md) describes the published policy of this kind and where it is used.
 
 ---
 

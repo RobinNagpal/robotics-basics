@@ -333,9 +333,9 @@ and the list below gives several concrete places.
   behaviour tree built with BehaviorTree.CPP. An arm on a mobile base often uses one
   tree for driving and another for the arm.
 - **Under a language model.** A language model can choose which subtree to run from
-  a spoken request, while the tree still does the running. Book 7's
-  [language models as planners](../../../07_learned-models/07_language-models/03_also-used/01_language-models-as-planners.md)
-  page describes this.
+  a spoken request, while the tree still does the running. The
+  [reasoning and planning models](../../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)
+  page of Robotics: Lay of the Land lists models that plan this way.
 
 ---
 
@@ -420,19 +420,18 @@ does not plan a new task on its own.
 
 ## 8. The learned alternative
 
-Book 6 compares a behaviour tree directly with a
-[language model as planner](../../../07_learned-models/07_language-models/03_also-used/01_language-models-as-planners.md),
+The obvious learned alternative to a behaviour tree is a
+[language model as planner](../../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md),
 which chooses the order of the robot's steps from a request in plain words. The
 planner earns its place when the request changes from one day to the next and
 nobody can list every request in advance. For a task that never changes, such as
-the same box packed the same way every day, Book 6 says the tree is the better
-choice, because it is free to run, fast, and always does the same thing. A
-[vision-language-action model](../../../07_learned-models/07_language-models/02_most-used/01_vision-language-action-models.md)
+the same box packed the same way every day, the tree is the better choice, because it is free to run, fast, and always does the same thing. A
+[vision-language-action model](../../../07_lay-of-the-land/04_action-and-policies/03_robot-policy-models-vlas.md)
 goes further and turns pictures and an instruction straight into arm movements,
 but its success rates are still well below what a production line needs. In
 practice the two meet: a language model picks a subtree, as section 4 showed, and
-a learned model such as
-[collision and failure detection](../../../07_learned-models/09_touch-and-body-models/02_most-used/02_collision-and-failure-detection.md)
+a learned contact check built on
+[force-torque contact detection](../../../07_lay-of-the-land/06_touch-and-force-sensing/03_architecture-overviews/01_force-torque-contact-collision-detection.md)
 can serve as a condition such as "grasp failed?".
 
 ---

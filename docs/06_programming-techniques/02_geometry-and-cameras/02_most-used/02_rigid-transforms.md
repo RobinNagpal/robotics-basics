@@ -382,9 +382,10 @@ robot to another, and here are the concrete places.
   transform, flange to tool, turns one into the other.
 - **Grasp poses stored relative to the object.** A good grasp on a mug is stored
   once, in the mug's own frame. When the mug is found at a new pose, one join gives
-  the grasp in the base frame. Book 7's
-  [six-DoF grasps](../../../07_learned-models/05_grasp-models/02_most-used/01_six-dof-grasps.md)
-  output poses that go through this step.
+  the grasp in the base frame. The
+  [grasp models](../../../07_lay-of-the-land/03_grasping/02_grasp-models.md)
+  in Robotics: Lay of the Land output six-DoF grasp poses that go through this
+  step.
 - **Merging views.** Point clouds from three camera positions are each moved into
   the world frame and added together. The result of
   [iterative closest point](../../03_searching-and-matching/02_most-used/02_iterative-closest-point.md)
@@ -484,15 +485,13 @@ the measurements behind them: the joint readings, and the calibration.
 There is no learned model that replaces rigid transforms, because joining,
 undoing and blending them is exact arithmetic, and a network could only make it
 approximate. Instead, learned models produce transforms that this arithmetic
-then uses. Book 7's
-[keypoints and object pose](../../../07_learned-models/03_seeing-models/02_most-used/04_keypoints-and-object-pose.md)
+then uses.
+[FoundationPose](../../../07_lay-of-the-land/02_vision/03_architecture-overviews/07_foundationpose.md)
 estimates an object's rigid transform from a picture with a trained model, and
 that answer still has to be joined into the chain on this page to reach the
 arm's base. Where a part of the arm is not quite rigid, such as a link that
-bends a little under its own weight, Book 7's
-[learned arm models](../../../07_learned-models/09_touch-and-body-models/03_also-used/02_learned-arm-models.md#34-calibration)
-describes a small network that learns the leftover error and adds a correction
-to the tool's position. So the transforms still do the main work.
+bends a little under its own weight, a small network can learn the leftover
+error and add a correction to the tool's position. So the transforms still do the main work.
 
 ---
 

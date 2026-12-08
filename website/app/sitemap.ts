@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getLibrary } from '@/lib/content';
-import { lastModifiedByRel, latest } from '@/lib/lastModified';
+import { checkLastModified, lastModifiedFor, latest } from '@/lib/lastModified';
 import { absoluteUrl } from '@/lib/site';
 
 // The list of every page a search engine should index, written to the export
@@ -15,18 +15,21 @@ import { absoluteUrl } from '@/lib/site';
 // Chapter addresses are left out on purpose. A chapter has no page of its own:
 // its address only forwards the browser to the chapter's first section, which
 // is listed here under its own address.
+//
+// Each <lastmod> comes from docs/last-modified.json. This is also where the
+// build checks that file, because the sitemap is built exactly once.
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const { books } = getLibrary();
-  const modified = lastModifiedByRel();
+  const library = getLibrary();
+  checkLastModified(library);
 
   const entries: MetadataRoute.Sitemap = [];
-  const bookDates: (Date | undefined)[] = [];
+  const bookDates: (string | undefined)[] = [];
 
-  for (const book of books) {
+  for (const book of library.books) {
     const sectionEntries = book.chapters.flatMap((c) =>
-      c.sections.map((s) => ({ url: absoluteUrl(s.url), lastModified: modified.get(s.rel) })),
+      c.sections.map((s) => ({ url: absoluteUrl(s.url), lastModified: lastModifiedFor(s.url) })),
     );
     // A book's page lists its chapters and sections, so it changes whenever one of them does.
     const bookDate = latest(sectionEntries.map((e) => e.lastModified));

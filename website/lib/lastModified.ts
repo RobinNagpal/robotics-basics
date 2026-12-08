@@ -1,43 +1,84 @@
-import { execFileSync } from 'node:child_process';
-import { DOCS_DIR } from './content';
+import fs from 'node:fs';
+import path from 'node:path';
+import { DOCS_DIR, type Library } from './content';
 
-// When each doc last changed, from git, for the sitemap's <lastmod>.
+// When each page last changed, for the sitemap's <lastmod>, the article's
+// dateModified and the "Updated" date under each page's title.
 //
-// A search engine uses <lastmod> to decide which pages to fetch again, and it
-// stops trusting the field for a whole site once the dates turn out to be
-// wrong. So a date is given only when git can say it truthfully. In a shallow
-// clone every file would appear to have changed in the one commit fetched,
-// and in a copy of the docs with no git at all there is nothing to read; in
-// both cases this returns an empty map and the sitemap leaves the dates out.
+// The dates are written by hand in docs/last-modified.json rather than read
+// from git. Whoever changes a page changes its date in the same commit, and the
+// file is the record. Google uses <lastmod> only while the dates stay accurate,
+// so the build refuses to finish when the file and the docs disagree: see
+// checkLastModified below.
+//
+// Each key is the page's address on the site without the slashes at either
+// end, such as "perception/camera/basics". That is the address with the
+// reading-order numbers stripped, so renumbering a book or a chapter does not
+// change any key. Moving a page to another chapter does, because its address
+// changes too. Each value is a date in the form YYYY-MM-DD.
 
-let cache: Map<string, Date> | undefined;
+export const LAST_MODIFIED_FILE = path.join(DOCS_DIR, 'last-modified.json');
 
-/** docs-relative path of each .md file -> the time of the last commit that touched it. */
-export function lastModifiedByRel(): Map<string, Date> {
+let cache: Map<string, string> | undefined;
+
+function readDates(): Map<string, string> {
   if (cache) return cache;
-  cache = new Map();
-  try {
-    const git = (...args: string[]) => execFileSync('git', args, { cwd: DOCS_DIR, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    if (git('rev-parse', '--is-shallow-repository').trim() !== 'false') return cache;
-    // Newest commit first, so the first date seen for a file is its latest.
-    // --relative makes every path relative to docs/, the same form Section.rel uses.
-    // --no-renames lists a renamed doc under its new path in the commit that
-    // renamed it, which is the date wanted, and it keeps git from comparing old
-    // file contents to find renames: the deploy's clone does not download them.
-    let date: Date | undefined;
-    for (const line of git('log', '--no-renames', '--format=@%cI', '--name-only', '--relative', '--', '.').split('\n')) {
-      if (line.startsWith('@')) date = new Date(line.slice(1));
-      else if (line && date && !cache.has(line)) cache.set(line, date);
-    }
-  } catch {
-    // No git, or not a repository: leave the map empty.
-  }
+  const raw = JSON.parse(fs.readFileSync(LAST_MODIFIED_FILE, 'utf8')) as Record<string, string>;
+  cache = new Map(Object.entries(raw));
   return cache;
 }
 
-/** The latest of several dates, or undefined when none is known. */
-export function latest(dates: (Date | undefined)[]): Date | undefined {
-  let best: Date | undefined;
+/** The key a page has in last-modified.json: its address with no slash at either end. */
+export function lastModifiedKey(url: string): string {
+  return url.replace(/^\/+|\/+$/g, '');
+}
+
+/** The date a page last changed, as YYYY-MM-DD, or undefined when the file has none. */
+export function lastModifiedFor(url: string): string | undefined {
+  return readDates().get(lastModifiedKey(url));
+}
+
+/** The latest of several YYYY-MM-DD dates, or undefined when none is known. */
+export function latest(dates: (string | undefined)[]): string | undefined {
+  let best: string | undefined;
   for (const d of dates) if (d && (!best || d > best)) best = d;
   return best;
+}
+
+// Spelled out here rather than left to toLocaleDateString, whose short month
+// names differ between Node versions ("Sep" in one, "Sept" in another).
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "2026-12-08" -> "8 Dec 2026", the date as a reader sees it under a page's title. */
+export function formatDate(date: string): string {
+  const [y, m, d] = date.split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+/**
+ * Stops the build when last-modified.json and the docs disagree.
+ *
+ * A page with no date is a page somebody added without recording it, and a key
+ * that matches no page is a date left behind by a page that was moved or
+ * deleted. Both mean the file is no longer a true record, and a quiet warning
+ * in a deploy log is read by nobody, so the build fails and says what to fix.
+ */
+export function checkLastModified(library: Library): void {
+  const dates = readDates();
+  const pages = new Map<string, string>();
+  for (const b of library.books) for (const c of b.chapters) for (const s of c.sections) pages.set(lastModifiedKey(s.url), s.rel);
+
+  const problems: string[] = [];
+  for (const [key, rel] of pages) {
+    const date = dates.get(key);
+    if (!date) problems.push(`  missing: "${key}" for docs/${rel}`);
+    else if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) problems.push(`  not a YYYY-MM-DD date: "${key}": "${date}"`);
+  }
+  for (const key of dates.keys()) if (!pages.has(key)) problems.push(`  matches no page: "${key}"`);
+
+  if (problems.length)
+    throw new Error(
+      `docs/last-modified.json does not match the docs:\n${problems.join('\n')}\n` +
+        `Give every page its date as "address": "YYYY-MM-DD", and remove the keys of pages that were moved or deleted.`,
+    );
 }

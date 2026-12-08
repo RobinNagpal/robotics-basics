@@ -10,7 +10,8 @@ import ReaderEffects from '@/components/ReaderEffects';
 import MobileNavToggle from '@/components/MobileNavToggle';
 import PageAudio from '@/components/PageAudio';
 import JsonLd, { breadcrumbs, graph, organization } from '@/components/JsonLd';
-import { absoluteUrl, pageMetadata } from '@/lib/site';
+import { SITE_URL, absoluteUrl, bookImage, pageMetadata } from '@/lib/site';
+import { formatDate, pageDatesFor } from '@/lib/pageDates';
 
 type Params = { params: Promise<{ book: string; chapter: string; section: string }> };
 
@@ -60,6 +61,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description: section.summary || chapter.summary || book.description,
     path: section.url,
     type: 'article',
+    image: bookImage(book),
   });
 }
 
@@ -74,6 +76,17 @@ export default async function SectionPage({ params }: Params) {
   // shows itself only if that file actually loads, so uploading a recording is
   // enough to make a page playable without rebuilding the site.
   const narration = audioFor(section.url);
+  // The dates this page was published and last changed, from
+  // docs/page-dates.json. The second is shown under the title and given to
+  // search engines as dateModified, and Google asks for the two to be the same
+  // date.
+  const dates = pageDatesFor(section.url);
+  const updated = dates?.modified;
+  // Google asks for an article's image to come from the article rather than be
+  // a logo, so the first picture in the section comes first. The book's share
+  // picture follows it, and is the only one for a section with no pictures.
+  const firstPicture = html.match(/<img[^>]*\ssrc="(\/[^"]+)"/)?.[1];
+  const images = [...(firstPicture ? [`${SITE_URL}${firstPicture}`] : []), `${SITE_URL}${bookImage(book).url}`];
 
   const sidebar: SidebarChapter[] = book.chapters.map((c) => ({
     slug: c.slug,
@@ -87,13 +100,18 @@ export default async function SectionPage({ params }: Params) {
       <JsonLd
         data={graph(
           {
-            '@type': 'TechArticle',
+            // Article rather than its schema.org subtype TechArticle, because
+            // Article is one of the three types Google's article guide names.
+            '@type': 'Article',
             headline: section.title,
             description: section.summary || chapter.summary || undefined,
             url: absoluteUrl(section.url),
             mainEntityOfPage: absoluteUrl(section.url),
             articleSection: chapter.title,
             inLanguage: 'en',
+            image: images,
+            datePublished: dates?.published,
+            dateModified: updated,
             wordCount: section.words,
             timeRequired: `PT${section.minutes}M`,
             isAccessibleForFree: true,
@@ -156,6 +174,11 @@ export default async function SectionPage({ params }: Params) {
             <span>
               {index + 1} of {total} in {book.title}
             </span>
+            {updated && (
+              <span>
+                Updated <time dateTime={updated}>{formatDate(updated)}</time>
+              </span>
+            )}
           </div>
         </header>
 

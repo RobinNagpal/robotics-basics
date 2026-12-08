@@ -8,7 +8,7 @@ import SectionCheck from '@/components/SectionCheck';
 import ContinueInBook from '@/components/ContinueInBook';
 import { formatMinutes } from '@/lib/format';
 import JsonLd, { breadcrumbs, graph, organization, website } from '@/components/JsonLd';
-import { absoluteUrl, pageMetadata } from '@/lib/site';
+import { SITE_URL, absoluteUrl, bookImage, pageMetadata } from '@/lib/site';
 
 type Params = { params: Promise<{ book: string }> };
 
@@ -21,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const book = findBook((await params).book);
   if (!book) return {};
-  return pageMetadata({ title: book.title, description: book.description || book.subtitle, path: book.url });
+  return pageMetadata({ title: book.title, description: book.description || book.subtitle, path: book.url, image: bookImage(book) });
 }
 
 export default async function BookPage({ params }: Params) {
@@ -42,6 +42,7 @@ export default async function BookPage({ params }: Params) {
             alternativeHeadline: book.subtitle || undefined,
             description: book.description || undefined,
             url: absoluteUrl(book.url),
+            image: `${SITE_URL}${bookImage(book).url}`,
             inLanguage: 'en',
             bookFormat: 'https://schema.org/EBook',
             isAccessibleForFree: true,

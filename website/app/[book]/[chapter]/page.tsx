@@ -14,5 +14,7 @@ export default async function ChapterPage({ params }: Params) {
   const { book: bookSlug, chapter: chapterSlug } = await params;
   const chapter = findBook(bookSlug)?.chapters.find((c) => c.slug === chapterSlug);
   if (!chapter) notFound();
-  redirect(chapter.sections[0].url);
+  // With the trailing slash, so the browser lands on the page's own address
+  // rather than taking one more redirect to reach it.
+  redirect(`${chapter.sections[0].url}/`);
 }

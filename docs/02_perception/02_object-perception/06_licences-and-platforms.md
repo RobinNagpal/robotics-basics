@@ -1,7 +1,8 @@
 # Licences, platforms and the comparison grids
 
-The cross-cutting document: what you are allowed to ship, what will run on your
-machine, how it all fits into ROS 2, and every method in this area side by side.
+The cross-cutting document for object perception: what you are allowed to ship,
+what will run on your machine, how finding and measuring objects fit into ROS 2,
+and every perception method side by side.
 
 It exists separately because these questions do not belong to finding or to
 measuring. They are the same questions whichever half you are working on, and

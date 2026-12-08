@@ -1,8 +1,8 @@
 # How it compares
 
-This page judges this solution. It says where the solution is strong and where
-it breaks. It names the general ideas behind it. Then it places it beside the
-other five.
+This page judges the second solution, the network trained from scratch. It says
+where that network is strong and where it breaks. It names the general ideas
+behind it. Then it places it beside the other five.
 
 ## Contents
 

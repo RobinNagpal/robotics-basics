@@ -72,12 +72,14 @@ having to guess. The numbers are the reading order, not an alphabetical accident
 4. Fix every link that pointed at a renumbered file. Resolve each link against the
    file's old location, map it to the new one, and re-relativise it from the new
    location. Then run the link check below.
+5. Give the new doc its dates in `docs/page-dates.json`, under the rules in
+   [the section on page dates](#page-dates-what-an-edited-page-owes-the-sitemap).
 
 **Numbers do not need to be contiguous across a rename**, but they must be
 increasing and unique within their folder. Leave a gap rather than renumbering the
 world if the insert is cosmetic.
 
-**Two exceptions, both deliberate:**
+**Three exceptions, all deliberate:**
 
 - `docs/images/` and `docs/diagrams/` keep their plain names, and so do the folders
   inside them. Nobody reads those in an order; they are referenced by path from the
@@ -87,6 +89,8 @@ world if the insert is cosmetic.
   `docs/images/one-arm-training/overview/` holds the pictures for
   `docs/03_frameworks/04_one-arm-training/01_overview.md`. This keeps image paths
   stable when a document is renumbered or moved to another book.
+- `docs/page-dates.json` keeps its plain name. It is a record about the
+  documents, not one of them, and the site does not read it as a page.
 
 ## Parts: the books are grouped
 
@@ -150,8 +154,9 @@ colcon and colcon builds every package it finds.
 3. Add it to a part in `PARTS`, or make a new part.
 4. Give it a drawing in `components/BookGlyph.tsx`, or it falls back to the arm.
 5. Put its code in `code/src/NN_name/`, named the same.
-6. Run the link check below, then build the site.
-7. Narrate it when you want it narrated, under the rules below. A new book stays
+6. Give every new page its dates in `docs/page-dates.json`.
+7. Run the link check below, then build the site.
+8. Narrate it when you want it narrated, under the rules below. A new book stays
    silent until somebody asks for it by number.
 
 ## Narration: what an edited page owes its recording
@@ -286,6 +291,28 @@ Two more flags matter when something has gone wrong. `--stage transcript` stops
 after the words, so that they can be read before anything is spoken. `--force`
 redoes the work of the stage you asked for, which means it speaks an unchanged
 transcript again rather than trusting the hashes.
+
+## Page dates: what an edited page owes the sitemap
+
+`docs/page-dates.json` holds each page's `published` and `modified` dates,
+written by hand, one page per line. The site uses them for the sitemap's
+`<lastmod>`, the structured data, and the "Updated" date under the title. The
+key is the page's site address without slashes, the same `<url>` the narration
+files use:
+
+```json
+"perception/camera/basics": { "published": "2026-09-28", "modified": "2026-09-28" },
+```
+
+- When you change a page's words, pictures, code or links, set `modified` to
+  today in the same commit. Leave it alone for whitespace or reflowing.
+- Never change `published`.
+- A new page gets both dates set to today. A deleted page loses its key. A page
+  moved to another chapter or book gets its new key, keeping `published`.
+  Renumbering changes no key.
+
+`npm run build` fails when the file and the docs disagree, and names each
+problem.
 
 ## Bringing in work written elsewhere
 

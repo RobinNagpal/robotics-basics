@@ -256,7 +256,11 @@ function rehypeDocs(opts: { rel: string; urlByRel: Map<string, string>; toc: Toc
         const { resolved, frag } = resolve(href);
         const url = opts.urlByRel.get(resolved);
         if (url) {
-          node.properties.href = url + (frag ? `#${frag}` : '');
+          // With the trailing slash, because that is the address every page is
+          // served at. Without it the link still works, but only through a 301
+          // from CloudFront, and a search engine sees a link to an address that
+          // is not the page's canonical one.
+          node.properties.href = `${url}/` + (frag ? `#${frag}` : '');
         } else if (!resolved.startsWith('..') && !resolved.endsWith('.md')) {
           node.properties.href = assetUrl(resolved);
           node.properties.target = '_blank';

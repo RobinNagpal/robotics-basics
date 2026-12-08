@@ -15,7 +15,7 @@ export function generateMetadata(): Metadata {
   const title = `Learn robotics in ${books.length} short books`;
   const meta = pageMetadata({
     title,
-    description: `Free robotics books by ${ORG_NAME}, from first principles: Python and the maths of a robot arm, cameras and perception, ROS, neural networks and learned models, and real pick-and-place problems worked from start to finish.`,
+    description: `Free robotics books by ${ORG_NAME}, from first principles: Python and the maths of a robot arm, cameras and perception, ROS, neural networks, the programming techniques and a map of the models used in arms today, and three real pick-and-place problems worked from start to finish.`,
     path: '/',
   });
   // The home page names the site first, so the template that puts the site's
@@ -37,9 +37,9 @@ export default function Home() {
         </h1>
         <p className="hero-lede">
           The books come in {parts.length} parts. The foundation builds the ground a robot arm stands on, from the maths
-          and the camera to the frameworks and ROS. The techniques and models then explain the methods themselves, both
-          the ones somebody wrote down and the ones fitted to examples. The last part takes one problem on a real table
-          and follows it the whole way down. Every chapter comes from the robotics-basics docs and keeps their reading
+          and the camera to the frameworks, ROS and neural networks. The techniques and models then explain the methods
+          themselves: the techniques somebody wrote down, and a map of the models that go into a robot arm today. The
+          last part takes three problems from one real work cell and follows each the whole way down. Every chapter comes from the robotics-basics docs and keeps their reading
           order.
         </p>
         <div className="hero-stats">

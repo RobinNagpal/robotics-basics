@@ -1,7 +1,8 @@
 # Licences, platforms and the comparison grids
 
-The cross-cutting document: what you are allowed to ship, what will run on your
-machine, how it all fits into ROS 2, and every method in this area side by side.
+The cross-cutting document for arm movement: what you are allowed to ship, what
+will run on your machine, how reaching, planning and controlling fit into ROS 2,
+and every arm-movement method side by side.
 
 It exists separately because these questions do not belong to reaching, or to
 planning, or to controlling. They are the same questions whichever part you are

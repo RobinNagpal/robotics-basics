@@ -20,7 +20,7 @@ const bookCount = getLibrary().books.length;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
-  description: `Learn robotics from first principles in ${bookCount} short books by ${ORG_NAME}: the maths, cameras and frameworks a robot arm needs, the programmed and learned methods, and one real table worked from start to finish.`,
+  description: `Learn robotics from first principles in ${bookCount} short books by ${ORG_NAME}: the maths, cameras, frameworks, ROS and neural networks a robot arm needs, the techniques and models in use today, and three real pick-and-place problems worked from start to finish.`,
   applicationName: SITE_NAME,
   authors: [{ name: ORG_NAME, url: ORG_URL }],
   publisher: ORG_NAME,

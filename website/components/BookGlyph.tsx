@@ -2,8 +2,19 @@ import type { Accent } from '@/lib/books.config';
 
 // A small line drawing for each book's cover, chosen by the book's folder name.
 // A book without its own drawing falls back to the arm on a grid.
-export default function BookGlyph({ slug }: { slug: string; accent: Accent }) {
-  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+//
+// On the site the drawing takes its size from CSS. The book's share picture,
+// drawn by app/og/[image]/route.tsx, has no CSS, so it passes a width and a
+// height instead.
+export default function BookGlyph({ slug, width, height }: { slug: string; accent: Accent; width?: number; height?: number }) {
+  const common = {
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.6,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    ...(width && height ? { width, height } : {}),
+  };
 
   // Robot Arm Basics: two frames, and a transform from one to the other.
   if (slug === 'robotics-intro') {

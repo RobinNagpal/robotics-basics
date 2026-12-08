@@ -11,6 +11,8 @@ export type Accent =
   | 'teal' | 'violet' | 'amber' | 'blue' | 'green' | 'rose' | 'gold' | 'indigo'
   | 'cyan' | 'slate';
 
+import type { AuthorId } from './authors';
+
 export type BookInfo = {
   title: string;
   // A one- or two-word name for the header, where six full titles do not fit.
@@ -18,6 +20,9 @@ export type BookInfo = {
   subtitle: string;
   description: string;
   accent: Accent;
+  // Who wrote the book, from AUTHORS in lib/authors.ts. Every page of the book
+  // shows them and names them to search engines as its authors.
+  authors: AuthorId[];
 };
 
 export const ACCENTS: Accent[] = [
@@ -78,6 +83,7 @@ export const BOOK_INFO: Record<string, BookInfo> = {
     description:
       'Start here if you know nothing about robots. The Python and NumPy that robot code is written in, the angles, vectors and matrices an arm needs, frames and transforms, forward and inverse kinematics, and the common kinds of robot arm, with the six-joint arm in detail.',
     accent: 'teal',
+    authors: ['hassaan', 'robin'],
   },
   perception: {
     title: 'Perception',
@@ -86,6 +92,7 @@ export const BOOK_INFO: Record<string, BookInfo> = {
     description:
       'How a camera turns the world into pixels, how to turn pixels back into points, and how a robot finds an object and measures its size and pose, with the techniques, models and licences compared.',
     accent: 'violet',
+    authors: ['hassaan', 'robin'],
   },
   frameworks: {
     title: 'Frameworks & Manipulation',
@@ -94,6 +101,7 @@ export const BOOK_INFO: Record<string, BookInfo> = {
     description:
       'The tools and simulators the field is built on, MuJoCo and Gazebo among them, and what you do with them: gripping, moving an arm, programming and training one or two arms, worked case studies, and what changed at the frontier in 2026.',
     accent: 'amber',
+    authors: ['robin', 'hassaan'],
   },
   'ros-and-rviz': {
     title: 'ROS and RViz',
@@ -102,6 +110,7 @@ export const BOOK_INFO: Record<string, BookInfo> = {
     description:
       'What ROS is and how its programs talk to each other, one small program per idea, then a camera, an arm and the two together. It ends with RViz, the 3D viewer that shows you what the robot thinks is happening.',
     accent: 'blue',
+    authors: ['hassaan', 'robin'],
   },
   'programming-techniques': {
     title: 'Programming Techniques',
@@ -110,6 +119,7 @@ export const BOOK_INFO: Record<string, BookInfo> = {
     description:
       'The written, language-independent techniques behind seeing, planning and moving: camera geometry, pose from points and calibration, matching and registration, least squares, RANSAC and filters, masks, clustering and 3D maps, sampling-based planning, inverse kinematics and MPC, PID, dynamics and safety monitoring, and state machines and behaviour trees. Each chapter puts the most used techniques first. Each page says where a technique is used on an arm, where it fails, and which library already does it.',
     accent: 'green',
+    authors: ['robin'],
   },
   'seeing-the-glasses': {
     title: 'Seeing the Glasses',
@@ -118,6 +128,7 @@ export const BOOK_INFO: Record<string, BookInfo> = {
     description:
       'Several glasses of one kind stand on a table, and the arm has to work out which pixels belong to which glass. This book follows that single question the whole way down: what the camera can and cannot see, why a glass standing behind another is in no picture at all, and six quite different ways to answer it. One is a written rule with nothing fitted to anything, one is a small network trained in this cell from nothing, and four start from weights somebody else fitted to photographs of the everyday world. All six are built, and all six are scored by the same examiner, so the differences between them are measured rather than argued. The programs are in the repository, and each solution names the folder it was built in.',
     accent: 'cyan',
+    authors: ['robin'],
   },
   'pushing-the-glasses-apart': {
     title: 'Pushing the Glasses Apart',
@@ -126,6 +137,7 @@ export const BOOK_INFO: Record<string, BookInfo> = {
     description:
       'The glasses stand too close together for the gripper to reach between them, so the arm has to drag them apart without knocking any of them over. This book answers that six ways, from a single fixed nudge with nothing learned at all, through a model that ranks pushes the geometry proposed, to a borrowed robot foundation model fine-tuned on this cell. All six are built and scored by one examiner, and the result is worth the reading: nothing learned beats the written rule here, the one learned method that wins is the one that learned the quantity the geometry gets wrong, and every method that learns something topples at least one glass where the geometry topples none.',
     accent: 'slate',
+    authors: ['robin'],
   },
   'clearing-the-table': {
     title: 'Clearing the Table',
@@ -134,6 +146,7 @@ export const BOOK_INFO: Record<string, BookInfo> = {
     description:
       'The task of the pushing book with two helps removed. The camera above the table is gone, so the arm carries its own camera and has to travel to see. Nothing counts its pushes or tells it when to stop, so it must say itself when the table is done. The same six answers are run again, with fifteen arm minutes for a queue of fifty tables. This book covers only what changed: why looking became most of the work, why every learned answer at first broke glasses or froze, the shared arithmetic that made them safe, and how a learned world model came to lead.',
     accent: 'gold',
+    authors: ['robin'],
   },
   'neural-networks': {
     title: 'Neural Networks and AI Models',
@@ -142,6 +155,7 @@ export const BOOK_INFO: Record<string, BookInfo> = {
     description:
       'For a reader who knows some maths, some science and some programming, and nothing at all about machine learning. It starts with why some jobs cannot be written as rules, works one neuron out by hand, and builds up through layers, loss, gradient descent and backpropagation to the transformer, which nearly every model in use now is made of. It then explains each family in turn: pretraining and fine-tuning, diffusion and flow matching, models that see, language and vision-language models, learning from outcomes, the policies that move an arm, and world models. It ends with what it takes to run a model on a real robot and judge honestly whether it works.',
     accent: 'indigo',
+    authors: ['robin'],
   },
   'lay-of-the-land': {
     title: 'Robotics: Lay of the Land',
@@ -150,6 +164,7 @@ export const BOOK_INFO: Record<string, BookInfo> = {
     description:
       'A map of the building blocks used in arm-based robotics in 2026, one area per chapter: vision, grasping, action and policies, motion planning and control, and touch and force sensing. Each area sorts its models into those in use now, those coming next and those recently replaced, gives every model an architecture overview, and for vision and policies also covers the techniques, pipelines and tools around them.',
     accent: 'rose',
+    authors: ['robin'],
   },
 };
 

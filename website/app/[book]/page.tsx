@@ -7,7 +7,9 @@ import BookGlyph from '@/components/BookGlyph';
 import SectionCheck from '@/components/SectionCheck';
 import ContinueInBook from '@/components/ContinueInBook';
 import { formatMinutes } from '@/lib/format';
-import JsonLd, { breadcrumbs, graph, organization, website } from '@/components/JsonLd';
+import JsonLd, { authorsOf, breadcrumbs, graph, organization, website } from '@/components/JsonLd';
+import Byline from '@/components/Byline';
+import { AUTHORS } from '@/lib/authors';
 import { SITE_URL, absoluteUrl, bookImage, pageMetadata } from '@/lib/site';
 
 type Params = { params: Promise<{ book: string }> };
@@ -21,7 +23,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const book = findBook((await params).book);
   if (!book) return {};
-  return pageMetadata({ title: book.title, description: book.description || book.subtitle, path: book.url, image: bookImage(book) });
+  return pageMetadata({ title: book.title, description: book.description || book.subtitle, path: book.url, image: bookImage(book), authors: book.authors.map((id) => AUTHORS[id]) });
 }
 
 export default async function BookPage({ params }: Params) {
@@ -46,7 +48,7 @@ export default async function BookPage({ params }: Params) {
             inLanguage: 'en',
             bookFormat: 'https://schema.org/EBook',
             isAccessibleForFree: true,
-            author: { '@id': organization['@id'] },
+            author: authorsOf(book.authors),
             publisher: { '@id': organization['@id'] },
             isPartOf: { '@id': website['@id'] },
             hasPart: book.chapters.map((c) => ({ '@type': 'Chapter', name: c.title, url: absoluteUrl(c.sections[0].url) })),
@@ -68,6 +70,7 @@ export default async function BookPage({ params }: Params) {
           <p className="book-hero-sub">{book.subtitle}</p>
           <p className="book-hero-desc">{book.description}</p>
           <div className="book-hero-meta">
+            <Byline authors={book.authors} />
             <span>{book.chapters.length} chapters</span>
             <span>{book.sectionCount} sections</span>
             <span>{formatMinutes(book.minutes)} of reading</span>

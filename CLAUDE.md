@@ -148,7 +148,8 @@ colcon and colcon builds every package it finds.
 1. Make `docs/NN_name/` with the next free number, and fill it with chapters and
    sections under the usual naming rule.
 2. Add the book to `BOOK_INFO` in `website/lib/books.config.ts`, with a title, a
-   short title for the header, a subtitle, a description and an accent colour. A
+   short title for the header, a subtitle, a description, an accent colour and
+   its `authors`, chosen from `AUTHORS` in `website/lib/authors.ts`. A
    new accent needs its two colours in `app/globals.css`, in both the light and
    the dark block, and a `[data-accent='name']` line.
 3. Add it to a part in `PARTS`, or make a new part.

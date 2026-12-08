@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ACCENTS, BOOK_INFO, CHAPTER_TITLES, PARTS, type Accent, type Part } from './books.config';
+import type { AuthorId } from './authors';
 
 // The docs are read straight from ../docs in this repo, so the site always
 // shows the current content. Override with ROBOTICS_DOCS_DIR if it lives elsewhere.
@@ -48,6 +49,8 @@ export type Book = {
   subtitle: string;
   description: string;
   accent: Accent;
+  /** Who wrote the book. Empty for a book BOOK_INFO does not list. */
+  authors: AuthorId[];
   chapters: Chapter[];
   sectionCount: number;
   minutes: number;
@@ -238,6 +241,7 @@ function scan(): Library {
       subtitle: info?.subtitle ?? '',
       description: info?.description ?? '',
       accent: info?.accent ?? ACCENTS[bookIndex % ACCENTS.length],
+      authors: info?.authors ?? [],
       chapters: withSections,
       sectionCount: chapters.reduce((n, c) => n + c.sections.length, 0),
       minutes: chapters.reduce((n, c) => n + c.minutes, 0),

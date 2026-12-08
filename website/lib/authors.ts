@@ -23,8 +23,8 @@ export const AUTHORS: Record<AuthorId, Author> = {
   },
   hassaan: {
     name: 'Hassaan Qaisar',
-    url: 'https://github.com/Hassaan-Qaisar',
-    sameAs: [],
+    url: 'https://www.linkedin.com/in/hassaan-qaisar/',
+    sameAs: ['https://github.com/Hassaan-Qaisar'],
   },
 };
 

@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CLIP and SigLIP 2 as a network</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<h2 class="sr-only">A tiny two-tower CLIP or SigLIP model drawn as nodes and arrows: four image patches and three text tokens each pass through a transformer layer, pooling, projection and normalizing, then a dot product and a score. Switch the caption and click any node.</h2>
+<div class="actl"><span style="font-size:13px;color:var(--text-secondary)">Caption:</span><button id="c0" aria-pressed="true">"a dog"</button><button id="c1" aria-pressed="false">"a car"</button></div>
+<svg id="s" width="100%" viewBox="0 0 680 400" role="img"><title>Toy two-tower model as nodes and arrows</title><desc>Image tower on top, text tower below, both ending in three normalized numbers that meet at a dot-product node and a score node on the right.</desc></svg>
+<script src="../arch.js"></script>
+<script>
+{
+const IMG={i:[1.24,1.42,0.66],n:[0.62,0.71,0.33]};
+const CAP=[{w:'dog',j:[0.87,1.11,0.51],k:[0.58,0.74,0.34]},{w:'car',j:[0.3,-0.6,1.88],k:[0.15,-0.30,0.94]}];
+let ci=0;
+const dot=()=>IMG.n.reduce((a,v,i)=>a+v*CAP[ci].k[i],0);
+const sc=()=>1/(1+Math.exp(-(20*dot()-12)));
+const iy=[50,90,130,170],ty=[290,330,370],py=[70,110,150],qy=[290,330,370];
+const nodes=[],edges=[];
+iy.forEach((y,i)=>{nodes.push({id:'p'+i,x:60,y,c:'c-teal',al:'patch '+(i+1)});nodes.push({id:'v'+i,x:170,y,c:'c-teal',al:'vision layer '+(i+1)});});
+nodes.push({id:'m',x:280,y:110,c:'c-teal',r:10,al:'image pool'});
+py.forEach((y,k)=>{nodes.push({id:'i'+k,x:380,y,c:'c-teal'});nodes.push({id:'n'+k,x:480,y,c:'c-teal'});});
+const TK=['a','dog','[end]'];
+ty.forEach((y,i)=>{nodes.push({id:'w'+i,x:60,y,c:'c-purple',t:TK[i],tx:-14,ta:'end'});nodes.push({id:'u'+i,x:170,y,c:'c-purple'});});
+nodes.push({id:'tm',x:280,y:330,c:'c-purple',r:10,al:'text pool'});
+qy.forEach((y,k)=>{nodes.push({id:'j'+k,x:380,y,c:'c-purple'});nodes.push({id:'k'+k,x:480,y,c:'c-purple'});});
+nodes.push({id:'d',x:580,y:220,r:11,c:'c-amber',t:'dot',ty:22},{id:'o',x:650,y:220,r:11,c:'c-amber',t:'score',ty:22});
+const PW=[.1,.4,.4,.1];
+iy.forEach((_,i)=>{edges.push({a:'p'+i,b:'v'+i,ty:'w'});iy.forEach((_,j)=>{if(j!==i)edges.push({a:'p'+j,b:'v'+i,ty:'att'});});edges.push({a:'v'+i,b:'m',ty:'att',w:PW[i]});});
+ty.forEach((_,i)=>{edges.push({a:'w'+i,b:'u'+i,ty:'w'});ty.forEach((_,j)=>{if(j!==i)edges.push({a:'w'+j,b:'u'+i,ty:'att'});});edges.push({a:'u'+i,b:'tm',ty:'att',w:i===2?.6:.2});});
+[0,1,2].forEach(k=>{edges.push({a:'m',b:'i'+k,ty:'w'},{a:'tm',b:'j'+k,ty:'w'});[0,1,2].forEach(q=>edges.push({a:'i'+q,b:'n'+k,ty:'nrm'},{a:'j'+q,b:'k'+k,ty:'nrm'}));edges.push({a:'n'+k,b:'d',ty:'cmp'},{a:'k'+k,b:'d',ty:'cmp'});});
+edges.push({a:'d',b:'o',ty:'cmp'});
+const f2=v=>v.toFixed(2);
+const info=id=>{const C=CAP[ci],c=id[0],k=+id.slice(1);
+switch(c){
+case 'p':return['Image patch '+(k+1),'Starting node: 16 × 16 pixels × 3 colours = 768 numbers, turned into one feature list by the patch embedding (a linear layer). We draw 4 patches; a real 224 × 224 image has 196.'];
+case 'v':return['Vision transformer output, patch '+(k+1),'4 arrows: one from every patch, its own (grey) and the others (amber attention). No mask, so every patch sees every patch. A real model repeats this block 12 or more times.'];
+case 'm':return['Pooled image vector','4 arrows, one from each patch, weighted by attention: '+PW.map((w,i)=>'patch '+(i+1)+' '+Math.round(w*100)+'%').join(', ')+'. This is SigLIP\'s MAP head: one learned query that attends to every patch. CLIP instead uses the output of a special CLS token.'];
+case 'i':return['Image projection, number '+(k+1)+': '+f2(IMG.i[k]),'1 arrow from the pooled vector with learned weights (a linear layer). It maps the image into the space shared with text.'];
+case 'n':return['Image vector, number '+(k+1)+': '+f2(IMG.n[k]),'3 arrows, because the length uses all 3 numbers: length = √(1.24² + 1.42² + 0.66²) ≈ 2.0, and '+f2(IMG.i[k])+' ÷ 2.0 = '+f2(IMG.n[k])+'. After this the vector has length 1.'];
+case 'w':return['Text token '+(k+1)+': "'+TK[k]+'"','Starting node: the token\'s row in the embedding table plus its position.'];
+case 'u':return['Text transformer output, token '+(k+1),'3 arrows: every token can look at the others (CLIP\'s text model only lets a token look left). Real models stack 12 or more blocks.'];
+case 't':return['Pooled text vector','3 arrows from the token outputs. CLIP takes the output at the end-of-text token (thick arrow); SigLIP 2 uses a MAP head like the image side.'];
+case 'j':return['Text projection, number '+(k+1)+': '+f2(C.j[k]),'1 arrow from the pooled text vector through a linear layer.'];
+case 'k':return['Text vector for "a '+C.w+'", number '+(k+1)+': '+f2(C.k[k]),'3 arrows: divide by the length so the vector has length 1.'];
+case 'd':return['Dot product: '+f2(dot()),'6 arrows: multiply matching numbers and add them up: '+IMG.n.map((v,i)=>f2(v)+' × '+f2(C.k[i])).join(' + ')+' = '+f2(dot())+'. Both vectors have length 1, so this is the cosine: '+(dot()>0.8?'they point the same way.':'they point in quite different directions.')];
+default:return['Score: '+(sc()>0.5?'match ('+(sc()*100).toFixed(1)+'%)':'no match ('+(sc()*100).toFixed(2)+'%)'),'SigLIP: sigmoid(t × dot + b). With t = 20 and b = −12 (made-up numbers): sigmoid('+f2(20*dot()-12)+') = '+(sc()*100).toFixed(2)+'%. CLIP would instead compare this caption against all other captions with a softmax.'];}};
+const val=id=>{const c=id[0],k=+id.slice(1);if(c==='n')return Math.abs(IMG.n[k]);if(c==='k')return Math.abs(CAP[ci].k[k]);if(c==='d')return dot();if(c==='o')return sc();return null;};
+const api=Net({svg:'s',nodes,edges,start:'d',info,val,
+texts:[{x:60,y:16,t:'Image patches'},{x:170,y:16,t:'Transformer'},{x:280,y:16,t:'Pool'},{x:380,y:16,t:'Project'},{x:480,y:16,t:'Normalize'},{x:60,y:252,t:'Text tokens'},{x:170,y:252,t:'Transformer'},{x:280,y:252,t:'Pool'},{x:380,y:252,t:'Project'},{x:480,y:252,t:'Normalize'}],
+types:{w:{col:'#888780',l:'Learned weight',op:0.35},att:{col:'#EF9F27',l:'Attention',op:0.35},nrm:{col:'#1D9E75',l:'Divide by length',op:0.35,dash:1},cmp:{col:'#D85A30',l:'Multiply and add',op:0.4}},
+layers:[
+{ids:['p0','p1','p2','p3','w0','w1','w2'],t:'Layer 1: inputs',b:'Image patches and text tokens, each already turned into a list of numbers.'},
+{ids:['v0','v1','v2','v3','u0','u1','u2'],t:'Layer 2: transformers',b:'Each tower mixes its own pieces with attention. The towers never talk to each other.'},
+{ids:['m','tm'],t:'Layer 3: pool',b:'Each tower squeezes its pieces into one vector.'},
+{ids:['i0','i1','i2','j0','j1','j2'],t:'Layer 4: project',b:'Linear layers map both into the same shared space.'},
+{ids:['n0','n1','n2','k0','k1','k2'],t:'Layer 5: normalize',b:'Both vectors are scaled to length 1.'},
+{ids:['d'],t:'Layer 6: dot product',b:'The only place the image and text meet: multiply number by number and add.'},
+{ids:['o'],t:'Layer 7: score',b:'Temperature, bias and sigmoid turn the dot product into a match score.'}]});
+const pick=i=>{ci=i;TK[1]=CAP[i].w;nodes.find(n=>n.id==='w1').t=TK[1];document.getElementById('c0').setAttribute('aria-pressed',i===0);document.getElementById('c1').setAttribute('aria-pressed',i===1);api.refresh();};
+document.getElementById('c0').addEventListener('click',()=>pick(0));document.getElementById('c1').addEventListener('click',()=>pick(1));
+}
+</script>
+<script src="../shared.js"></script></body></html>

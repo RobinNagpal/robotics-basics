@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAM 3 architecture</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<h2 class="sr-only">Step-by-step architecture of SAM 3: a shared Perception Encoder backbone, prompt encoders, a fusion encoder, a DETR-style decoder with a presence token, score, box and mask heads, and a memory-based tracker for video.</h2>
+<svg id="s" width="100%" viewBox="0 0 680 560" role="img"><title>SAM 3 architecture</title><desc>Image and prompt enter at the top, are fused, decoded into object queries and a presence answer, turned into scores, boxes and masks, then tracked across video frames.</desc></svg>
+<script src="../arch.js"></script>
+<script>
+{
+const R=(x,y,w,t,s,c)=>({x,y,w,h:44,t,s,c});
+Arch({svg:'s',
+blocks:{
+img:R(40,10,240,'Image or video frame','','c-teal'),prm:R(400,10,240,'Prompt','text, example boxes or clicks','c-purple'),
+peI:R(40,68,240,'PE image encoder','shared backbone','c-teal'),peT:R(400,68,240,'PE text + exemplar encoder','→ prompt tokens','c-purple'),
+fus:R(140,140,400,'Fusion encoder','image features attend to the prompt tokens','c-amber'),
+dec:R(40,212,300,'DETR-style decoder','object queries + presence token','c-amber'),pres:R(380,212,260,'Presence head','is the concept here at all?','c-pink'),
+qh:R(40,284,300,'Per-query heads','match score + box','c-coral'),mk:R(380,284,260,'Mask head','one pixel mask per query','c-coral'),
+fin:R(140,356,400,'Final score = presence × match','keep objects above the threshold','c-pink'),
+trk:R(140,436,400,'Tracker with memory (SAM 2 style)','carries masks and IDs to the next frame','c-teal'),
+out:R(140,508,400,'Masks with IDs','every matching object, every frame','c-gray')},
+links:[{a:'img',b:'peI'},{a:'prm',b:'peT'},{a:'peI',b:'fus',ix:-100},{a:'peT',b:'fus',ix:100},{a:'fus',b:'dec',ix:-0,ox:-150},{a:'dec',b:'pres',side:'r'},{a:'dec',b:'qh'},
+{a:'fus',b:'mk',d:'M540 162 L660 162 L660 306 L642 306',dash:1,col:'#1D9E75'},
+{a:'qh',b:'fin',ix:-100},{a:'pres',b:'fin',d:'M510 256 L510 268 L360 268 L360 354',col:'#D4537E'},{a:'mk',b:'fin',ix:170,d:'M610 328 L610 346 L520 346 L520 354'},{a:'fin',b:'trk'},
+{a:'peI',b:'trk',d:'M40 90 L20 90 L20 458 L138 458',dash:1,col:'#1D9E75'},{a:'prm',b:'trk',d:'M640 32 L670 32 L670 458 L542 458',dash:1,col:'#7F77DD'},{a:'trk',b:'out'}],
+steps:[
+{on:['img','prm'],t:'1. Image and prompt',a:'The input is an image (or one frame of a video) and a prompt. The prompt can be a short phrase such as "yellow school bus", example boxes drawn around one or two objects, clicks, or a mix.',b:'Text prompts are short noun phrases, not long sentences.',c:'One model covers "find every X" and "cut out this one thing".'},
+{on:['peI'],t:'2. Perception Encoder: the shared backbone',a:'A large vision transformer called the Perception Encoder (PE) turns the image into feature maps. It was pre-trained on billions of image–text pairs, so its features already line up with language.',b:'The same backbone feeds both the detector and the video tracker.',c:'Sharing one backbone keeps the model smaller and makes image and video use the same features.'},
+{on:['peT'],t:'3. Prompt tokens',a:'Text goes through PE\'s text encoder. Each example box goes through an exemplar encoder: its position, whether it is a positive or negative example, and the image features inside the box. Together these are the "prompt tokens".',b:'A handful of tokens per prompt.',c:'Negative examples ("not this one") help the model learn tricky differences.'},
+{on:['fus'],t:'4. Fusion encoder',a:'Transformer layers in which every image feature attends to the prompt tokens (cross-attention).',b:'Same size as the image features, but now "conditioned" on the prompt.',c:'Spots that look like a red apple light up; other spots are damped down.'},
+{on:['dec'],t:'5. DETR-style decoder',a:'A fixed set of learned object queries. In each layer the queries talk to each other (self-attention) and look into the fused image features (cross-attention). Each query ends up describing one candidate object. One extra learned token, the presence token, joins them.',b:'Many object queries + 1 presence token.',c:'Like RF-DETR and Grounding DINO: one query per object, so there are no duplicate boxes to clean up.'},
+{on:['pres'],t:'6. Presence head: is it here at all?',a:'The presence token gives one number for the whole image: is the concept present anywhere?',b:'For example "red apple" 0.97, "striped cat" 0.02 (teaching numbers).',c:'The SAM 3 paper splits "what" (recognition) from "where" (localization). Each query then only has to answer "if it is present, is this the one?", which made detection more accurate.'},
+{on:['qh'],t:'7. Per-query heads',a:'Small heads turn each query into a match score and a box correction.',b:'One score and 4 box numbers per query.',c:'The score is local: "does this object match the prompt, if the concept is present?"'},
+{on:['mk'],t:'8. Mask head',a:'A MaskFormer-style head: each query vector from the decoder is compared with per-pixel features from the fusion encoder (dashed teal), giving a mask for that query. A separate head can also paint every pixel of the concept at once (semantic segmentation).',b:'One mask, the size of the image, per query.',c:'That is how each object gets an exact outline, not just a box.'},
+{on:['fin'],t:'9. Final score',a:'Final score = presence × match. Objects above the threshold are kept.',b:'0.97 × 0.90 = 0.87 keep · 0.02 × 0.90 = 0.02 drop.',c:'If the presence head says "not here", every query is pushed down at once, so the model does not invent objects.'},
+{on:['trk'],t:'10. Tracker for video',a:'For video, a tracker based on SAM 2 keeps a memory of earlier frames\' masks and uses it to carry each object into the next frame. The detector keeps looking for new objects in each frame, and new detections are matched to existing tracks. Clicks can correct a mask (dashed purple).',b:'Detector and tracker are kept separate on purpose.',c:'The detector must ignore identity ("any red apple"), while the tracker must keep identities apart ("apple #1 is still #1"). Splitting them avoids a tug of war.'},
+{on:['out'],t:'11. Output',a:'Masks, boxes and a stable ID for every matching object, in every frame.',b:'The released model has about 848 million parameters.',c:'One prompt such as "red baseball cap" can outline and follow every cap in a whole video.'}]});
+}
+</script>
+<script src="../shared.js"></script></body></html>

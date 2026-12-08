@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DINOv3 architecture</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<h2 class="sr-only">Step-by-step architecture and training of DINOv3: an unlabelled image is cut into views, a student and a teacher vision transformer read them, heads turn their outputs into prototype scores, losses make the student match the teacher, the teacher is a slow copy of the student, Gram anchoring keeps patch features clean, and the big model is distilled into smaller ones.</h2>
+<svg id="s" width="100%" viewBox="0 0 680 630" role="img"><title>DINOv3 training architecture</title><desc>Student column on the left, teacher column on the right, EMA link in the middle, losses, Gram anchoring, distillation and use below.</desc></svg>
+<script src="../arch.js"></script>
+<script>
+{
+const R=(x,y,w,t,s,c)=>({x,y,w,h:44,t,s,c});
+Arch({svg:'s',
+blocks:{
+img:R(190,10,300,'Unlabelled image','one of about 1.7 billion','c-gray'),
+aug:R(140,68,400,'Make views','2 big crops + 8 small crops','c-gray'),
+sTok:R(30,140,250,'Student tokens','patches + CLS + 4 registers','c-teal'),tTok:R(400,140,250,'Teacher tokens','big crops only, nothing hidden','c-purple'),
+sVit:R(30,212,250,'Student ViT','learns by backprop','c-teal'),ema:R(296,212,88,'EMA','slow copy','c-gray'),tVit:R(400,212,250,'Teacher ViT','no gradients','c-purple'),
+sHead:R(30,284,250,'DINO + iBOT heads','scores over prototypes','c-teal'),tHead:R(400,284,250,'Same heads','+ Sinkhorn-Knopp centering','c-purple'),
+loss:R(140,360,400,'Losses','DINO (CLS) + iBOT (hidden patches) + KoLeo','c-amber'),
+gram:R(140,432,400,'Gram anchoring (later in training)','keep patch-to-patch similarities clean','c-pink'),
+dist:R(140,504,400,'Distill the 7B model','into ViT-S/B/L/H+ and ConvNeXt students','c-gray'),
+use:R(140,576,400,'Use it frozen','add small heads: detection, segmentation, depth','c-gray')},
+links:[{a:'img',b:'aug'},{a:'aug',b:'sTok',ox:-100},{a:'aug',b:'tTok',ox:100},{a:'sTok',b:'sVit'},{a:'tTok',b:'tVit'},{a:'sVit',b:'ema',side:'r'},{a:'ema',b:'tVit',side:'r'},{a:'sVit',b:'sHead'},{a:'tVit',b:'tHead'},{a:'sHead',b:'loss',ix:-100},{a:'tHead',b:'loss',ix:100},{a:'loss',b:'gram'},{a:'gram',b:'dist'},{a:'dist',b:'use'}],
+steps:[
+{on:['img'],t:'1. An unlabelled image',a:'Training uses only pictures, no labels or captions. DINOv3 used a curated set of about 1.7 billion images.',b:'No "dog", no "cat": the image alone.',c:'Labels are slow and costly to make. Learning without them lets the model use far more data.'},
+{on:['aug'],t:'2. Make different views',a:'From each image, cut 2 big crops that show most of the picture and 8 small crops that show little parts. Each crop gets random colour changes, blur and flips.',b:'Big crops go to both networks; small crops go only to the student.',c:'The model must recognise that a small crop of an ear and a big view of the whole dog show the same thing.'},
+{on:['sTok','tTok'],t:'3. Tokens',a:'Each crop is cut into 16 × 16 patches. One CLS token (a summary slot) and 4 register tokens (spare slots that soak up noise) are added. The student also gets some patches hidden.',b:'224 × 224 image → 196 patches + 1 CLS + 4 registers = 201 tokens.',c:'Hidden patches force the student to guess them from context, which teaches it about parts and layout.'},
+{on:['sVit','tVit'],t:'4. Two copies of the same vision transformer',a:'Student and teacher are the same ViT design. Positions are given with RoPE (rotary position encoding) inside attention, so the model can handle other image sizes.',b:'Largest model: ViT-7B, 4,096 numbers per token, 32 attention heads.',c:'The student learns; the teacher gives the targets. Neither ever sees a label.'},
+{on:['ema'],t:'5. The teacher is a slow copy of the student',a:'After each step, the teacher\'s weights move a tiny bit toward the student\'s (an exponential moving average). The teacher is never trained directly.',b:'Roughly: teacher = 0.99 × teacher + 0.01 × student (the exact rate changes during training).',c:'An average of many past students is steadier than any one of them, so it makes a reliable target.'},
+{on:['sHead','tHead'],t:'6. Heads: scores over prototypes',a:'A small MLP head turns the CLS output into scores over a large set of learned "prototypes" (like learned clusters), then softmax. The iBOT head does the same for each patch. The teacher\'s scores are balanced with Sinkhorn-Knopp centering.',b:'One probability list per CLS token and per patch.',c:'Centering stops the trivial answer where every image gets the same scores ("collapse").'},
+{on:['loss'],t:'7. Losses',a:'DINO loss: the student\'s CLS scores for any crop should match the teacher\'s scores for a different big crop. iBOT loss: at each hidden patch, the student should predict the teacher\'s scores for that patch. KoLeo: push the CLS features of different images apart so they spread out.',b:'Cross-entropy between teacher and student probability lists.',c:'Matching across views teaches "what is in the image"; matching hidden patches teaches "what is where".'},
+{on:['gram'],t:'8. Gram anchoring',a:'In very long training, patch features of large models became noisy. Fix: build the Gram matrix (every patch\'s similarity with every other patch) for the student and for an earlier "Gram teacher" whose patch features were still clean, and penalise the difference.',b:'For 196 patches: a 196 × 196 grid of similarities.',c:'This is DINOv3\'s main new idea. It keeps dense features sharp, which is what detection and segmentation need.'},
+{on:['dist'],t:'9. Distil into smaller models',a:'The 7B model is too big for most uses, so smaller students are trained to copy the frozen 7B teacher with the same recipe.',b:'ViT-S, S+, B, L, H+ and ConvNeXt Tiny to Large.',c:'You get most of the quality at a size that runs on normal hardware.'},
+{on:['use'],t:'10. Use it frozen',a:'Keep the backbone fixed and train only a small head on top: a linear layer for classification, or light decoders for detection, segmentation or depth.',b:'Only the small head needs labelled data.',c:'Meta reports that a frozen DINOv3 beats specialised models on several dense tasks, which is why it suits projects with little labelled data.'}]});
+}
+</script>
+<script src="../shared.js"></script></body></html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAM 3 as a network</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<h2 class="sr-only">A tiny SAM 3 drawn as nodes and arrows: six image features and two prompt words are fused, three object queries and a presence token read them, each query gets a match score and a final score, and the selected query paints a six-pixel mask. Switch the prompt and click any node.</h2>
+<div class="actl"><span style="font-size:13px;color:var(--text-secondary)">Prompt:</span><button id="p0" aria-pressed="true">"red apple"</button><button id="p1" aria-pressed="false">"striped cat"</button><span style="font-size:13px;color:var(--text-secondary)">Click a query to see its mask.</span></div>
+<svg id="s" width="100%" viewBox="0 0 680 370" role="img"><title>Toy SAM 3 as nodes and arrows</title><desc>Columns: image features, fused features, queries and presence token, match score, final score, mask pixels.</desc></svg>
+<script src="../arch.js"></script>
+<script>
+{
+const PY=[50,84,118,152,186,220],QY=[67,135,203];
+const PIX=['red apple A','red apple A','table','green apple','red apple B','banana'];
+const PR=[{w:['red','apple'],p:.97},{w:['striped','cat'],p:.02}];
+const S=[.90,.85,.30],OBJ=['red apple A','red apple B','green apple'];
+const M=[[.95,.92,.04,.06,.03,.02],[.02,.03,.03,.05,.94,.04],[.03,.02,.04,.91,.05,.03]];
+let pi=0,sq=0;
+const nodes=[],edges=[];
+PY.forEach((y,i)=>{nodes.push({id:'p'+i,x:80,y,c:'c-teal',al:'image feature '+(i+1)});nodes.push({id:'f'+i,x:190,y,c:'c-amber',al:'fused feature '+(i+1)});nodes.push({id:'m'+i,x:620,y,c:'c-coral',al:'mask pixel '+(i+1)});});
+[0,1].forEach(k=>nodes.push({id:'w'+k,x:80,y:290+k*34,c:'c-purple',t:PR[0].w[k],tx:-14,ta:'end'}));
+QY.forEach((y,q)=>{nodes.push({id:'q'+q,x:300,y,c:'c-amber',al:'query '+(q+1)});nodes.push({id:'s'+q,x:410,y,c:'c-coral',al:'match score '+(q+1)});nodes.push({id:'k'+q,x:510,y,c:'c-pink',al:'final score '+(q+1)});});
+nodes.push({id:'z',x:300,y:300,r:10,c:'c-pink',t:'presence',ty:20});
+const build=()=>{edges.length=0;
+PY.forEach((_,i)=>{[i-1,i,i+1].filter(j=>j>=0&&j<6).forEach(j=>edges.push({a:'p'+j,b:'f'+i,ty:'w'}));[0,1].forEach(k=>edges.push({a:'w'+k,b:'f'+i,ty:'x'}));});
+QY.forEach((_,q)=>{PY.forEach((_,i)=>edges.push({a:'f'+i,b:'q'+q,ty:'att'}));edges.push({a:'q'+q,b:'s'+q,ty:'w'});edges.push({a:'s'+q,b:'k'+q,ty:'w'});edges.push({a:'z',b:'k'+q,ty:'pres'});});
+PY.forEach((_,i)=>{edges.push({a:'f'+i,b:'z',ty:'att'});edges.push({a:'f'+i,b:'m'+i,ty:'pix'});edges.push({a:'q'+sq,b:'m'+i,ty:'cmp'});});};
+build();
+const pres=()=>PR[pi].p,fin=q=>pres()*S[q];
+const info=id=>{const c=id[0],k=+id.slice(1),P=PR[pi];
+switch(c){
+case 'p':return['Image feature '+(k+1)+' ('+PIX[k]+')','Starting node from the Perception Encoder backbone. We draw a row of 6 spots; a real image has thousands, each with a long feature list.'];
+case 'w':return['Prompt token "'+P.w[k]+'"','From the PE text encoder. Example boxes would add more prompt tokens here.'];
+case 'f':return['Fused feature '+(k+1)+' ('+PIX[k]+')','Grey arrows from nearby image features (self-attention), purple arrows from the prompt tokens (cross-attention). After fusion this spot "knows" the prompt is "'+P.w.join(' ')+'".'];
+case 'q':return['Object query '+(k+1)+' → '+OBJ[k],'6 arrows from every fused feature (cross-attention). After the decoder layers, this query has settled on one candidate object: '+OBJ[k]+'. Click a query to send its mask arrows to the mask column.'];
+case 'z':return['Presence token: '+Math.round(pres()*100)+'%','6 arrows from every fused feature. One number for the whole image: is "'+P.w.join(' ')+'" here at all? '+(pres()>0.5?'Yes.':'No, so every final score will be pushed down.')];
+case 's':return['Match score for query '+(k+1)+': '+S[k].toFixed(2),'1 arrow from the query through a small head. It answers only "if the concept is present, is this the object?" '+(k===2?'A green apple is an apple, but not red, so it scores low.':'')];
+case 'k':{const v=fin(k);return['Final score for query '+(k+1)+': '+v.toFixed(2),'2 arrows: presence '+pres().toFixed(2)+' × match '+S[k].toFixed(2)+' = '+v.toFixed(2)+'. '+(v>=0.5?'Above 0.5: kept, with its own ID.':'Below 0.5: dropped.')];}
+default:{const v=M[sq][k],kept=fin(sq)>=0.5;return['Mask pixel '+(k+1)+' for query '+(sq+1)+': '+v.toFixed(2),'2 arrows: the query vector (coral) is compared with this pixel\'s fused feature (teal), then a sigmoid: '+(v>0.5?'this pixel belongs to '+OBJ[sq]+'.':'not part of '+OBJ[sq]+'.')+(kept?'':' This query was dropped, so its mask is not shown in the final output.')];}}};
+const val=id=>{const c=id[0],k=+id.slice(1);if(c==='s')return S[k];if(c==='k')return fin(k);if(c==='z')return pres();if(c==='m')return M[sq][k]*(fin(sq)>=0.5?1:0.35);return null;};
+const api=Net({svg:'s',nodes,edges,start:'k0',info,val,
+onSel:id=>{if(id[0]==='q'&&+id[1]!==sq){sq=+id[1];build();api.refresh();}},
+texts:[{x:80,y:16,t:'Image features'},{x:190,y:16,t:'Fused'},{x:300,y:16,t:'Queries'},{x:410,y:16,t:'Match'},{x:510,y:16,t:'Final'},{x:620,y:16,t:'Mask'}],
+types:{w:{col:'#888780',l:'Learned weight / self-attention',op:0.35},x:{col:'#7F77DD',l:'Cross-attention to the prompt',op:0.35},att:{col:'#EF9F27',l:'Query reads the image',op:0.22},pres:{col:'#D4537E',l:'Presence × match',op:0.5,dash:1},pix:{col:'#1D9E75',l:'Pixel feature',op:0.18},cmp:{col:'#D85A30',l:'',op:0.35}},
+layers:[
+{ids:['p0','p1','p2','p3','p4','p5','w0','w1'],t:'Layer 1: image features and prompt tokens',b:'Both come from the shared Perception Encoder.'},
+{ids:['f0','f1','f2','f3','f4','f5'],t:'Layer 2: fusion encoder',b:'Image features attend to the prompt tokens.'},
+{ids:['q0','q1','q2','z'],t:'Layer 3: decoder queries and presence token',b:'Each query settles on one candidate object; the presence token asks whether the concept is here at all.'},
+{ids:['s0','s1','s2'],t:'Layer 4: match scores',b:'"If present, is this the one?"'},
+{ids:['k0','k1','k2'],t:'Layer 5: final scores',b:'Presence × match. Keep above 0.5.'},
+{ids:['m0','m1','m2','m3','m4','m5'],t:'Layer 6: mask',b:'The selected query is compared with every pixel feature to paint its mask.'}]});
+const pick=i=>{pi=i;nodes.find(n=>n.id==='w0').t=PR[i].w[0];nodes.find(n=>n.id==='w1').t=PR[i].w[1];document.getElementById('p0').setAttribute('aria-pressed',i===0);document.getElementById('p1').setAttribute('aria-pressed',i===1);api.refresh();};
+document.getElementById('p0').addEventListener('click',()=>pick(0));document.getElementById('p1').addEventListener('click',()=>pick(1));
+}
+</script>
+<script src="../shared.js"></script></body></html>

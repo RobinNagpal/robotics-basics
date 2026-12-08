@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grounding DINO as a network</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<h2 class="sr-only">A tiny Grounding DINO drawn as nodes and arrows: six image tokens and two words pass through a fusion layer, three queries are picked, refined by a decoder layer, and each produces a box and a best-matching word. Click any node.</h2>
+<svg id="s" width="100%" viewBox="0 0 680 360" role="img"><title>Toy Grounding DINO as nodes and arrows</title><desc>Columns: input tokens, enhancer, queries, decoder, box, best match. Words dog and person feed both the enhancer and the scores.</desc></svg>
+<script src="../arch.js"></script>
+<script>
+{
+const IY=[46,80,114,148,182,216],QY=[80,140,200],W=['dog','person'];
+const PAT=['grass','dog head','dog body','grass','person','sky'];
+const SEL=[1,2,4],SCO=[[.82,.05],[.12,.03],[.06,.77]],BOX=[[.30,.78,.34,.20],[.33,.76,.30,.22],[.67,.48,.12,.50]];
+const nodes=[],edges=[];
+IY.forEach((y,i)=>{nodes.push({id:'i'+i,x:60,y,c:'c-teal',al:'image token '+(i+1)});nodes.push({id:'e'+i,x:180,y,c:'c-teal',al:'enhanced image token '+(i+1)});});
+W.forEach((w,k)=>{const y=290+k*40;nodes.push({id:'t'+k,x:60,y,c:'c-purple',t:w,tx:-14,ta:'end'});nodes.push({id:'f'+k,x:180,y,c:'c-purple'});nodes.push({id:'g'+k,x:510,y:y-10,c:'c-purple',t:w,tx:14,ta:'start'});});
+QY.forEach((y,q)=>{nodes.push({id:'q'+q,x:300,y,c:'c-coral'});nodes.push({id:'d'+q,x:420,y,c:'c-amber'});nodes.push({id:'b'+q,x:510,y,c:'c-coral',t:'box',ty:16});
+const best=SCO[q][0]>SCO[q][1]?0:1;nodes.push({id:'s'+q,x:600,y,c:'c-coral',t:W[best]+' '+SCO[q][best].toFixed(2),tx:12,ta:'start'});});
+IY.forEach((_,i)=>{[i-1,i,i+1].filter(j=>j>=0&&j<6).forEach(j=>edges.push({a:'i'+j,b:'e'+i,ty:'self'}));[0,1].forEach(k=>edges.push({a:'t'+k,b:'e'+i,ty:'x'}));});
+[0,1].forEach(k=>{[0,1].forEach(j=>edges.push({a:'t'+j,b:'f'+k,ty:'self'}));IY.forEach((_,i)=>edges.push({a:'i'+i,b:'f'+k,ty:'x'}));edges.push({a:'f'+k,b:'g'+k,ty:'copy'});});
+SEL.forEach((s,q)=>{edges.push({a:'e'+s,b:'q'+q,ty:'sel'});edges.push({a:'f'+(q===2?1:0),b:'q'+q,ty:'sel'});});
+const NEAR=[[0,1,2],[1,2,3],[3,4,5]];
+QY.forEach((_,q)=>{[0,1,2].forEach(p=>edges.push({a:'q'+p,b:'d'+q,ty:'self'}));NEAR[q].forEach(i=>edges.push({a:'e'+i,b:'d'+q,ty:'x'}));[0,1].forEach(k=>edges.push({a:'f'+k,b:'d'+q,ty:'x'}));
+edges.push({a:'d'+q,b:'b'+q,ty:'w'});edges.push({a:'d'+q,b:'s'+q,ty:'cmp'});[0,1].forEach(k=>edges.push({a:'g'+k,b:'s'+q,ty:'cmp'}));});
+const info=id=>{const c=id[0],k=+id.slice(1);
+switch(c){
+case 'i':return['Image token '+(k+1)+' ('+PAT[k]+')','Starting node: one spot of a Swin feature map, 256 numbers. A real image gives more than 10,000 of these, at 4 sizes.'];
+case 't':return['Text token "'+W[k]+'"','Starting node: BERT\'s feature list for this word.'];
+case 'e':{const nb=[k-1,k,k+1].filter(j=>j>=0&&j<6).map(j=>j+1).join(', ');return['Enhanced image token '+(k+1)+' ('+PAT[k]+')','Teal arrows from image tokens '+nb+': deformable self-attention, which samples only a few nearby spots. Purple arrows from both words: text-to-image cross-attention. Now this spot "knows" which words were typed. The real enhancer repeats this 6 times.'];}
+case 'f':return['Enhanced text token "'+W[k]+'"','Arrows from both words (self-attention) and from all 6 image tokens (image-to-text cross-attention). Now the word "knows" what is in this picture.'];
+case 'g':return['Text features "'+W[k]+'" (kept)','A straight copy of the enhanced word. It is used again by the decoder and for the final scores.'];
+case 'q':{const s=SEL[k];return['Query '+(k+1)+', started from image token '+(s+1)+' ('+PAT[s]+')','Language-guided query selection: image token '+(s+1)+' matched "'+(k===2?'person':'dog')+'" strongly, so it is one of the top spots kept (the real model keeps 900). Its position becomes the starting box.'];}
+case 'd':return['Decoder output for query '+(k+1),'Three kinds of arrow: from all queries (self-attention, so they split the objects between them), from a few image tokens near the box (deformable cross-attention), and from both words (text cross-attention). The real decoder repeats this 6 times.'];
+case 'b':{const b=BOX[k];return['Box for query '+(k+1),'1 arrow from the decoder output through a small MLP: centre ('+b[0]+', '+b[1]+'), size '+b[2]+' × '+b[3]+' as fractions of the image. Updated after every decoder layer.'];}
+default:{const s=SCO[k],best=s[0]>s[1]?0:1,keep=s[best]>=0.35;return['Best match for query '+(k+1)+': '+W[best]+' '+s[best].toFixed(2),'Dot product of the query with each word: dog '+s[0].toFixed(2)+', person '+s[1].toFixed(2)+'. '+(keep?'Above the 0.35 threshold, so the box is kept and labelled "'+W[best]+'".':'Below the 0.35 threshold, so this box is dropped. Query 1 already covers the dog.')+' Scores are made up for teaching.'];}}};
+Net({svg:'s',nodes,edges,start:'s0',info,
+texts:[{x:60,y:16,t:'Input tokens'},{x:180,y:16,t:'Enhancer'},{x:300,y:16,t:'Queries'},{x:420,y:16,t:'Decoder'},{x:510,y:16,t:'Box'},{x:600,y:16,t:'Best match'}],
+types:{self:{col:'#888780',l:'Attention within one kind',op:0.3},x:{col:'#7F77DD',l:'Cross-attention image ↔ text',op:0.3},sel:{col:'#D85A30',l:'Query selection',op:0.5,dash:1},copy:{col:'#1D9E75',l:'Copy',op:0.5,dash:1},w:{col:'#888780',l:'',op:0.4},cmp:{col:'#EF9F27',l:'Query · word score',op:0.4}},
+layers:[
+{ids:['i0','i1','i2','i3','i4','i5','t0','t1'],t:'Layer 1: image and text tokens',b:'From the Swin and BERT backbones.'},
+{ids:['e0','e1','e2','e3','e4','e5','f0','f1'],t:'Layer 2: feature enhancer',b:'Image and text tokens attend to themselves and to each other.'},
+{ids:['q0','q1','q2'],t:'Layer 3: query selection',b:'Keep the image spots that best match a word. Here: the dog\'s head, the dog\'s body and the person.'},
+{ids:['d0','d1','d2'],t:'Layer 4: decoder',b:'Each query looks at the other queries, at nearby image tokens and at the words.'},
+{ids:['b0','b1','b2'],t:'Layer 5: boxes',b:'Each query predicts its box.'},
+{ids:['s0','s1','s2'],t:'Layer 6: word scores',b:'Each query is scored against each word. Query 2 scores low and is dropped; queries 1 and 3 give "dog" and "person".'}]});
+}
+</script>
+<script src="../shared.js"></script></body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inside a transformer block</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<h2 class="sr-only">Step-by-step architecture of a GPT-style transformer: tokens, embedding, then a block of layer norm, multi-head attention with query, key and value, a shortcut add, layer norm, MLP and another shortcut add, repeated, then the output layer and softmax.</h2>
+<svg id="s" width="100%" viewBox="0 0 680 670" role="img"><title>Transformer block architecture</title><desc>Main column on the left from input tokens to next-word probabilities; attention internals on the right.</desc></svg>
+<script src="../arch.js"></script>
+<script>
+{
+const R=(x,y,w,t,s,c)=>({x,y,w,h:44,t,s,c});
+Arch({svg:'s',
+groups:[{x:44,y:114,w:282,h:362,t:'Block ×N'},{x:366,y:114,w:290,h:304,t:'Inside multi-head attention'}],
+blocks:{
+tok:R(60,8,250,'Input tokens','"The cat sat on the"','c-gray'),
+emb:R(60,62,250,'Embedding + position','one list of numbers per token','c-teal'),
+ln1:R(60,136,250,'LayerNorm','steady the numbers','c-gray'),
+att:R(60,194,250,'Multi-head attention','tokens look at each other','c-amber'),
+add1:R(60,252,250,'Add shortcut','x + attention(x)','c-gray'),
+ln2:R(60,310,250,'LayerNorm','steady again','c-gray'),
+mlp:R(60,368,250,'MLP','expand ×4, GELU, shrink','c-purple'),
+add2:R(60,426,250,'Add shortcut','x + MLP(x)','c-gray'),
+lnf:R(60,500,250,'Final LayerNorm','','c-gray'),
+out:R(60,558,250,'Linear to vocabulary','one score per possible token','c-teal'),
+soft:R(60,616,250,'Softmax','next-token probabilities','c-amber'),
+q:R(380,136,78,'Q','query','c-amber'),k:R(471,136,78,'K','key','c-amber'),v:R(562,136,78,'V','value','c-amber'),
+sc:R(380,194,260,'Scores = Q·K ÷ √d','future words masked out','c-amber'),
+sm:R(380,252,260,'Softmax','each row adds to 1','c-amber'),
+ws:R(380,310,260,'Weights × V','one result per head','c-amber'),
+cat:R(380,368,260,'Join heads + linear','12 heads × 64 = 768 numbers','c-amber')},
+links:[{a:'tok',b:'emb'},{a:'emb',b:'ln1'},{a:'ln1',b:'att'},{a:'att',b:'add1'},{a:'add1',b:'ln2'},{a:'ln2',b:'mlp'},{a:'mlp',b:'add2'},{a:'add2',b:'lnf'},{a:'lnf',b:'out'},{a:'out',b:'soft'},
+{a:'emb',b:'add1',d:'M60 90 L36 90 L36 274 L58 274',dash:1,col:'#1D9E75'},
+{a:'add1',b:'add2',d:'M60 282 L24 282 L24 448 L58 448',dash:1,col:'#1D9E75'},
+{a:'ln1',b:'q',side:'r'},{a:'q',b:'sc',ix:-91},{a:'k',b:'sc'},{a:'v',b:'ws',d:'M640 158 L660 158 L660 332 L642 332'},
+{a:'sc',b:'sm'},{a:'sm',b:'ws'},{a:'ws',b:'cat'},{a:'cat',b:'att',d:'M380 390 L346 390 L346 216 L312 216'}],
+steps:[
+{on:['tok'],t:'1. Input tokens',a:'The text is cut into tokens and each token gets its ID number from the vocabulary.',b:'5 tokens. GPT-2 has a vocabulary of 50,257 tokens.',c:'Everything after this works on numbers, never on letters.'},
+{on:['emb'],t:'2. Embedding + position',a:'Each ID picks one row from an embedding table. A position signal is added so the model knows the order.',b:'5 tokens × 768 numbers (GPT-2 small). This 5 × 768 grid is the "residual stream" that flows up through every block.',c:'The table is learned weights. Without position, "dog bites man" and "man bites dog" would look the same.'},
+{on:['ln1'],t:'3. LayerNorm',a:'For each token separately, its 768 numbers are shifted and scaled so they have average 0 and spread 1, then a learned scale and shift are applied.',b:'Still 5 × 768. No mixing between tokens.',c:'Keeps numbers in a healthy range so training stays stable, even with dozens of blocks.'},
+{on:['q','k','v'],t:'4. Make Query, Key and Value',a:'Three weight matrices turn each token into three lists: a query ("what am I looking for?"), a key ("what do I contain?") and a value ("what I will share"). This is done for 12 heads at once.',b:'Each head: 5 tokens × 64 numbers for Q, K and V. 12 heads × 64 = 768.',c:'Different heads learn to look for different things, like grammar links or which noun "it" refers to.'},
+{on:['sc'],t:'5. Scores: compare every query with every key',a:'Each query is multiplied with every key and the products summed (a dot product, the same weighted sum as a single neuron). The result is divided by √64 = 8. Words to the right are blocked, so a token cannot peek at the future.',b:'Per head a 5 × 5 grid of scores; the upper-right half is masked out.',c:'This grid is where "which word should I listen to?" gets decided, freshly for every sentence.'},
+{on:['sm','ws'],t:'6. Softmax, then mix the values',a:'Softmax turns each row of scores into percentages that add to 100%. Each token then takes that mix of the value lists.',b:'Last "the": sat 35%, on 30%, the 15%, cat 12%, The 8% (teaching numbers). Output per head: 5 × 64.',c:'Information from any earlier word reaches this token in a single step, so nothing fades with distance.'},
+{on:['cat','att'],t:'7. Join the heads',a:'The 12 head outputs are placed side by side and passed through one more linear layer.',b:'12 × 64 → 768, then 768 → 768. Back to 5 × 768.',c:'The model blends what the different heads found into one update for each token.'},
+{on:['add1'],t:'8. Add the shortcut',a:'The attention result is added to the input of the block instead of replacing it (dashed teal arrow).',b:'x_new = x + attention(LayerNorm(x)). Still 5 × 768.',c:'Same idea as ResNet\'s F(x) + x: the training signal can flow straight back, so very deep stacks still learn.'},
+{on:['ln2','mlp'],t:'9. LayerNorm, then the MLP',a:'Each token, on its own, goes through the same small two-layer network: expand, activation, shrink.',b:'768 → 3,072 → GELU → 768, for each of the 5 tokens with shared weights.',c:'Attention gathered information from other tokens; the MLP now processes it. Many learned facts are thought to live in these weights.'},
+{on:['add2'],t:'10. Second shortcut, then repeat',a:'The MLP result is added back to the stream. That finishes one block. The output goes into the next block, which has its own weights.',b:'GPT-2 small: 12 blocks. GPT-3: 96 blocks. The shape stays 5 × 768 the whole way.',c:'Early blocks tend to handle simple patterns, later blocks more abstract meaning, like CNN layers going from edges to objects.'},
+{on:['lnf','out'],t:'11. Final LayerNorm and the output layer',a:'After the last block, one more LayerNorm, then a linear layer gives a score for every token in the vocabulary.',b:'5 × 768 → 5 × 50,257. In GPT-2 this layer reuses the embedding table.',c:'Each row is the model\'s guess for what comes after that position. For writing, only the last row is used.'},
+{on:['soft'],t:'12. Softmax: probabilities for the next token',a:'Softmax turns the last row of scores into probabilities. One token is picked, added to the text, and everything runs again.',b:'mat 62%, floor 18%, sofa 12%, … (teaching numbers).',c:'Training compares this with the real next token and backprop adjusts every weight above, from the embedding table to the output layer.'}]});
+}
+</script>
+<script src="../shared.js"></script></body></html>

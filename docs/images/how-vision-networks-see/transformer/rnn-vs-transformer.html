@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RNN vs transformer reading</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css">
+<style>
+#mem{transition:transform .7s ease-in-out}
+.arc{transition:opacity .6s}
+.lbl{font-size:14px;font-weight:500;margin:0 0 2px}
+.out{font-size:14px;color:var(--text-secondary);margin:0 0 16px;min-height:22px}
+</style></head><body>
+<h2 class="sr-only">Animation comparing an RNN reading word by word with fading memory against a transformer connecting all words at once.</h2>
+<p class="lbl">Before: RNN reads one word at a time</p>
+<svg id="r" width="100%" viewBox="0 0 680 130" role="img"><title>RNN</title><desc>A memory note moves under each word in turn and its memory of cat fades.</desc>
+<g id="rw"></g><g id="rc"></g>
+<g id="mem" class="c-teal"><rect x="20" y="78" width="80" height="34" rx="6" stroke-width="0.5"/><text id="memt" class="ts" x="60" y="95" text-anchor="middle" dominant-baseline="central">memory</text></g>
+</svg>
+<p id="rout" class="out"></p>
+<p class="lbl">After: transformer looks at all words at once</p>
+<svg id="t" width="100%" viewBox="0 0 680 140" role="img"><title>Transformer</title><desc>Arcs connect hungry directly to every word, strongest to cat.</desc>
+<g id="ta"></g><g id="tw"></g>
+</svg>
+<p id="tout" class="out"></p>
+<button id="pl"><i class="ti ti-player-play" aria-hidden="true"></i> Play</button>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.appendChild(e);return e;};
+const W=['The','cat','that','I','saw','yesterday','was','hungry'];
+const X=W.map((_,i)=>60+i*80);
+const rw=document.getElementById('rw'),tw=document.getElementById('tw'),ta=document.getElementById('ta'),rc=document.getElementById('rc');
+const words=(p,y,hi)=>{p.innerHTML='';X.forEach((x,i)=>{const on=hi(i);const g=el('g',{class:on?'c-amber':'c-gray'},p);el('rect',{x:x-37,y:y,width:74,height:32,rx:6,'stroke-width':0.5},g);el('text',{class:on?'th':'ts',x:x,y:y+16,'text-anchor':'middle','dominant-baseline':'central'},g,W[i]);});};
+for(let i=0;i<7;i++)el('line',{x1:X[i]+42,y1:95,x2:X[i+1]-42,y2:95,stroke:'var(--border-strong)','stroke-width':0.5,'stroke-dasharray':'3 3'},rc);
+const S=[0,100,70,49,34,24,17,12];
+const AW=[.05,.55,.04,.04,.04,.06,.22];
+const arcs=show=>{ta.innerHTML='';for(let j=0;j<7;j++){const d=X[7]-X[j];const h=14+d*0.12;const m=(X[7]+X[j])/2;el('path',{class:'arc',d:`M${X[7]} 98 Q${m} ${98-2*h} ${X[j]} 98`,fill:'none',stroke:'#EF9F27','stroke-width':(1+AW[j]*10).toFixed(1),opacity:show?(0.25+AW[j]*1.3).toFixed(2):0,'stroke-linecap':'round'},ta);}};
+const mem=document.getElementById('mem'),memt=document.getElementById('memt'),rout=document.getElementById('rout'),tout=document.getElementById('tout');
+let k=-1,tm=null;
+const render=()=>{
+words(rw,20,i=>i===k);
+mem.setAttribute('transform',`translate(${k<0?0:X[k]-60} 0)`);
+memt.textContent=k<1?'memory':'cat '+S[k]+'%';
+rout.textContent=k<0?'Press Play to start.':`Time step ${k+1} of 8. Memory of "cat" left: ${S[k]}%`+(k===7?'. Almost gone by "hungry".':'');
+words(tw,100,i=>k>=0&&(i===7||i===1));
+arcs(k>=0);
+tout.textContent=k<0?'':'Time step 1 of 1. All words processed together. "hungry" links straight to "cat".';
+};
+document.getElementById('pl').addEventListener('click',()=>{clearInterval(tm);k=0;render();tm=setInterval(()=>{if(k>=7){clearInterval(tm);return;}k++;render();},1000);});
+render();
+}
+</script>
+<script src="../shared.js"></script></body></html>

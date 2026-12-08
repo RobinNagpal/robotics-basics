@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transformer as a network</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<h2 class="sr-only">One tiny transformer block drawn as nodes and arrows: three tokens with two numbers each, attention arrows between tokens, shortcut arrows, and a per-token MLP with shared weights. Click a node to see what feeds it.</h2>
+<svg id="s" width="100%" viewBox="0 0 680 410" role="img"><title>Toy transformer block as nodes and arrows</title><desc>Columns from left to right: embeddings, attention mix, add shortcut, MLP hidden, MLP out, block output. Rows: the tokens The, cat and sat.</desc></svg>
+<script src="../arch.js"></script>
+<script>
+{
+const T=['The','cat','sat'],A=[[1],[.4,.6],[.2,.5,.3]];
+const X={e:90,a:210,s:320,h:440,o:550,b:630},Y0=t=>70+t*125;
+const nodes=[],edges=[],texts=[{x:90,y:16,t:'Embeddings'},{x:210,y:16,t:'Attention mix'},{x:320,y:16,t:'Add shortcut'},{x:440,y:16,t:'MLP hidden'},{x:550,y:16,t:'MLP out'},{x:630,y:16,t:'Block output'}];
+T.forEach((w,t)=>{const y=Y0(t);texts.push({x:62,y:y+17,t:w,c:'th',a:'end'});
+['e','a','s','o','b'].forEach(c=>[0,1].forEach(f=>nodes.push({id:c+t+f,x:X[c],y:y+f*34,c:{e:'c-teal',a:'c-amber',s:'c-gray',o:'c-purple',b:'c-teal'}[c],al:w+' '+c+f})));
+[0,1,2,3].forEach(k=>nodes.push({id:'h'+t+k,x:X.h,y:y-24+k*28,r:7,c:'c-purple',al:w+' hidden '+k}));
+for(let j=0;j<=t;j++)[0,1].forEach(fa=>[0,1].forEach(fb=>edges.push({a:'e'+j+fa,b:'a'+t+fb,ty:'att',w:A[t][j]})));
+[0,1].forEach(f=>{edges.push({a:'e'+t+f,b:'s'+t+f,ty:'skip'});edges.push({a:'a'+t+f,b:'s'+t+f,ty:'w'});
+[0,1,2,3].forEach(k=>{edges.push({a:'s'+t+f,b:'h'+t+k,ty:'w'});edges.push({a:'h'+t+k,b:'o'+t+f,ty:'w'});});
+edges.push({a:'s'+t+f,b:'b'+t+f,ty:'skip2'});edges.push({a:'o'+t+f,b:'b'+t+f,ty:'w'});});});
+const pct=v=>Math.round(v*100)+'%';
+const info=id=>{const c=id[0],t=+id[1],k=+id[2],w=T[t];
+if(c==='e')return[`Embedding of "${w}", number ${k+1}`,`A starting number from the embedding table plus the position signal. Nothing feeds into it. Real models use 768 or more numbers per token; we draw 2.`];
+if(c==='a'){const vis=T.slice(0,t+1).map((x,j)=>x+' '+pct(A[t][j])).join(', ');return[`Attention output for "${w}", number ${k+1}`,`${(t+1)*2} arrows: both numbers of every token up to and including "${w}" (their value lists). Each arrow is scaled by an attention weight: ${vis}. Arrow thickness shows the weight. Tokens after "${w}" send no arrows (they are masked). Unlike normal weights, these attention weights are worked out fresh for every sentence from the queries and keys.`];}
+if(c==='s')return[`Shortcut add for "${w}", number ${k+1}`,`2 arrows: a straight copy of the embedding (dashed teal) plus the attention result. They are simply added, no weights. This is ResNet's F(x) + x.`];
+if(c==='h')return[`MLP hidden node ${k+1} for "${w}"`,`2 arrows from this token's own add-shortcut numbers, each with a learned weight, plus a bias, then GELU. Only this token feeds in: the MLP never mixes tokens. Every token uses the same weights, like one CNN filter reused at each position. Real models expand 768 → 3,072; we expand 2 → 4.`];
+if(c==='o')return[`MLP output for "${w}", number ${k+1}`,`4 arrows from the hidden nodes, each with a learned weight, plus a bias. This shrinks back to 2 numbers.`];
+return[`Block output for "${w}", number ${k+1}`,`2 arrows: the shortcut (dashed teal, from the add node) plus the MLP output. This goes into the next block, which repeats the same pattern with its own weights.`];};
+const ids=c=>nodes.filter(n=>n.id[0]===c).map(n=>n.id);
+Net({svg:'s',nodes,edges,texts,start:'a21',info,
+types:{att:{col:'#EF9F27',l:'Attention (weight decided per sentence)',op:0.35,wd:0.9},w:{col:'#888780',l:'Learned weight',op:0.25},skip:{col:'#1D9E75',l:'Shortcut copy',dash:1,op:0.6,bow:30,wd:1.1},skip2:{col:'#1D9E75',l:'',dash:1,op:0.6,bow:30,wd:1.1}},
+layers:[
+{ids:ids('e'),t:'Layer 1: embeddings',b:'Each token starts as its own list of numbers. No token knows about the others yet.'},
+{ids:ids('a'),t:'Layer 2: attention mix',b:'Each token pulls in information from earlier tokens. "sat" listens most to "cat" (50%). This is the only place where tokens talk to each other.'},
+{ids:ids('s'),t:'Layer 3: add the shortcut',b:'The attention result is added on top of the original numbers, so nothing is lost.'},
+{ids:ids('h'),t:'Layer 4: MLP hidden layer',b:'Each token, on its own, is expanded to 4 numbers with shared weights and an activation.'},
+{ids:ids('o'),t:'Layer 5: MLP output',b:'Shrink back to 2 numbers per token.'},
+{ids:ids('b'),t:'Layer 6: block output',b:'Second shortcut add. A real model stacks this whole block 12 to 100+ times, then a final layer turns the last token into next-word probabilities.'}]});
+}
+</script>
+<script src="../shared.js"></script></body></html>

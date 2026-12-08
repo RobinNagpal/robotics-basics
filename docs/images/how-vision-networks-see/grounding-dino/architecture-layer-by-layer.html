@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grounding DINO architecture</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<h2 class="sr-only">Step-by-step architecture of Grounding DINO: a Swin image backbone and a BERT text backbone, a feature enhancer that fuses them, language-guided query selection, a cross-modality decoder, and box and match-score heads.</h2>
+<svg id="s" width="100%" viewBox="0 0 680 530" role="img"><title>Grounding DINO architecture</title><desc>Image and text enter at the top, are fused in the feature enhancer, 900 queries are picked, refined by the decoder, and turned into boxes with word scores.</desc></svg>
+<script src="../arch.js"></script>
+<script>
+{
+const R=(x,y,w,t,s,c,h)=>({x,y,w,h:h||44,t,s,c});
+Arch({svg:'s',
+blocks:{
+img:R(40,10,240,'Image','any size, e.g. 800 × 1333','c-teal'),txt:R(400,10,240,'Text prompt','"dog . person ."','c-purple'),
+swin:R(40,68,240,'Swin transformer backbone','image features at 4 scales','c-teal'),bert:R(400,68,240,'BERT text backbone','one vector per token','c-purple'),
+enh:R(140,140,400,'Feature enhancer ×6 layers','image and text attend to themselves and each other','c-amber',52),
+qs:R(40,226,290,'Language-guided query selection','keep the 900 best-matching image spots','c-coral'),tf:R(380,226,260,'Text features','kept for the decoder and scoring','c-purple'),
+dec:R(140,304,400,'Cross-modality decoder ×6 layers','self-attn → image attn → text attn → FFN','c-amber',52),
+box:R(60,392,260,'Box head','4 numbers, refined every layer','c-coral'),cls:R(360,392,260,'Match scores','each query · each text token','c-coral'),
+out:R(190,470,300,'Output','keep boxes above the threshold','c-gray')},
+links:[{a:'img',b:'swin'},{a:'txt',b:'bert'},{a:'swin',b:'enh',ix:-100},{a:'bert',b:'enh',ix:100},{a:'enh',b:'qs',ox:-100},{a:'enh',b:'tf',ox:100},{a:'qs',b:'dec',ix:-100},{a:'tf',b:'dec',ix:100},{a:'dec',b:'box',ix:0,ox:-100},{a:'dec',b:'cls',ox:100},
+{a:'tf',b:'cls',d:'M640 248 L660 248 L660 414 L622 414',dash:1,col:'#7F77DD'},{a:'box',b:'out',ix:-60},{a:'cls',b:'out',ix:60}],
+steps:[
+{on:['img','txt'],t:'1. Two inputs',a:'An image and a text prompt. To look for several kinds of object, their names are joined with full stops, like "dog . person .".',b:'Text up to 256 tokens.',c:'The list of classes is just text, so it can be different every time.'},
+{on:['swin'],t:'2. Image backbone (Swin transformer)',a:'A Swin transformer reads the image and returns feature maps at 4 sizes: fine maps for small objects, coarse maps for big ones. Each spot on each map becomes an "image token".',b:'All maps are projected to 256 numbers per token; together often more than 10,000 image tokens.',c:'Swin works like a CNN that shrinks step by step, but uses attention inside small windows.'},
+{on:['bert'],t:'3. Text backbone (BERT)',a:'BERT, a text transformer, turns every token of the prompt into a feature list that knows its neighbouring words.',b:'One 256-number vector per text token after a projection.',c:'"Dog" here already carries meaning learned from huge amounts of text, which is how the model handles words it never had boxes for.'},
+{on:['enh'],t:'4. Feature enhancer: first fusion',a:'Six layers. In each one: image tokens use deformable self-attention (each looks at a few sampled spots, which is cheap), text tokens use normal self-attention, then image-to-text and text-to-image cross-attention, then small MLPs.',b:'Same shapes in and out: image tokens × 256 and text tokens × 256.',c:'After this, image features "know" what was asked for and text features "know" what is in the picture.'},
+{on:['qs','tf'],t:'5. Language-guided query selection',a:'Compare every image token with every text token. For each image token keep its best match, then take the 900 image tokens with the highest scores. Their positions become the starting boxes (anchors); the content part of each query starts as a learned vector.',b:'More than 10,000 image tokens → 900 queries. Text features are kept for the next steps.',c:'Starting where the words match saves the decoder from searching the whole image.'},
+{on:['dec'],t:'6. Cross-modality decoder: second fusion',a:'Six layers. In each one the 900 queries: talk to each other (self-attention, so two queries do not chase the same object), look into the image tokens near their box (deformable cross-attention), look at the text tokens (cross-attention), then pass an MLP.',b:'900 queries × 256 numbers, 8 attention heads.',c:'Each layer sharpens what a query is looking at and where.'},
+{on:['box'],t:'7. Box head',a:'A small MLP turns each query into a correction for its box. The box is updated after every decoder layer, so it is refined six times.',b:'4 numbers per query: centre x, centre y, width, height.',c:'Rough starting boxes become tight boxes step by step.'},
+{on:['cls'],t:'8. Match scores, not fixed classes',a:'Each query vector is compared with each text token vector (dot product). The result is a score per word, not a score per fixed class.',b:'900 queries × number of text tokens.',c:'This is the key change from a normal detector: the "classifier" is the text you typed.'},
+{on:['out'],t:'9. Output',a:'Queries whose best score is above a box threshold are kept, and named after the words they match well. Training matches each real object to exactly one query, so no clean-up step for duplicate boxes is needed.',b:'Typical demo settings: box threshold 0.35, text threshold 0.25.',c:'The paper reports 52.5 AP on COCO without any COCO training data.'}]});
+}
+</script>
+<script src="../shared.js"></script></body></html>

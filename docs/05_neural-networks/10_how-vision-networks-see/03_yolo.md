@@ -42,6 +42,18 @@ that might hold an object. Then a CNN looked at each region on its own and said
 what, if anything, was in it. That is about 2,000 passes through a CNN for one
 picture, so it was slow.
 
+The diagram below draws those two stages as four panels. Read them from left to
+right. Panel 1 is the input picture. Panel 2 covers it with region guesses, many of
+which overlap or hold nothing. Panel 3 cuts out each region and sends every crop
+through the same CNN, which asks "dog? car? none?" about each one. Panel 4 keeps the
+best labelled boxes, here "dog 94%" and "car 90%". The coral box under the panels
+names the weak spot.
+
+[How R-CNN works. Read the four panels from left to right.](../../images/how-vision-networks-see/yolo/r-cnn.html "diagram")
+
+The answer at the end is good. The cost is in panel 3, because the same CNN runs
+about 2,000 times on one picture, and most of those crops hold nothing at all.
+
 YOLO, published in 2015, turned detection into one pass. The whole picture goes
 through one CNN once, and the network's output already holds every box and every
 class. For a robot, speed is not a luxury. A camera gives a new picture many times

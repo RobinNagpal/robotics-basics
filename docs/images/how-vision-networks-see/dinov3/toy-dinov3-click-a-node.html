@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DINOv3 as a network</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<h2 class="sr-only">A tiny DINOv3 student and teacher drawn as nodes and arrows: CLS and patch tokens, one transformer layer each, prototype scores from the DINO and iBOT heads, two loss nodes, and slow-copy arrows from student to teacher. Switch between before and after training and click any node.</h2>
+<div class="actl"><span style="font-size:13px;color:var(--text-secondary)">Show:</span><button id="b0" aria-pressed="true">Before training</button><button id="b1" aria-pressed="false">After training</button></div>
+<svg id="s" width="100%" viewBox="0 0 680 450" role="img"><title>Toy DINOv3 as nodes and arrows</title><desc>Student network on top, teacher network below, prototype scores on the right feeding a DINO loss and an iBOT loss.</desc></svg>
+<script src="../arch.js"></script>
+<script>
+{
+const SY=[40,80,115,150,185],TY=SY.map(y=>y+240);
+const LAB=['CLS','patch 1','hidden','patch 3','patch 4'];
+const TD=[.1,.8,.1],TI=[.1,.1,.8];
+const SD=[[.2,.5,.3],[.12,.76,.12]],SI=[[.4,.3,.3],[.12,.13,.75]];
+let ph=0;
+const ce=(t,s)=>-t.reduce((a,v,i)=>a+v*Math.log(s[i]),0);
+const nodes=[],edges=[];
+SY.forEach((y,i)=>{nodes.push({id:'a'+i,x:70,y,c:i===2?'c-gray':'c-teal',t:LAB[i],tx:-14,ta:'end',al:'student '+LAB[i]});nodes.push({id:'v'+i,x:190,y,c:'c-teal',al:'student layer '+LAB[i]});});
+TY.forEach((y,i)=>{nodes.push({id:'b'+i,x:70,y,c:'c-purple',t:i===2?'patch 2':LAB[i],tx:-14,ta:'end',al:'teacher '+LAB[i]});nodes.push({id:'u'+i,x:190,y,c:'c-purple',al:'teacher layer '+LAB[i]});});
+[0,1,2].forEach(k=>{nodes.push({id:'sd'+k,x:440,y:30+k*30,c:'c-teal',r:7});nodes.push({id:'si'+k,x:440,y:125+k*30,c:'c-teal',r:7});nodes.push({id:'td'+k,x:440,y:270+k*30,c:'c-purple',r:7});nodes.push({id:'ti'+k,x:440,y:365+k*30,c:'c-purple',r:7});});
+nodes.push({id:'ld',x:590,y:170,r:11,c:'c-amber',t:'DINO loss',ty:22},{id:'li',x:590,y:300,r:11,c:'c-amber',t:'iBOT loss',ty:22});
+SY.forEach((_,i)=>SY.forEach((_,j)=>edges.push({a:'a'+j,b:'v'+i,ty:i===j?'w':'att'})));
+TY.forEach((_,i)=>TY.forEach((_,j)=>edges.push({a:'b'+j,b:'u'+i,ty:i===j?'w':'att'})));
+[0,1,2].forEach(k=>{edges.push({a:'v0',b:'sd'+k,ty:'w'},{a:'v2',b:'si'+k,ty:'w'},{a:'u0',b:'td'+k,ty:'w'},{a:'u2',b:'ti'+k,ty:'w'});edges.push({a:'sd'+k,b:'ld',ty:'loss'},{a:'td'+k,b:'ld',ty:'loss'},{a:'si'+k,b:'li',ty:'loss'},{a:'ti'+k,b:'li',ty:'loss'});});
+SY.forEach((_,i)=>edges.push({a:'v'+i,b:'u'+i,ty:'ema'}));
+const p=v=>Math.round(v*100)+'%';
+const info=id=>{const c=id.replace(/\d/g,''),k=+id.replace(/\D/g,'');
+switch(c){
+case 'a':return k===2?['Student patch 2: hidden','This patch was masked out. The student gets a blank "mask" token here and must work out what belongs in this spot from the patches around it.']:['Student '+LAB[k],k===0?'The CLS token: a summary slot with no pixels of its own. It collects information about the whole crop.':'One 16 × 16 patch of the small crop the student sees. Real crops give dozens to hundreds of patches, plus 4 register tokens.'];
+case 'b':return['Teacher '+(k===2?'patch 2':LAB[k]),'The teacher sees a big crop with nothing hidden, so it knows what patch 2 really shows.'];
+case 'v':return['Student layer output, '+LAB[k],'5 arrows: every token attends to every token (amber), plus its own (grey). A real ViT-7B stacks many such blocks. '+(k===2?'The hidden patch fills itself in from its neighbours here.':'')];
+case 'u':return['Teacher layer output, '+(k===2?'patch 2':LAB[k]),'Same design as the student. Its weights are not trained by backprop: the dashed purple arrow shows they are a slow average of the student\'s weights (EMA).'];
+case 'sd':return['Student DINO score, prototype '+'ABC'[k]+': '+p(SD[ph][k]),'1 arrow from the student CLS output through the DINO head (an MLP), then softmax over the prototypes. Student: '+SD[ph].map(p).join(' / ')+'.'];
+case 'si':return['Student iBOT score at the hidden patch, prototype '+'ABC'[k]+': '+p(SI[ph][k]),'From the student\'s output at the hidden patch through the iBOT head. It is the student\'s guess for what the teacher saw there: '+SI[ph].map(p).join(' / ')+'.'];
+case 'td':return['Teacher DINO score, prototype '+'ABC'[k]+': '+p(TD[k]),'From the teacher CLS output through the same head, then Sinkhorn-Knopp centering so prototypes are used evenly. Target: '+TD.map(p).join(' / ')+'.'];
+case 'ti':return['Teacher iBOT score at patch 2, prototype '+'ABC'[k]+': '+p(TI[k]),'The teacher could see patch 2, so this is the answer the student is trying to guess: '+TI.map(p).join(' / ')+'.'];
+case 'ld':{const v=ce(TD,SD[ph]);return['DINO loss: '+v.toFixed(2),'6 arrows: cross-entropy between the teacher\'s CLS scores ('+TD.map(p).join(' / ')+') and the student\'s ('+SD[ph].map(p).join(' / ')+') = '+v.toFixed(2)+'. The lowest it can go is 0.64 (when the two match). Backprop lowers it by changing the student.'];}
+default:{const v=ce(TI,SI[ph]);return['iBOT loss: '+v.toFixed(2),'6 arrows: cross-entropy between the teacher\'s scores at patch 2 and the student\'s guess for the hidden patch = '+v.toFixed(2)+'. Lower means the student fills in hidden parts the way the teacher sees them. (KoLeo and Gram anchoring are extra losses not drawn here.)'];}}};
+const val=id=>{const c=id.replace(/\d/g,''),k=+id.replace(/\D/g,'');if(c==='sd')return SD[ph][k];if(c==='si')return SI[ph][k];if(c==='td')return TD[k];if(c==='ti')return TI[k];if(c==='ld')return Math.min(1,(ce(TD,SD[ph])-0.6)*2.5);if(c==='li')return Math.min(1,(ce(TI,SI[ph])-0.6)*1.5);return null;};
+const api=Net({svg:'s',nodes,edges,start:'li',info,val,
+texts:[{x:70,y:12,t:'Student tokens'},{x:190,y:12,t:'Student ViT'},{x:440,y:12,t:'DINO head scores'},{x:440,y:108,t:'iBOT head scores'},{x:70,y:252,t:'Teacher tokens'},{x:150,y:252,t:'Teacher ViT'},{x:440,y:252,t:'DINO head scores'},{x:440,y:348,t:'iBOT head scores'}],
+types:{w:{col:'#888780',l:'Learned weight',op:0.3},att:{col:'#EF9F27',l:'Attention',op:0.22},loss:{col:'#D85A30',l:'Compare (cross-entropy)',op:0.35},ema:{col:'#7F77DD',l:'Slow copy of weights (EMA)',op:0.5,dash:1,bowx:70}},
+layers:[
+{ids:['a0','a1','a2','a3','a4'],t:'Student tokens',b:'A small crop, with patch 2 hidden.'},
+{ids:['v0','v1','v2','v3','v4'],t:'Student transformer',b:'Tokens attend to each other; the hidden spot is filled in from context.'},
+{ids:['sd0','sd1','sd2','si0','si1','si2'],t:'Student heads',b:'CLS → DINO prototype scores. Hidden patch → iBOT prototype scores.'},
+{ids:['b0','b1','b2','b3','b4','u0','u1','u2','u3','u4'],t:'Teacher tokens and transformer',b:'A big crop with nothing hidden.'},
+{ids:['td0','td1','td2','ti0','ti1','ti2'],t:'Teacher heads',b:'The targets. Centered so all prototypes get used.'},
+{ids:['ld','li'],t:'Losses',b:'Compare student and teacher scores. Backprop changes only the student.'},
+{ids:['u0','u1','u2','u3','u4'],t:'Slow copy',b:'Then the teacher moves a tiny step toward the student (dashed purple). Repeat over billions of crops.'}]});
+const pick=i=>{ph=i;document.getElementById('b0').setAttribute('aria-pressed',i===0);document.getElementById('b1').setAttribute('aria-pressed',i===1);api.refresh();};
+document.getElementById('b0').addEventListener('click',()=>pick(0));document.getElementById('b1').addEventListener('click',()=>pick(1));
+}
+</script>
+<script src="../shared.js"></script></body></html>

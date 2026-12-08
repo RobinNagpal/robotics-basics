@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transformer step by step</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css">
+<style>
+.stg{opacity:0;transition:opacity .6s}
+.stg.on{opacity:1}
+.pb{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s ease-out}
+.on .pb{transform:scaleX(1)}
+.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+#dots{margin-left:auto;font-size:14px;color:var(--text-secondary);letter-spacing:4px}
+#ttl{font-size:16px;font-weight:500;margin:0 0 4px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:8px 0;border-top:0.5px solid var(--border)}
+.lb{font-size:13px;color:var(--text-secondary)}
+.tx{font-size:15px;line-height:1.6}
+@media (max-width:520px){.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media (prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 6;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-12}}}
+</style></head><body>
+<h2 class="sr-only">Seven-step transformer walkthrough with a detail panel for each step, predicting the next word after "The cat sat on the".</h2>
+<svg id="s" width="100%" viewBox="0 0 680 470" role="img">
+<title>Transformer in seven steps</title>
+<desc>Tokens, embeddings, positions, attention, MLP, stacked blocks with shortcuts, and next-word prediction.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g id="g0" class="stg on"></g><g id="g1" class="stg"></g><g id="g2" class="stg"></g><g id="g3" class="stg"></g><g id="g4" class="stg"></g><g id="g5" class="stg"></g><g id="g6" class="stg"></g>
+</svg>
+<div class="ctl">
+<button id="back"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+<button id="next">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+<button id="play"><i class="ti ti-player-play" aria-hidden="true"></i> Play</button>
+<span id="dots"></span>
+</div>
+<p id="ttl"></p>
+<div class="row"><span class="lb">What happens</span><span class="tx" id="d1"></span></div>
+<div class="row"><span class="lb">Tiny example</span><span class="tx" id="d2"></span></div>
+<div class="row"><span class="lb">Why it matters</span><span class="tx" id="d3"></span></div>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.appendChild(e);return e;};
+const cx=[120,230,340,450,560],W=['The','cat','sat','on','the'];
+const G=[0,1,2,3,4,5,6].map(i=>document.getElementById('g'+i));
+const box=(p,x,y,w,h,cls,txt,tc)=>{const g=el('g',{class:cls},p);el('rect',{x:x,y:y,width:w,height:h,rx:6,'stroke-width':0.5},g);el('text',{class:tc||'th',x:x+w/2,y:y+h/2,'text-anchor':'middle','dominant-baseline':'central'},g,txt);};
+cx.forEach((c,i)=>box(G[0],c-45,20,90,34,'c-gray',W[i]));
+const V=[[18,30,12,24],[34,14,26,20],[22,36,10,28],[12,20,32,16],[18,28,14,22]];
+cx.forEach((c,i)=>{el('line',{x1:c,y1:58,x2:c,y2:78,class:'arr','marker-end':'url(#arrow)'},G[1]);V[i].forEach((h,j)=>el('rect',{class:'c-teal',x:c-30+j*16,y:120-h,width:12,height:h,rx:2,'stroke-width':0.5},G[1]));});
+cx.forEach((c,i)=>{const g=el('g',{class:'c-purple'},G[2]);el('circle',{cx:c,cy:140,r:11,'stroke-width':0.5},g);el('text',{class:'ts',x:c,y:140,'text-anchor':'middle','dominant-baseline':'central'},g,String(i+1));});
+cx.forEach(a=>cx.forEach(b=>el('line',{x1:a,y1:156,x2:b,y2:214,stroke:'var(--border-strong)','stroke-width':0.5},G[3])));
+const aw=[1,1.5,4,3.5,2],ao=[.3,.45,1,.9,.6];
+cx.forEach((a,i)=>el('line',{x1:a,y1:156,x2:560,y2:214,stroke:'#EF9F27','stroke-width':aw[i],opacity:ao[i],'stroke-linecap':'round',class:'flow'},G[3]));
+cx.forEach((c,i)=>box(G[3],c-45,218,90,30,'c-amber',W[i]+'+','ts'));
+cx.forEach(c=>{el('line',{x1:c,y1:250,x2:c,y2:264,class:'arr','marker-end':'url(#arrow)'},G[4]);box(G[4],c-35,268,70,30,'c-gray','MLP','ts');});
+el('path',{d:'M606 233 L626 233 L626 283 L600 283',fill:'none',stroke:'var(--text-muted)','stroke-width':1,'stroke-dasharray':'4 3','marker-end':'url(#arrow)'},G[5]);
+el('path',{d:'M64 128 L52 128 L52 298 L64 298',fill:'none',stroke:'var(--text-muted)','stroke-width':1},G[5]);
+el('text',{class:'th',x:30,y:213,'text-anchor':'middle','dominant-baseline':'central'},G[5],'×N');
+el('line',{x1:560,y1:302,x2:560,y2:334,class:'arr','marker-end':'url(#arrow)'},G[6]);
+[['mat',62],['floor',18],['sofa',12],['car',3]].forEach(([w,p],k)=>{const y=344+k*26,bw=Math.max(2.3*p,3);el('text',{class:'ts',x:380,y:y+9,'text-anchor':'end','dominant-baseline':'central'},G[6],w);el('rect',{class:'c-amber pb',x:390,y:y,width:bw,height:18,rx:3,'stroke-width':0.5},G[6]);el('text',{class:'ts',x:398+bw,y:y+9,'dominant-baseline':'central'},G[6],p+'%');});
+const D=[
+{t:'1. Tokens: cut the text into pieces',a:`The sentence is split into tokens: whole words or pieces of words. Each token has an ID number from a fixed vocabulary of roughly 50,000 to 200,000 tokens.`,b:`"The cat sat on the" becomes 5 tokens, each with an ID like 464 or 3797 (made-up IDs here). A rare word like "unhappiness" may split into "un" + "happi" + "ness".`,c:`A network can only multiply numbers, not letters. This step is like the input layer of a normal network: it turns the raw data into numbers.`},
+{t:'2. Embeddings: each word becomes a list of numbers',a:`Each token ID looks up its own row in a big table. That row is a list of numbers called an embedding. We draw 4 numbers per word. Real models use 768 (GPT-2 small) up to more than 12,000.`,b:`cat = [0.8, 0.1, 0.6, 0.3] and dog = [0.7, 0.2, 0.6, 0.4] are close because the words mean similar things. "The" and "the" get almost the same bars.`,c:`The table is just weights, learned with backprop like any other weights. Words with similar meanings end up with similar numbers, so the model can reason about meaning, not just spelling.`},
+{t:'3. Position: tell each word where it sits',a:`A position signal (seat 1, 2, 3…) is added to each word's numbers, so every word now carries "what I am" plus "where I am".`,b:`Without this, "dog bites man" and "man bites dog" would look the same, because the transformer sees all the words at once, like a bag.`,c:`The RNN got word order for free by reading left to right. The transformer gave that up to gain speed, so it has to add the order back in. This small step is the price of reading everything in parallel.`},
+{t:'4. Attention: words look at each other',a:`Each word makes three lists with its own weights. Query: "what am I looking for?" Key: "what do I contain?" Value: "what I'll share". Each query is compared with every key (multiply and add, the same weighted sum as a node). Softmax turns the scores into percentages. Each word then becomes a mix of the other words' values.`,b:`The last "the" scores: sat 35%, on 30%, the 15%, cat 12%, The 8%. Its new numbers are mostly "sat" + "on", which hints that a place is coming next. Amber boxes = words updated with context.`,c:`This fixes the RNN problems. Any word reaches any other word in one step, so nothing fades. All words are done at once, so GPUs run fast. Models use many attention "heads" side by side, each looking for something different (grammar, meaning, who "it" is), much like having several filters in a CNN.`},
+{t:'5. MLP: each word thinks on its own',a:`Each word's numbers go through the same small MLP, one word at a time and separately. It expands the list (for example 4 → 16 numbers), applies an activation like ReLU or GELU, and shrinks it back.`,b:`After attention, "the" knows "sat on came before me". The MLP turns that into features like "a location or furniture noun is likely next".`,c:`This is exactly the normal network from the single-neuron and CNN diagrams. The split of jobs: attention gathers information from other words, and the MLP processes it. Many of the facts a model has learned are thought to be stored in these MLP weights.`},
+{t:'6. Shortcuts and stacking: repeat many times',a:`Each sub-step adds its change on top of the input instead of replacing it: output = input + change (dashed arrow). Attention + MLP + shortcuts together make one block. The model stacks N blocks: 12 in GPT-2 small, 96 in GPT-3.`,b:`Block 1 might work out simple grammar ("the" is followed by a noun). Middle blocks link meaning ("cat sat on" suggests a surface). Late blocks settle on the actual guess.`,c:`The shortcut is the same F(x) + x as in ResNet. It stops vanishing gradients, which is why transformers can be very deep. Stacking works like CNN layers: simple patterns build into complex ones.`},
+{t:'7. Predict the next word',a:`The last word's final numbers are turned into one score per token in the vocabulary. Softmax turns those scores into probabilities. The model picks a word, adds it to the sentence, and runs again. That's how a chatbot writes one token at a time.`,b:`mat 62%, floor 18%, sofa 12%, car 3%. It picks "mat", then runs again on "The cat sat on the mat" to guess the next token.`,c:`Training: the model's guess is compared with the real next word in billions of sentences, and backprop nudges every weight (embeddings, attention, MLPs). That's the same learning loop as a simple network, just at a huge scale.`}
+];
+let s=0,t=null;
+const $=id=>document.getElementById(id);
+const show=()=>{G.forEach((g,i)=>g.classList.toggle('on',i<=s));const d=D[s];$('ttl').textContent=d.t;$('d1').textContent=d.a;$('d2').textContent=d.b;$('d3').textContent=d.c;$('dots').textContent=D.map((_,i)=>i===s?'●':'○').join('');};
+$('next').addEventListener('click',()=>{s=(s+1)%7;show();});
+$('back').addEventListener('click',()=>{s=(s+6)%7;show();});
+const pb=$('play');
+pb.addEventListener('click',()=>{if(t){clearInterval(t);t=null;pb.innerHTML='<i class="ti ti-player-play" aria-hidden="true"></i> Play';}else{t=setInterval(()=>{s=(s+1)%7;show();},6000);pb.innerHTML='<i class="ti ti-player-pause" aria-hidden="true"></i> Pause';}});
+show();
+}
+</script>
+<script src="../shared.js"></script></body></html>

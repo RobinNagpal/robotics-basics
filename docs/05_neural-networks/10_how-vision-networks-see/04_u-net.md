@@ -281,10 +281,9 @@ numbers. In PyTorch, a U-Net is built from `torch.nn.Conv2d` for the convolution
 `torch.nn.MaxPool2d(2)` for pooling, `torch.nn.ConvTranspose2d` for the
 up-convolution, and `torch.cat` to join each skip copy to the grown-back features.
 
-This page closes the chapter on how vision networks see. You have followed a CNN
+This page closes the convolutional half of the chapter. You have followed a CNN
 layer, made it deep with ResNet, used it to find boxes with YOLO, and used it to
-label pixels with U-Net. The next chapter, which starts with [large language
-models](../11_language-and-multimodal-models/01_large-language-models.md), changes
-the input from pictures to words, and asks what the transformer from [the
-transformer chapter](../06_the-transformer/01_attention.md) does when it is trained
-on more text than any person could read.
+label pixels with U-Net. Every one of those networks sees through small windows
+that only grow wide after many layers. The next page, [transformers](05_transformers.md),
+explains the other building block, in which every piece of the input looks at every
+other piece from the first layer, and the rest of the chapter uses it to see.

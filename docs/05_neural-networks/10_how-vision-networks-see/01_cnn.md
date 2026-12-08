@@ -3,14 +3,21 @@
 The page before this one, [depth and the third
 dimension](../09_models-that-see/04_depth-and-3d.md), closed the chapter on models
 that see. That chapter worked at the level of whole models: a backbone, a head, a
-detector, a depth model. This chapter slows down and opens four of the networks
-inside those models, one step at a time. The four are the **CNN**, **ResNet**,
-**YOLO** and **U-Net**, and they come in that order because each one is built from
-the one before it. A CNN is the basic part. ResNet is a way to stack many CNN
-layers without training breaking down. YOLO uses such a stack to find objects and
-draw a box round each one. U-Net uses one to give a label to every single pixel.
+detector, a depth model. This chapter slows down and opens the networks inside
+those models, one step at a time, and each page builds on the one before it.
 
-This page is about the first of the four. A **CNN**, short for convolutional
+The first four pages are about convolutional networks. A **CNN** is the basic part.
+**ResNet** is a way to stack many CNN layers without training breaking down.
+**YOLO** uses such a stack to find objects and draw a box round each one. **U-Net**
+uses one to give a label to every single pixel. The next page explains the
+**transformer**, the other building block, in which every piece of the input can
+look at every other piece at once. The last five pages use it. **RF-DETR** is a
+transformer detector. **CLIP and SigLIP 2** link pictures with words. **Grounding
+DINO** draws boxes round whatever words you type. **SAM 3** cuts out the exact
+outline of everything that matches a phrase. **DINOv3** learns to see from
+pictures alone, without any labels.
+
+This page is about the first of these networks. A **CNN**, short for convolutional
 neural network, is the network that almost every picture model of the last fifteen
 years was built from. The page answers three questions. What is a CNN hidden layer,
 compared with the normal hidden layer you already know? Why do two simple rules cut
@@ -51,6 +58,22 @@ takes every input, multiplies each one by its own weight, adds a bias, and passe
 the total through an activation function. A network made only of such layers is
 called a **multi-layer perceptron**, usually shortened to MLP. It is also called a
 **fully connected** network, because every input is connected to every node.
+
+The diagram below shows one such node with two inputs, so that you can see each
+part of that sentence move. Drag the sliders for the inputs, the two weights and the
+bias, and switch between the ReLU, sigmoid and "none" activations. The line under
+the node writes out the weighted sum z and the output for the values you chose. A
+green line is a positive weight and an orange line is a negative one, and a thicker
+line is a bigger weight.
+
+[One node: weighted sum, bias, activation. Drag the sliders and switch the activation.](../../images/how-vision-networks-see/cnn/one-neuron.html "diagram")
+
+With its starting values, the node computes z = (0.5 × 1) + (−0.3 × 2) + 0.1 = 0.00,
+so ReLU and "none" both give 0.00, while the sigmoid gives 0.50, because the
+sigmoid of 0 is one half. Change any slider and the output follows. A CNN
+does not change this node at all. It changes only which inputs each node is
+connected to and which weights the nodes share, and the rest of this page is about
+those two changes.
 
 The example in this page uses a very small picture: 5 by 5 pixels, so 25 numbers.
 The bright pixels form a plus sign, a vertical line and a horizontal line crossing

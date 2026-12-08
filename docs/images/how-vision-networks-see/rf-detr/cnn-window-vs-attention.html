@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CNN window vs transformer attention</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<h2 class="sr-only">Comparison: a CNN filter sees only a 3 by 3 window of nearby patches, while transformer attention connects one patch to every other patch in the image, with stronger links to patches of the same object.</h2>
+<svg width="100%" viewBox="0 0 680 320" role="img"><title>CNN window vs transformer attention</title><desc>Left: a 6 by 6 grid with a 3 by 3 window highlighted. Right: a 6 by 6 grid where one patch has lines to all other patches, thicker to patches of the dog.</desc>
+<text class="th" x="170" y="32" text-anchor="middle">CNN filter: sees only nearby</text>
+<text class="th" x="510" y="32" text-anchor="middle">Attention: each patch sees all</text>
+<g id="gl"></g><g id="lines"></g><g id="gr"></g>
+<text class="ts" x="170" y="292" text-anchor="middle">Builds the big picture slowly, layer by layer</text>
+<text class="ts" x="510" y="292" text-anchor="middle">Sees the whole image from the first layer</text>
+<text class="ts" x="510" y="310" text-anchor="middle">Thicker line = pays more attention (same dog)</text>
+</svg>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const gl=document.getElementById('gl'),gr=document.getElementById('gr'),L=document.getElementById('lines');
+const dog=(r,c)=>r>=3&&r<=4&&c>=1&&c<=4;
+for(let r=0;r<6;r++)for(let c=0;c<6;c++){
+mk('rect',{x:62+c*36,y:50+r*36,width:34,height:34,rx:3,class:'c-gray','stroke-width':0.5},gl);
+mk('rect',{x:402+c*36,y:50+r*36,width:34,height:34,rx:3,class:dog(r,c)?'c-amber':'c-gray','stroke-width':0.5},gr);}
+mk('rect',{x:97,y:85,width:108,height:108,rx:4,fill:'#D85A30',opacity:0.18,stroke:'#D85A30','stroke-width':2},gl);
+mk('rect',{x:134,y:122,width:34,height:34,rx:3,fill:'#D85A30',opacity:0.6},gl);
+const sr=3,sc=1,sx=402+sc*36+17,sy=50+sr*36+17;
+for(let r=0;r<6;r++)for(let c=0;c<6;c++){if(r===sr&&c===sc)continue;
+const d=dog(r,c);mk('line',{x1:sx,y1:sy,x2:402+c*36+17,y2:50+r*36+17,stroke:'#7F77DD','stroke-width':d?2.2:0.6,opacity:d?0.9:0.35},L);}
+mk('rect',{x:402+sc*36,y:50+sr*36,width:34,height:34,rx:3,fill:'#534AB7'},gr);
+</script>
+
+<script src="../shared.js"></script></body></html>

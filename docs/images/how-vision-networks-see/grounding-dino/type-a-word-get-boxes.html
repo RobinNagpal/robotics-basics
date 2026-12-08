@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grounding DINO</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css">
+<style>
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+button[aria-pressed=true]{border-color:var(--fill-accent);background:var(--bg-accent);color:var(--text-accent)}
+#dots{margin-left:auto;font-size:14px;color:var(--text-secondary);letter-spacing:4px}
+.lbl{font-size:13px;color:var(--text-secondary)}
+#ttl{font-size:16px;font-weight:500;margin:10px 0 2px}
+#txt,#res{font-size:15px;margin:2px 0}
+#res{color:var(--text-secondary)}
+.stg{transition:opacity .5s}
+@media (prefers-reduced-motion:no-preference){.flow{stroke-dasharray:5 5;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-10}}}
+</style></head><body>
+<h2 class="sr-only">Grounding DINO in five steps: type words, the model matches words to image patches and draws boxes only for what you typed.</h2>
+<div class="ctl"><span class="lbl">Type a prompt:</span><span id="prompts" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+<svg id="s" width="100%" viewBox="0 0 680 280" role="img"><title>Grounding DINO pipeline</title><desc>A park scene split into patches, the prompt words on the right, links between words and patches, and the final boxes.</desc>
+<rect class="box" x="20" y="20" width="320" height="240" rx="6" stroke-width="0.5"/>
+<rect x="20" y="150" width="320" height="110" fill="#97C459" opacity=".28"/>
+<g><rect x="36" y="118" width="100" height="10" rx="2" fill="#854F0B" opacity=".75"/><rect x="44" y="128" width="6" height="22" fill="#854F0B" opacity=".75"/><rect x="122" y="128" width="6" height="22" fill="#854F0B" opacity=".75"/></g>
+<g fill="#5F5E5A"><circle cx="231" cy="94" r="11"/><rect x="222" y="106" width="18" height="50" rx="5"/><rect x="223" y="154" width="6" height="46" rx="3"/><rect x="233" y="154" width="6" height="46" rx="3"/></g>
+<g fill="#BA7517"><ellipse cx="110" cy="212" rx="42" ry="17"/><circle cx="158" cy="198" r="13"/><rect x="78" y="222" width="7" height="12" rx="2"/><rect x="132" y="222" width="7" height="12" rx="2"/></g>
+<g fill="none" stroke="#185FA5" stroke-width="3"><circle cx="265" cy="232" r="18"/><circle cx="310" cy="232" r="18"/><path d="M265 232 L285 212 L310 232 M285 212 L300 212"/></g>
+<g id="grid"></g><g id="links"></g><g id="cellsel"></g><g id="rough"></g><g id="final"></g><g id="toks"></g>
+</svg>
+<div class="ctl">
+<button id="back"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+<button id="next">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+<button id="play"><i class="ti ti-player-play" aria-hidden="true"></i> Play</button>
+<span id="dots"></span></div>
+<p id="ttl"></p><p id="txt"></p><p id="res"></p>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.appendChild(e);return e;};
+const $=id=>document.getElementById(id);
+const OB={dog:[62,180,172,236],person:[210,80,252,202],bicycle:[243,210,332,252],bench:[34,112,138,152]};
+const P=[{n:'dog',w:['dog'],h:[['dog','dog',.87]]},{n:'bicycle',w:['bicycle'],h:[['bicycle','bicycle',.81]]},{n:'person . bench',w:['person','bench'],h:[['person','person',.84],['bench','bench',.72]]},{n:'red umbrella',w:['red','umbrella'],h:[]}];
+const cells=b=>{const o=[];for(let r=0;r<6;r++)for(let c=0;c<8;c++){const x=40+c*40,y=40+r*40;if(x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])o.push([c,r]);}return o;};
+for(let r=0;r<=6;r++)el('line',{x1:20,y1:20+r*40,x2:340,y2:20+r*40,stroke:'var(--border-strong)','stroke-width':0.5},$('grid'));
+for(let c=0;c<=8;c++)el('line',{x1:20+c*40,y1:20,x2:20+c*40,y2:260,stroke:'var(--border-strong)','stroke-width':0.5},$('grid'));
+const ST=[
+{t:'1. Read both: image patches and words',a:'An image backbone (a Swin transformer) turns each patch of the photo into a list of numbers. A text backbone (BERT) does the same for each word you typed.'},
+{t:'2. Feature enhancer: words and patches talk',a:'Cross-attention runs both ways. Each word looks at the patches, and each patch looks at the words. Afterwards the image features "know" what you asked for, and the words know what is in the picture.'},
+{t:'3. Language-guided query selection',a:'The patches whose features best match the words are picked as starting points for boxes (the paper keeps 900). Patches that match nothing you typed are mostly ignored.'},
+{t:'4. Cross-modality decoder: refine the boxes',a:'Each starting point looks at the image and the words again, layer after layer, and turns a rough guess (dashed) into a tight box.'},
+{t:'5. Output: keep boxes that match a word',a:'Each box is scored against each word. Boxes scoring above a threshold (0.35 is a common default) are kept and named after the word they match. The class list is whatever you type, not fixed at training time.'}
+];
+let pi=0,s=0,tm=null;
+const render=()=>{
+const p=P[pi];
+[...$('prompts').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pi));
+['links','cellsel','rough','final','toks'].forEach(id=>$(id).innerHTML='');
+$('grid').setAttribute('opacity',s>=0?1:0);
+p.w.forEach((w,k)=>{const g=el('g',{class:'c-purple'},$('toks'));el('rect',{x:420,y:40+k*50,width:150,height:34,rx:6,'stroke-width':0.5},g);el('text',{class:'th',x:495,y:57+k*50,'text-anchor':'middle','dominant-baseline':'central'},g,w);});
+const hitCells=p.h.map(([w,o])=>({k:p.w.indexOf(w),cs:cells(OB[o])}));
+if(s>=1){
+if(p.h.length===0){[[1,0],[5,1],[3,4],[6,3],[0,5]].forEach(([c,r],i)=>p.w.forEach((_,k)=>el('line',{x1:418,y1:57+k*50,x2:40+c*40,y2:40+r*40,stroke:'var(--text-muted)','stroke-width':0.6,opacity:0.5},$('links'))));}
+hitCells.forEach(({k,cs})=>cs.forEach(([c,r])=>el('line',{x1:418,y1:57+k*50,x2:40+c*40,y2:40+r*40,stroke:'#EF9F27','stroke-width':1.4,opacity:0.8,class:'flow'},$('links'))));
+}
+if(s>=2)hitCells.forEach(({cs})=>cs.forEach(([c,r])=>el('rect',{x:21+c*40,y:21+r*40,width:38,height:38,fill:'#EF9F27',opacity:0.35},$('cellsel'))));
+if(s===3)p.h.forEach(([,o])=>{const b=OB[o];el('rect',{x:b[0]-12,y:b[1]-10,width:b[2]-b[0]+20,height:b[3]-b[1]+16,fill:'none',stroke:'#D85A30','stroke-width':1.5,'stroke-dasharray':'5 4'},$('rough'));});
+if(s>=4)p.h.forEach(([w,o,sc])=>{const b=OB[o];el('rect',{x:b[0],y:b[1],width:b[2]-b[0],height:b[3]-b[1],fill:'none',stroke:'#D85A30','stroke-width':2,rx:2},$('final'));el('text',{class:'th',x:b[0]+2,y:b[1]-7},$('final'),w+' '+sc.toFixed(2));});
+$('ttl').textContent=ST[s].t;$('txt').textContent=ST[s].a;
+$('res').textContent=s<4?'':p.h.length?'Result: '+p.h.map(([w,,sc])=>w+' ('+sc.toFixed(2)+')').join(', ')+'. Scores are made up for teaching.':'Result: no box scores above the threshold, so nothing is drawn. It does not force a guess.';
+$('dots').textContent=ST.map((_,i)=>i===s?'●':'○').join('');
+};
+P.forEach((p,i)=>{const b=document.createElement('button');b.textContent='"'+p.n+'"';b.addEventListener('click',()=>{pi=i;render();});$('prompts').appendChild(b);});
+$('next').addEventListener('click',()=>{s=(s+1)%5;render();});
+$('back').addEventListener('click',()=>{s=(s+4)%5;render();});
+$('play').addEventListener('click',()=>{const pb=$('play');if(tm){clearInterval(tm);tm=null;pb.innerHTML='<i class="ti ti-player-play" aria-hidden="true"></i> Play';}else{tm=setInterval(()=>{s=(s+1)%5;render();},3500);pb.innerHTML='<i class="ti ti-player-pause" aria-hidden="true"></i> Pause';}});
+render();
+}
+</script>
+<script src="../shared.js"></script></body></html>

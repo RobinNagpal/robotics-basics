@@ -1,10 +1,11 @@
 # Large language models
 
-The page before this one, [U-Net](../10_how-vision-networks-see/04_u-net.md),
-closed the chapter on how vision networks see. It labelled every pixel of a picture.
-This page opens a new chapter, and it changes the input from pictures to words. The
-networks in that chapter slid small filters over a grid of pixels. The network here
-is the transformer, the one that [vision
+The page before this one, [DINOv3](../10_how-vision-networks-see/10_dinov3.md),
+closed the chapter on how vision networks see. That chapter started with CNNs that
+slide small filters over a grid of pixels, and it ended with transformers that read
+a picture one patch at a time. This page opens a new chapter, and it changes the
+input from pictures to words. The network here is the same transformer, the one that
+[vision
 backbones](../09_models-that-see/01_vision-backbones.md#2-the-vision-transformer-patch-by-patch)
 used to read a picture one patch at a time, and it reads a sentence one token at a
 time in the same way. So this page asks what that machinery does when it is trained

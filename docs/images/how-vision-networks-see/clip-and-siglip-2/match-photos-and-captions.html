@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CLIP and SigLIP 2</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css">
+<style>
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+button[aria-pressed=true]{border-color:var(--fill-accent);background:var(--bg-accent);color:var(--text-accent)}
+#step{font-size:14px;color:var(--text-secondary);margin-left:auto}
+.note{font-size:15px;margin:4px 0 0}
+.sub{font-size:15px;font-weight:500;margin:22px 0 4px}
+.bars{display:grid;gap:8px;margin:10px 0 4px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.trk{height:18px;background:var(--bg-neutral);border-radius:4px;overflow:hidden}
+.fil{height:100%;background:#EF9F27;border-radius:4px;transition:width .7s ease-out}
+.pct{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:13px;color:var(--text-secondary);margin:6px 0 0}
+@media (max-width:520px){.bar{grid-template-columns:110px minmax(0,1fr) 40px}}
+</style></head><body>
+<h2 class="sr-only">CLIP and SigLIP 2: a 4 by 4 grid of photos against captions. Training pushes matching pairs up. CLIP treats each row as a multiple-choice test, SigLIP treats each cell as a separate yes or no. Below, the trained model labels a photo with any words.</h2>
+<svg id="m" width="100%" viewBox="0 0 680 270" role="img"><title>Image-text match grid</title><desc>Rows are photos, columns are captions, cells show the match score.</desc><g id="hd"></g><g id="cells"></g></svg>
+<div class="ctl">
+<button id="train"><i class="ti ti-player-play" aria-hidden="true"></i> Train</button>
+<button id="reset"><i class="ti ti-refresh" aria-hidden="true"></i> Reset</button>
+<button id="mClip" aria-pressed="true">CLIP: pick one per row</button>
+<button id="mSig" aria-pressed="false">SigLIP: yes or no per cell</button>
+<span id="step"></span>
+</div>
+<p class="note" id="mnote"></p>
+<p class="sub">Then use it: label a photo with any words, no retraining</p>
+<div class="ctl" id="sets"></div>
+<p class="small">Photo: a golden dog lying on grass</p>
+<div class="bars" id="bars"></div>
+<p class="small">All scores here are made up for teaching.</p>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.appendChild(e);return e;};
+const IM=['dog photo','car photo','tea photo','beach photo'],CA=['"a dog"','"a red car"','"a cup of tea"','"a sunny beach"'];
+const R=[[.4,-.6,.9,-.2],[-.8,.3,.1,.7],[.6,.2,-.5,-.9],[-.3,.8,.4,.2]];
+const TG=[[5,-4,-4,-2],[-4,5,-4,-3],[-4,-4,5,-3],[-2,-3,-3,5]];
+const hd=document.getElementById('hd'),cg=document.getElementById('cells');
+CA.forEach((c,j)=>{const g=el('g',{class:'c-purple'},hd);el('rect',{x:170+j*120,y:16,width:110,height:36,rx:6,'stroke-width':0.5},g);el('text',{class:'ts',x:225+j*120,y:34,'text-anchor':'middle','dominant-baseline':'central'},g,c);});
+IM.forEach((c,i)=>{const g=el('g',{class:'c-teal'},hd);el('rect',{x:20,y:70+i*50,width:130,height:40,rx:6,'stroke-width':0.5},g);el('text',{class:'ts',x:85,y:90+i*50,'text-anchor':'middle','dominant-baseline':'central'},g,c);});
+const C=[];
+for(let i=0;i<4;i++){C[i]=[];for(let j=0;j<4;j++){el('rect',{x:170+j*120,y:70+i*50,width:110,height:40,rx:6,fill:'none',stroke:'var(--border-strong)','stroke-width':i===j?1:0.5,'stroke-dasharray':i===j?'4 3':''},cg);const r=el('rect',{x:170+j*120,y:70+i*50,width:110,height:40,rx:6,fill:'#EF9F27',opacity:0},cg);const t=el('text',{class:'t',x:225+j*120,y:90+i*50,'text-anchor':'middle','dominant-baseline':'central'},cg,'');C[i][j]={r,t};}}
+let mode='clip',tt=0,raf=null;
+const sig=x=>1/(1+Math.exp(-x));
+const paint=()=>{for(let i=0;i<4;i++){const s=[0,1,2,3].map(j=>R[i][j]*(1-tt)+TG[i][j]*tt);let p;if(mode==='clip'){const e=s.map(Math.exp),z=e.reduce((a,b)=>a+b,0);p=e.map(v=>v/z);}else p=s.map(v=>sig(v-1));p.forEach((v,j)=>{C[i][j].r.setAttribute('opacity',(0.05+v*0.6).toFixed(2));C[i][j].t.textContent=Math.round(v*100)+'%';});}
+document.getElementById('step').textContent=tt===0?'Before training':tt>=1?'After training':'Training… step '+Math.round(tt*1000);
+document.getElementById('mnote').textContent=mode==='clip'?'CLIP: each photo picks its caption from the whole row, like a multiple-choice test, so each row adds up to 100%. Dashed cells are the true pairs.':'SigLIP: every cell is its own yes-or-no question ("do these two match?"), so a row does not have to add up to 100%. This needs less memory and works with smaller batches. SigLIP 2 keeps this and adds extra training goals, like writing captions.';};
+const btnMode=m=>{mode=m;document.getElementById('mClip').setAttribute('aria-pressed',m==='clip');document.getElementById('mSig').setAttribute('aria-pressed',m==='sig');paint();};
+document.getElementById('mClip').addEventListener('click',()=>btnMode('clip'));
+document.getElementById('mSig').addEventListener('click',()=>btnMode('sig'));
+document.getElementById('reset').addEventListener('click',()=>{cancelAnimationFrame(raf);tt=0;paint();});
+document.getElementById('train').addEventListener('click',()=>{cancelAnimationFrame(raf);const t0=performance.now();const go=n=>{tt=Math.min(1,(n-t0)/2500);paint();if(tt<1)raf=requestAnimationFrame(go);};raf=requestAnimationFrame(go);});
+paint();
+const SETS=[{n:'dog / cat / car',l:[['a dog',92],['a cat',6],['a car',2]]},{n:'Dog breeds',l:[['a golden retriever',81],['a poodle',11],['a husky',8]]},{n:'Mood',l:[['a relaxed animal',77],['an angry animal',23]]},{n:'Places',l:[['on grass',85],['on a sofa',10],['in snow',5]]}];
+const sets=document.getElementById('sets'),bars=document.getElementById('bars');
+const showSet=k=>{[...sets.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));bars.innerHTML='';SETS[k].l.forEach(([w,p])=>{const row=document.createElement('div');row.className='bar';const a=document.createElement('span');a.textContent='"'+w+'"';const tr=document.createElement('div');tr.className='trk';const f=document.createElement('div');f.className='fil';f.style.width='0%';tr.appendChild(f);const c=document.createElement('span');c.className='pct';c.textContent=p+'%';row.append(a,tr,c);bars.appendChild(row);requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.width=p+'%';}));});};
+SETS.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s.n;b.addEventListener('click',()=>showSet(k));sets.appendChild(b);});
+showSet(0);
+}
+</script>
+<script src="../shared.js"></script></body></html>

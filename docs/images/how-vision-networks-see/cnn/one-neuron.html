@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One node: weighted sum, bias, activation</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<style>
+.row{display:flex;align-items:center;gap:12px;margin:6px 0;font-size:14px;color:var(--text-secondary)}
+.row label{min-width:90px}
+.row input{flex:1}
+.row span{min-width:44px;text-align:right;font-weight:500;color:var(--text-primary)}
+.act button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+</style>
+<h2 class="sr-only">An interactive single neuron with two inputs, two weights, a bias and a choice of activation function, showing the live output.</h2>
+<svg width="100%" viewBox="0 0 680 250" role="img">
+<title>Single neuron</title><desc>Two inputs connect through weighted lines to one node, which outputs a value.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<line id="l1" x1="136" y1="72" x2="314" y2="122" stroke="#1D9E75" stroke-linecap="round"/>
+<line id="l2" x1="136" y1="188" x2="314" y2="138" stroke="#1D9E75" stroke-linecap="round"/>
+<line x1="408" y1="130" x2="550" y2="130" class="arr" marker-end="url(#arrow)"/>
+<g class="c-gray"><circle cx="110" cy="70" r="26" stroke-width="0.5"/><text class="th" id="tx1" x="110" y="70" text-anchor="middle" dominant-baseline="central">1</text></g>
+<g class="c-gray"><circle cx="110" cy="190" r="26" stroke-width="0.5"/><text class="th" id="tx2" x="110" y="190" text-anchor="middle" dominant-baseline="central">2</text></g>
+<text class="ts" x="110" y="30" text-anchor="middle">Input x1</text>
+<text class="ts" x="110" y="236" text-anchor="middle">Input x2</text>
+<text class="ts" id="tw1" x="225" y="80" text-anchor="middle">w1 = 0.5</text>
+<text class="ts" id="tw2" x="225" y="190" text-anchor="middle">w2 = -0.3</text>
+<g class="c-purple"><circle cx="360" cy="130" r="46" stroke-width="0.5"/>
+<text class="th" x="360" y="120" text-anchor="middle" dominant-baseline="central">Σ then f</text>
+<text class="ts" id="tb" x="360" y="142" text-anchor="middle" dominant-baseline="central">b = 0.1</text></g>
+<text class="ts" id="tz" x="360" y="200" text-anchor="middle">z = 0.00</text>
+<g class="c-teal"><circle cx="580" cy="130" r="28" stroke-width="0.5"/><text class="th" id="ty" x="580" y="130" text-anchor="middle" dominant-baseline="central">0.00</text></g>
+<text class="ts" x="580" y="186" text-anchor="middle">Output</text>
+</svg>
+<div class="row"><label>Input x1</label><input type="range" id="x1" min="-3" max="3" step="0.5" value="1"><span id="ox1">1</span></div>
+<div class="row"><label>Input x2</label><input type="range" id="x2" min="-3" max="3" step="0.5" value="2"><span id="ox2">2</span></div>
+<div class="row"><label>Weight w1</label><input type="range" id="w1" min="-2" max="2" step="0.1" value="0.5"><span id="ow1">0.5</span></div>
+<div class="row"><label>Weight w2</label><input type="range" id="w2" min="-2" max="2" step="0.1" value="-0.3"><span id="ow2">-0.3</span></div>
+<div class="row"><label>Bias b</label><input type="range" id="b" min="-2" max="2" step="0.1" value="0.1"><span id="ob">0.1</span></div>
+<div class="row act"><label>Activation</label>
+<button id="a-relu" class="on" onclick="setAct('relu')">ReLU</button>
+<button id="a-sig" onclick="setAct('sig')">Sigmoid</button>
+<button id="a-none" onclick="setAct('none')">None</button></div>
+<p id="formula" style="font-family:var(--font-mono);font-size:13px;color:var(--text-secondary);margin:12px 0 0"></p>
+<script>
+let act='relu';
+const g=id=>document.getElementById(id);
+const f=n=>(Math.round(n*100)/100).toFixed(2);
+function setAct(a){act=a;['relu','sig','none'].forEach(k=>g('a-'+k).classList.toggle('on',k===a));upd();}
+function line(el,w){el.setAttribute('stroke',w>=0?'#1D9E75':'#D85A30');el.setAttribute('stroke-width',(0.5+Math.abs(w)*2.5).toFixed(1));el.setAttribute('opacity',Math.abs(w)<0.05?0.2:1);}
+function upd(){
+const x1=+g('x1').value,x2=+g('x2').value,w1=+g('w1').value,w2=+g('w2').value,b=+g('b').value;
+['x1','x2','w1','w2','b'].forEach(k=>g('o'+k).textContent=(+g(k).value).toString());
+const z=w1*x1+w2*x2+b;
+const y=act==='relu'?Math.max(0,z):act==='sig'?1/(1+Math.exp(-z)):z;
+g('tx1').textContent=x1;g('tx2').textContent=x2;
+g('tw1').textContent='w1 = '+w1.toFixed(1);g('tw2').textContent='w2 = '+w2.toFixed(1);
+g('tb').textContent='b = '+b.toFixed(1);g('tz').textContent='z = '+f(z);g('ty').textContent=f(y);
+line(g('l1'),w1);line(g('l2'),w2);
+const fn=act==='relu'?'ReLU(z)':act==='sig'?'sigmoid(z)':'z';
+g('formula').textContent='z = ('+w1.toFixed(1)+' × '+x1+') + ('+w2.toFixed(1)+' × '+x2+') + '+b.toFixed(1)+' = '+f(z)+'   →   output = '+fn+' = '+f(y);
+}
+['x1','x2','w1','w2','b'].forEach(k=>g(k).addEventListener('input',upd));
+upd();
+</script>
+
+<script src="../shared.js"></script></body></html>

@@ -294,57 +294,25 @@ transcript again rather than trusting the hashes.
 
 ## Page dates: what an edited page owes the sitemap
 
-`docs/page-dates.json` records two dates for each page: when it was first
-published and when it last changed. The site uses them in three places. The
-date it last changed goes into `sitemap.xml` as the page's `<lastmod>`, which
-tells a search engine which pages to fetch again. Both dates go into the
-page's structured data, as `datePublished` and `dateModified`. And the date it
-last changed is shown under the page's title as "Updated 8 Dec 2026", because
-Google asks for the visible date and the structured date to be the same.
-
-The dates are written by hand rather than read from git. That is a decision,
-and git is not consulted at all.
-
-Each key is the page's address on the site with no slash at either end, which
-is the address with the reading-order numbers stripped. Each page takes one
-line:
+`docs/page-dates.json` holds each page's `published` and `modified` dates,
+written by hand, one page per line. The site uses them for the sitemap's
+`<lastmod>`, the structured data, and the "Updated" date under the title. The
+key is the page's site address without slashes, the same `<url>` the narration
+files use:
 
 ```json
 "perception/camera/basics": { "published": "2026-09-28", "modified": "2026-09-28" },
-"seeing-the-glasses/the-cell/the-cell": { "published": "2026-10-15", "modified": "2026-10-15" }
 ```
 
-A file directly inside a book is a chapter with one section, so its key repeats
-the name, as `the-cell/the-cell` does above. A file in a group folder inside a
-chapter joins the folder and file names with two hyphens, as in
-`frameworks/one-arm-training/case-study--place-glass`. The key is the same
-`<url>` that the narration files use.
+- When you change a page's words, pictures, code or links, set `modified` to
+  today in the same commit. Leave it alone for whitespace or reflowing.
+- Never change `published`.
+- A new page gets both dates set to today. A deleted page loses its key. A page
+  moved to another chapter or book gets its new key, keeping `published`.
+  Renumbering changes no key.
 
-**When you change a page, set its `modified` date to today in the same
-commit.** Use the form `YYYY-MM-DD`. Change the date when the page's words,
-pictures, code or links change. Google counts all of those as an update. Leave
-the date alone for a change nobody reading the page would notice, such as
-reflowing lines or fixing whitespace. Google uses these dates only while they
-stay accurate when checked against the pages themselves, so a date that moves
-when the page did not costs the whole site its dates.
-
-**Never change a `published` date.** It says when the page first appeared,
-and that does not change when the page is edited. Every page that existed on
-8 Dec 2026 was given its `modified` date as its `published` date, because no
-earlier record was kept.
-
-When you add a page, add its key with both dates set to today. When you delete
-a page, delete its key. When you move a page to another chapter or book, its
-address changes, so its key changes too: remove the old key and add the new
-one, keeping the old `published` date and setting `modified` to today.
-Renumbering alone changes no key, because the numbers are not part of the
-address.
-
-The build checks the file against the docs and stops when they disagree. A page
-with no dates, a key that matches no page, a value that is not a date, or a
-`modified` date earlier than its `published` date all fail `npm run build`, and
-the error names each one. So a forgotten date stops the deploy rather than
-going unnoticed.
+`npm run build` fails when the file and the docs disagree, and names each
+problem.
 
 ## Bringing in work written elsewhere
 

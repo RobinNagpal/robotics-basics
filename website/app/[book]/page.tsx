@@ -7,6 +7,8 @@ import BookGlyph from '@/components/BookGlyph';
 import SectionCheck from '@/components/SectionCheck';
 import ContinueInBook from '@/components/ContinueInBook';
 import { formatMinutes } from '@/lib/format';
+import JsonLd, { breadcrumbs, graph, organization, website } from '@/components/JsonLd';
+import { absoluteUrl, pageMetadata } from '@/lib/site';
 
 type Params = { params: Promise<{ book: string }> };
 
@@ -18,7 +20,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const book = findBook((await params).book);
-  return book ? { title: book.title, description: book.description } : {};
+  if (!book) return {};
+  return pageMetadata({ title: book.title, description: book.description || book.subtitle, path: book.url });
 }
 
 export default async function BookPage({ params }: Params) {
@@ -30,6 +33,29 @@ export default async function BookPage({ params }: Params) {
 
   return (
     <main className="book-page" data-accent={book.accent}>
+      <JsonLd
+        data={graph(
+          {
+            '@type': 'Book',
+            '@id': `${absoluteUrl(book.url)}#book`,
+            name: book.title,
+            alternativeHeadline: book.subtitle || undefined,
+            description: book.description || undefined,
+            url: absoluteUrl(book.url),
+            inLanguage: 'en',
+            bookFormat: 'https://schema.org/EBook',
+            isAccessibleForFree: true,
+            author: { '@id': organization['@id'] },
+            publisher: { '@id': organization['@id'] },
+            isPartOf: { '@id': website['@id'] },
+            hasPart: book.chapters.map((c) => ({ '@type': 'Chapter', name: c.title, url: absoluteUrl(c.sections[0].url) })),
+          },
+          breadcrumbs([
+            { name: 'Library', path: '/' },
+            { name: book.title, path: book.url },
+          ]),
+        )}
+      />
       <section className="book-hero">
         <div className="book-hero-text">
           <nav className="crumbs" aria-label="Breadcrumb">

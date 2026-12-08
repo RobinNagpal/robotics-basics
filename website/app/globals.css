@@ -2088,6 +2088,18 @@ html[data-audio-following] .read-dial {
   border-radius: 4px;
 }
 
+/* A live diagram: a small page with its own script, shown in a frame. Its
+   height starts here and is then set to fit by ReaderEffects, once the diagram
+   reports how tall it is. Its own white or dark plate matches the site theme. */
+.prose figure.doc-diagram iframe {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25));
+  border-radius: 8px;
+  background: transparent;
+}
+
 /* A film of the cell, played from the bucket rather than built into the site.
    It is sized by its own shape rather than forced to 16 by 9, because these are
    recorded from a simulator window that is not that shape. */

@@ -552,7 +552,7 @@ The wait for one conversation's next token falls from 873 microseconds at one se
   compute](../07_pretraining-and-adapting/02_scale-data-and-compute.md) turns
   the memory and time arithmetic here into the cost of a real training run.
 - [Large language
-  models](../10_language-and-multimodal-models/01_large-language-models.md)
+  models](../11_language-and-multimodal-models/01_large-language-models.md)
   describes what the finished thing can and cannot do.
 - [Reasoning and planning
   models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)

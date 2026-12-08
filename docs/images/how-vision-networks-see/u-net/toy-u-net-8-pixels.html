@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toy U-Net as nodes, 8 pixels</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<style>
+.nav{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.pips{display:flex;gap:6px;margin-left:auto}
+.pip{width:8px;height:8px;border-radius:50%;background:var(--border-strong)}
+.pip.on{background:var(--text-accent)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin:4px 0}
+.leg span{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+</style>
+<h2 class="sr-only">A toy U-Net drawn as nodes and connections: an 8-pixel input shrinks through conv and pooling rows down the left side to a 2-node bottleneck, then grows back up the right side to an 8-node output mask, with dashed skip connections copying left-side rows across to the right side.</h2>
+<svg width="100%" viewBox="0 0 680 340" role="img"><title>Toy U-Net as a neural network</title><desc>Left side shrinks 8 to 4 to 2 nodes; right side grows 2 to 4 to 8 nodes; dashed green skip lines copy encoder rows to the decoder.</desc>
+<g id="E"></g><g id="N"></g>
+<text class="ts" x="130" y="22" text-anchor="middle">Input: 8 pixels</text>
+<text class="ts" x="535" y="22" text-anchor="middle">Output: label per pixel</text>
+<text class="ts" x="340" y="322" text-anchor="middle">Bottleneck</text>
+<text class="th" x="130" y="300" text-anchor="middle">Encoder (shrink)</text>
+<text class="th" x="555" y="300" text-anchor="middle">Decoder (grow)</text>
+</svg>
+<div class="leg">
+<span><i class="dot" style="background:#AFA9EC"></i>Encoder features</span>
+<span><i class="dot" style="background:#5DCAA5"></i>Decoder features</span>
+<span><i class="dot" style="background:#AFA9EC;outline:2px dashed #1D9E75"></i>Copied by skip</span>
+<span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="#1D9E75" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Skip connection</span>
+</div>
+<p id="cap" style="font-size:15px;min-height:64px;margin:6px 0"></p>
+<div class="nav">
+<button onclick="go(cur-1)" aria-label="Previous step"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
+<button id="nx" onclick="go(cur+1)">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+<label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);margin-left:8px"><input type="checkbox" id="sk" checked onchange="draw()"> Skip connections</label>
+<div class="pips" id="pips"></div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg',g=id=>document.getElementById(id);
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const xs=(n,cx,sp)=>[...Array(n)].map((_,i)=>cx-(n-1)*sp/2+i*sp);
+const inp=[0,0,1,1,1,0,0,0];
+const R={
+in:{x:xs(8,130,16),y:45},r1:{x:xs(8,130,16),y:100},r2:{x:xs(4,130,24),y:160},r3:{x:xs(4,130,24),y:210},
+b:{x:xs(2,340,30),y:270},
+c3:{x:xs(4,500,20),y:210},u3:{x:xs(4,590,20),y:210},d2:{x:xs(4,545,24),y:160},
+c1:{x:xs(8,470,14),y:100},u1:{x:xs(8,600,14),y:100},out:{x:xs(8,535,16),y:45}};
+const conns=[];
+const C=(a,i,b,j,skip)=>conns.push({a,i,b,j,skip});
+for(let i=0;i<8;i++)for(let d=-1;d<=1;d++)if(i+d>=0&&i+d<8)C('in',i+d,'r1',i);
+for(let j=0;j<4;j++){C('r1',2*j,'r2',j);C('r1',2*j+1,'r2',j);}
+for(let i=0;i<4;i++)for(let d=-1;d<=1;d++)if(i+d>=0&&i+d<4)C('r2',i+d,'r3',i);
+for(let k=0;k<2;k++){C('r3',2*k,'b',k);C('r3',2*k+1,'b',k);}
+for(let j=0;j<4;j++)C('b',j>>1,'u3',j);
+for(let j=0;j<4;j++)C('r3',j,'c3',j,1);
+for(let i=0;i<4;i++)for(let d=-1;d<=1;d++)if(i+d>=0&&i+d<4){C('c3',i+d,'d2',i);C('u3',i+d,'d2',i);}
+for(let i=0;i<8;i++)C('d2',i>>1,'u1',i);
+for(let i=0;i<8;i++)C('r1',i,'c1',i,1);
+for(let i=0;i<8;i++){C('c1',i,'out',i);C('u1',i,'out',i);}
+const steps=[
+{r:null,t:'The whole toy U-Net. Left side shrinks the row of pixels (8 → 4 → 2 nodes), right side grows it back (2 → 4 → 8). Dashed green lines are the skip connections.'},
+{r:['in'],t:'Input: one row of 8 pixels. Orange pixels are the dog, grey ones are background.'},
+{r:['r1'],t:'Conv (encoder): each node looks at only 3 neighbouring pixels. That is a 3-wide filter, the same small-window idea as a normal CNN.'},
+{r:['r2'],t:'Pooling: each node keeps the stronger of 2 nodes below it. The row halves from 8 to 4: less detail, wider view.'},
+{r:['r3'],t:'Conv again on the smaller row. Each node now "sees" a bigger stretch of the original pixels.'},
+{r:['b'],t:'Bottleneck: just 2 nodes. They know WHAT is there (a dog) but are blurry about exactly WHERE.'},
+{r:['u3','c3'],t:'Up-sampling: each bottleneck node is copied out to 2 nodes, so the row doubles (2 → 4, teal). The skip connection copies the sharp encoder row from the left straight across (purple, dashed outline).'},
+{r:['d2'],t:'Conv (decoder): each node mixes both: the blurry "what" from below and the sharp "where" from the skip copy.'},
+{r:['u1','c1'],t:'Up-sample again (4 → 8), and a second skip copies the detailed 8-node row from the top of the encoder.'},
+{r:['out'],t:'Output: one label per pixel. Thanks to the skips, the dog\'s edges are sharp. Untick "Skip connections" to see the blurry result without them.'}];
+const order=['in','r1','r2','r3','b','u3','c3','d2','u1','c1','out'];
+g('pips').innerHTML=steps.map(()=>'<span class="pip"></span>').join('');
+let cur=0,E,N;
+function draw(){const sk=g('sk').checked,st=steps[cur];E=g('E');N=g('N');E.innerHTML='';N.innerHTML='';
+let done=st.r?order.slice(0,Math.max(...st.r.map(r=>order.indexOf(r)))+1):order;
+const act=r=>!st.r||st.r.includes(r);
+conns.forEach(c=>{if(c.skip&&!sk)return;const A=R[c.a],B=R[c.b];
+const on=act(c.b);const op=st.r?(on?0.85:0.08):(c.skip?0.8:0.35);
+mk('line',{x1:A.x[c.i],y1:A.y,x2:B.x[c.j],y2:B.y,stroke:c.skip?'#1D9E75':'var(--text-muted)','stroke-width':c.skip?1.4:(on&&st.r?1.1:0.7),'stroke-dasharray':c.skip?'4 3':'',opacity:op},E);});
+const blur=[0.05,0.3,0.6,0.75,0.6,0.4,0.15,0.05];
+for(const k in R){const row=R[k];const vis=done.includes(k);const dim=(k==='c3'||k==='c1')&&!sk;
+row.x.forEach((x,i)=>{let cls='c-purple';
+if(k==='in')cls=inp[i]?'c-amber':'c-gray';if(k==='b')cls='c-gray';if(['u3','d2','u1'].includes(k))cls='c-teal';if(k==='out')cls='c-gray';
+const o=dim?0.12:(vis?1:0.2);
+mk('circle',{cx:x,cy:row.y,r:6,class:cls,'stroke-width':(k==='c3'||k==='c1')?0:0.5,opacity:o},N);
+if((k==='c3'||k==='c1')&&!dim)mk('circle',{cx:x,cy:row.y,r:7.5,fill:'none',stroke:'#1D9E75','stroke-width':1.2,'stroke-dasharray':'2 2',opacity:o},N);
+if(k==='out'&&vis){const v=sk?inp[i]:blur[i];mk('circle',{cx:x,cy:row.y,r:6,fill:'#EF9F27',opacity:v},N);}});}
+}
+function go(n){cur=(n+steps.length)%steps.length;g('cap').textContent=steps[cur].t;
+[...g('pips').children].forEach((p,i)=>p.classList.toggle('on',i===cur));
+g('nx').innerHTML=cur===steps.length-1?'Start over <i class="ti ti-refresh" aria-hidden="true"></i>':'Next <i class="ti ti-arrow-right" aria-hidden="true"></i>';draw();}
+go(0);
+</script>
+
+<script src="../shared.js"></script></body></html>

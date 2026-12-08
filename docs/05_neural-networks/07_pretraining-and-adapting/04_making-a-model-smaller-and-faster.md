@@ -97,7 +97,7 @@ second leaves 33 ms, which is about 49 words, with nothing left for the camera, 
 planner or the safety checks. A large model therefore cannot sit inside a fast control
 loop. It has to be called less often, with its answers reused in between, which is one
 reason the action-chunking idea exists in [models that
-act](../12_models-that-act/01_behaviour-cloning-and-action-chunks.md).
+act](../13_models-that-act/01_behaviour-cloning-and-action-chunks.md).
 
 ---
 
@@ -452,7 +452,7 @@ Two cautions belong with that number. The first is that this is a small network 
 simulated job, so the shape of the result is trustworthy and the exact figures are not.
 A real model has to be measured on its real job after every step, which is what [running
 and evaluating a
-model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md) is about. The
+model](../15_using-a-model-for-real/01_running-and-evaluating-a-model.md) is about. The
 second is that memory saved is not automatically time saved, because a 4-bit weight has
 to be turned back into an ordinary number before it can be multiplied. A model four
 times smaller and no faster is a common and disappointing result, and the only way to
@@ -469,7 +469,7 @@ know is to measure the time it takes.
 - [Scale, data and compute](02_scale-data-and-compute.md) explains the FLOP counts
   behind section 1's speed arithmetic.
 - [Running and evaluating a
-  model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md) covers
+  model](../15_using-a-model-for-real/01_running-and-evaluating-a-model.md) covers
   what happens next, which is exporting the smaller model and measuring it honestly.
 - [Vision backbones](../09_models-that-see/01_vision-backbones.md) is where the
   teacher and student of section 4 usually come from, because a small distilled vision

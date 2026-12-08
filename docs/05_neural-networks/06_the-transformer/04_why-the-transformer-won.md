@@ -489,11 +489,11 @@ needs no labels. No cheaper design has yet matched all three of those at once.
   same block reading patches of a picture, where the sequence is short and the
   quadratic cost hardly matters.
 - [Behaviour cloning and action
-  chunks](../12_models-that-act/01_behaviour-cloning-and-action-chunks.md) shows
+  chunks](../13_models-that-act/01_behaviour-cloning-and-action-chunks.md) shows
   a transformer whose tokens are camera pictures and arm movements, and whose
   sequences are short enough to run at control speed.
 - [Running and evaluating a
-  model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md)
+  model](../15_using-a-model-for-real/01_running-and-evaluating-a-model.md)
   turns the latency arithmetic here into a budget for a real robot.
 - [Reasoning and planning
   models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)

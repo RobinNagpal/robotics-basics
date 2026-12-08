@@ -67,6 +67,18 @@ function filmSrc(href: string): string | null {
   return href;
 }
 
+/**
+ * Whether a link asks for a live diagram: a local `.html` file under docs/.
+ *
+ * A live diagram is a small page with its own script, such as a network that
+ * animates one step at a time. It cannot be an SVG, because the site refuses to
+ * run scripts inside pictures, so it is shown in a frame instead. Only a local
+ * file qualifies, which keeps a frame from ever showing somebody else's site.
+ */
+function isDiagram(href: string): boolean {
+  return !isExternal(href) && /\.html$/i.test(href.split(/[?#]/)[0]);
+}
+
 function isExternal(href: string): boolean {
   return /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('//');
 }
@@ -94,6 +106,7 @@ function rehypeDocs(opts: { rel: string; urlByRel: Map<string, string>; toc: Toc
 
   return (tree: Root) => {
     let h1Done = false;
+    let diagrams = 0; // numbers the frames, so a frame's height message finds it
 
     visit(tree, 'element', (node, index, parent) => {
       const tag = node.tagName;
@@ -142,6 +155,35 @@ function rehypeDocs(opts: { rel: string; urlByRel: Map<string, string>; toc: Toc
               },
               { type: 'element', tagName: 'figcaption', properties: {}, children: [img] },
             ];
+          }
+          return;
+        }
+        // A paragraph holding only a link to a local .html file titled
+        // "diagram", written [What it shows](../../images/.../x.html "diagram"),
+        // becomes that diagram, live, in a frame, with the link as its caption.
+        // On GitHub it stays a plain link to the file. The frame starts at a
+        // fixed height and ReaderEffects grows it to fit once the diagram says
+        // how tall it is.
+        if (img && img.type === 'element' && img.tagName === 'a' && img.properties?.title === 'diagram') {
+          const href = String(img.properties.href ?? '');
+          if (isDiagram(href)) {
+            const { resolved } = resolve(href);
+            if (!resolved.startsWith('..')) {
+              const title = textOf(img).trim();
+              delete img.properties.title;
+              diagrams += 1;
+              node.tagName = 'figure';
+              node.properties = { className: ['doc-figure', 'doc-diagram'] };
+              node.children = [
+                {
+                  type: 'element',
+                  tagName: 'iframe',
+                  properties: { src: assetUrl(resolved), name: `diagram-${diagrams}`, title, loading: 'lazy' },
+                  children: [],
+                },
+                { type: 'element', tagName: 'figcaption', properties: {}, children: [img] },
+              ];
+            }
           }
           return;
         }

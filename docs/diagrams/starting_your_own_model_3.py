@@ -1,4 +1,4 @@
-"""Generate the diagrams for one page of docs/05_neural-networks/13_starting-your-own-model/.
+"""Generate the diagrams for one page of docs/05_neural-networks/14_starting-your-own-model/.
 
     03_what-to-reuse-and-what-to-train.md
         -> images/starting-your-own-model/what-to-reuse-and-what-to-train/

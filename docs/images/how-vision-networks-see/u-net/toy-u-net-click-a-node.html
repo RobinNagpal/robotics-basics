@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toy U-Net as nodes and arrows: click any node</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<style>
+.nd{cursor:pointer}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin:4px 0}
+.leg span{display:flex;align-items:center;gap:6px}
+.info{background:var(--bg-neutral);border-radius:var(--radius);padding:12px 16px;margin:8px 0}
+.info b{font-weight:500;font-size:15px}
+</style>
+<h2 class="sr-only">The 16-pixel toy U-Net drawn as nodes and arrows. Clicking a node highlights its incoming arrows and explains how its value is computed.</h2>
+<svg width="100%" viewBox="0 0 680 420" role="img"><title>Toy U-Net as nodes and arrows</title><desc>Encoder rows of 16, 8 and 4 nodes on the left and bottom, decoder rows on the right, with conv, pooling, stretch, skip and output connections.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g id="L"></g><g id="H"></g><g id="N"></g><g id="T"></g>
+</svg>
+<div class="leg">
+<span><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#888780" stroke-width="1.2"/></svg>Conv / pool</span>
+<span><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#1D9E75" stroke-width="1.2"/></svg>Stretch</span>
+<span><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#1D9E75" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Skip copy</span>
+<span><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#D85A30" stroke-width="2"/></svg>Arrows into the node you clicked</span>
+</div>
+<div class="info"><b id="it"></b><p id="ib" style="margin:6px 0 0;font-size:14px;line-height:1.6"></p></div>
+<script>
+const NS='http://www.w3.org/2000/svg',g=id=>document.getElementById(id);
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const V={raw:[20,19,22,24,27,75,80,82,78,73,29,23,20,18,21,19],
+e16:[0.1,0,0.2,0.3,0.6,3.1,3.6,3.8,3.5,2.9,0.7,0.2,0.1,0,0.1,0],
+e8:[0.1,0.3,3.1,3.8,3.5,0.7,0.1,0.1],b:[0.3,3.8,3.5,0.1],
+d8s:[0.3,0.3,3.8,3.8,3.5,3.5,0.1,0.1],d8c:[0.1,0.3,3.1,3.8,3.5,0.7,0.1,0.1],d8m:[0.1,0.2,3.0,3.8,3.4,0.5,0.1,0.1],
+d16s:[0.1,0.1,0.2,0.2,3.0,3.0,3.8,3.8,3.4,3.4,0.5,0.5,0.1,0.1,0.1,0.1],d16c:[0.1,0,0.2,0.3,0.6,3.1,3.6,3.8,3.5,2.9,0.7,0.2,0.1,0,0.1,0],
+out:[.02,.01,.03,.04,.12,.91,.96,.98,.95,.88,.10,.04,.02,.01,.02,.01],mask:[0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0]};
+const R={raw:{x:12,w:300,y:51,t:'raw',l:'Input pixels (brightness)'},e16:{x:12,w:300,y:135,t:'enc',l:'Conv + ReLU'},
+e8:{x:12,w:300,y:261,t:'enc',l:'Pool (16 → 8)'},b:{x:182,w:316,y:371,t:'enc',l:''},
+d8s:{x:368,w:300,y:303,t:'dec',l:'Stretch (4 → 8)'},d8c:{x:368,w:300,y:261,t:'enc',c:1,l:'Skip copy'},d8m:{x:368,w:300,y:219,t:'dec',l:'Mix (conv)'},
+d16s:{x:368,w:300,y:177,t:'dec',l:'Stretch (8 → 16)'},d16c:{x:368,w:300,y:135,t:'enc',c:1,l:'Skip copy'},out:{x:368,w:300,y:93,t:'prob',l:'Output probability'},mask:{x:368,w:300,y:51,t:'mask',l:'Final mask'}};
+const P=(k,i)=>{const r=R[k],n=V[k].length;return{x:r.x+(i+0.5)*r.w/n,y:r.y,rad:n===16?7:n===8?9:12};};
+const C=[];const add=(a,i,b,j,ty)=>C.push({a,i,b,j,ty});
+const nb=(n,i)=>[i-1,i,i+1].filter(x=>x>=0&&x<n);
+for(let i=0;i<16;i++)nb(16,i).forEach(s=>add('raw',s,'e16',i,'c'));
+for(let j=0;j<8;j++){add('e16',2*j,'e8',j,'c');add('e16',2*j+1,'e8',j,'c');}
+for(let k=0;k<4;k++){add('e8',2*k,'b',k,'c');add('e8',2*k+1,'b',k,'c');}
+for(let i=0;i<8;i++)add('b',i>>1,'d8s',i,'s');
+for(let i=0;i<8;i++)add('e8',i,'d8c',i,'k');
+for(let i=0;i<8;i++)nb(8,i).forEach(s=>{add('d8s',s,'d8m',i,'c');add('d8c',s,'d8m',i,'c');});
+for(let i=0;i<16;i++)add('d8m',i>>1,'d16s',i,'s');
+for(let i=0;i<16;i++)add('e16',i,'d16c',i,'k');
+for(let i=0;i<16;i++)nb(16,i).forEach(s=>{add('d16s',s,'out',i,'c');add('d16c',s,'out',i,'c');});
+for(let i=0;i<16;i++)add('out',i,'mask',i,'m');
+const COL={enc:'#7F77DD',dec:'#1D9E75',prob:'#EF9F27',mask:'#EF9F27'};
+const f1=v=>v===0?'0':v<1?'0'+'.'+Math.round(v*10):v.toFixed(1);
+const fp=v=>'0.'+String(Math.round(v*100)).padStart(2,'0');
+function base(){const L=g('L'),N=g('N'),T=g('T');
+C.forEach(c=>{if(c.ty==='k')return;const A=P(c.a,c.i),B=P(c.b,c.j);
+mk('line',{x1:A.x,y1:A.y,x2:B.x,y2:B.y,stroke:c.ty==='s'?'#1D9E75':c.ty==='m'?'#EF9F27':'#888780','stroke-width':0.6,opacity:c.ty==='c'?0.28:0.55},L);});
+mk('line',{x1:314,y1:261,x2:360,y2:261,stroke:'#1D9E75','stroke-width':1.8,'stroke-dasharray':'5 4','marker-end':'url(#arrow)'},L);
+mk('line',{x1:314,y1:135,x2:360,y2:135,stroke:'#1D9E75','stroke-width':1.8,'stroke-dasharray':'5 4','marker-end':'url(#arrow)'},L);
+for(const k in R){const r=R[k];if(r.l)mk('text',{class:'ts',x:r.x,y:r.y-14},T).textContent=r.l;
+V[k].forEach((v,i)=>{const p=P(k,i);const grp=mk('g',{class:'nd'},N);
+if(r.t==='raw'){const s=Math.round(255*v/100);mk('circle',{cx:p.x,cy:p.y,r:p.rad,fill:'#'+s.toString(16).padStart(2,'0').repeat(3),stroke:'#888780','stroke-width':0.5},grp);}
+else{const it=r.t==='prob'||r.t==='mask'?v:Math.min(v/4,1);mk('circle',{cx:p.x,cy:p.y,r:p.rad,class:'c-gray','stroke-width':0.5},grp);mk('circle',{cx:p.x,cy:p.y,r:p.rad,fill:COL[r.t],opacity:(it*0.9).toFixed(2)},grp);}
+if(r.c)mk('circle',{cx:p.x,cy:p.y,r:p.rad+2.5,fill:'none',stroke:'#1D9E75','stroke-width':1.1,'stroke-dasharray':'2 2'},grp);
+grp.addEventListener('click',()=>sel(k,i));});}
+mk('text',{class:'ts',x:340,y:404,'text-anchor':'middle'},T).textContent='Bottleneck (4 nodes)';}
+const wrongMsg={d8s:{5:' It says "strong dog", but this box covers pixels 11–12, which are background: the stretch cannot know better.'},d16s:{4:' It says "strong dog", but pixel 5 is background: the edge comes out one pixel too early.'}};
+function explain(k,i){const v=V[k][i],p=i+1;
+const list=(row,idx,fm)=>idx.map(s=>fm(V[row][s])).join(', ');const pos=idx=>idx.map(s=>s+1).join(', ');
+switch(k){
+case 'raw':return['Input pixel '+p+': brightness '+v,'This is a starting number (0 = black, 100 = white), so nothing feeds into it. Pixels 6–10 are the bright dog; pixels 5 and 11 are slightly brighter background (noise).'];
+case 'e16':{const n=nb(16,i);return['Encoder conv, position '+p+': strength '+f1(v),n.length+' arrows bring in the brightness of pixels '+pos(n)+' ('+list('raw',n,String)+'). Each arrow has a learned weight; the weighted sum plus a bias goes through ReLU, which turns negatives into 0. Result: '+f1(v)+', meaning '+(v>1.5?'a strong dog-like pattern here.':'little or no dog pattern here.')];}
+case 'e8':{const a=V.e16[2*i],b=V.e16[2*i+1];return['Pool box '+p+' (covers pixels '+(2*i+1)+'–'+(2*i+2)+'): '+f1(v),'2 arrows. Pooling keeps the stronger one: max('+f1(a)+', '+f1(b)+') = '+f1(v)+'. No weights here, just "pick the bigger".'];}
+case 'b':{const a=V.e8[2*i],b=V.e8[2*i+1];return['Bottleneck box '+p+' (covers pixels '+(4*i+1)+'–'+(4*i+4)+'): '+f1(v),'2 arrows from the 8-row: max('+f1(a)+', '+f1(b)+') = '+f1(v)+'. '+(v>1.5?'Strong: there is dog somewhere in these 4 pixels, but this box cannot say which ones.':'Weak but not exactly zero: probably no dog here, with a little noise.')];}
+case 'd8s':{const s=i>>1;return['Stretched box '+p+': '+f1(v),'1 arrow from bottleneck box '+(s+1)+' ('+f1(V.b[s])+'). Stretching copies each bottleneck value into 2 boxes, so this box is '+f1(v)+'. No new detail is added.'+(wrongMsg.d8s[i]||'')];}
+case 'd8c':return['Skip copy box '+p+': '+f1(v),'Copied straight across from encoder pool box '+p+' (curved dashed arrow). It was saved before the last shrink, so it still knows edges to the nearest 2 pixels.'];
+case 'd8m':{const n=nb(8,i);return['Mixed box '+p+': '+f1(v),(n.length*2)+' arrows: from the stretched row ('+list('d8s',n,f1)+') and from the skip copy ('+list('d8c',n,f1)+'). Learned weights blend them into '+f1(v)+'.'+(i===5?' The stretch said 3.5 here, the skip copy said 0.7; the network has learned to trust the skip for edges, so the result drops to 0.5.':'')];}
+case 'd16s':{const s=i>>1;return['Stretched pixel '+p+': '+f1(v),'1 arrow from mixed box '+(s+1)+' ('+f1(V.d8m[s])+'), copied into 2 pixels.'+(wrongMsg.d16s[i]||'')];}
+case 'd16c':return['Skip copy pixel '+p+': '+f1(v),'Copied straight across from the encoder conv row at position '+p+': full pixel-level detail.'];
+case 'out':{const n=nb(16,i);return['Output pixel '+p+': probability '+fp(v),(n.length*2)+' arrows: stretched ('+list('d16s',n,f1)+') and skip copy ('+list('d16c',n,f1)+'). A final conv blends them, then a sigmoid squashes the result into 0–1: '+fp(v)+' = '+Math.round(v*100)+'% sure this pixel is dog.'+(i===4?' The stretch wrongly said 3.0 here, but the skip copy (0.6) pulls it down to 0.12.':'')];}
+case 'mask':{const o=V.out[i];return['Mask pixel '+p+': '+(v?'dog':'background'),'1 arrow from output pixel '+p+'. Is '+fp(o)+' above 0.5? '+(v?'Yes → dog (1).':'No → background (0).')];}}}
+function sel(k,j){const H=g('H');H.innerHTML='';
+C.filter(c=>c.b===k&&c.j===j).forEach(c=>{const A=P(c.a,c.i),B=P(c.b,c.j);
+if(c.ty==='k'){const up=k==='d8c'?40:34;mk('path',{d:`M${A.x} ${A.y-A.rad} C${A.x} ${A.y-up-20},${B.x} ${B.y-up-20},${B.x} ${B.y-B.rad-2}`,fill:'none',stroke:'#D85A30','stroke-width':2,'stroke-dasharray':'5 4','marker-end':'url(#arrow)'},H);}
+else mk('line',{x1:A.x,y1:A.y,x2:B.x,y2:B.y,stroke:'#D85A30','stroke-width':2},H);
+mk('circle',{cx:A.x,cy:A.y,r:A.rad+3,fill:'none',stroke:'#D85A30','stroke-width':2},H);});
+const p=P(k,j);mk('circle',{cx:p.x,cy:p.y,r:p.rad+3.5,fill:'none',stroke:'#D85A30','stroke-width':2.5},H);
+const [t,b]=explain(k,j);g('it').textContent=t;g('ib').textContent=b;}
+base();sel('d16s',4);
+</script>
+
+<script src="../shared.js"></script></body></html>

@@ -1,4 +1,4 @@
-"""Generate the diagrams for the first page of docs/05_neural-networks/13_starting-your-own-model/.
+"""Generate the diagrams for the first page of docs/05_neural-networks/14_starting-your-own-model/.
 
     01_before-you-train-anything.md -> images/starting-your-own-model/before-you-train-anything/
 

@@ -469,7 +469,7 @@ They are the thing that makes a generative policy possible at all. A few-step
 sampler is one made either by straightening, as in section 1, or by distilling a
 slow model into a fast one, which means training a small fast model to copy the
 answers of a large slow one. The page on [diffusion and flow
-policies](../12_models-that-act/02_diffusion-and-flow-policies.md) is about
+policies](../13_models-that-act/02_diffusion-and-flow-policies.md) is about
 exactly that problem. The last picture puts quality and time on one pair of axes
 for every method on this page.
 
@@ -495,18 +495,18 @@ always does.
 ## 6. Where to read next
 
 - [Recipes for models that act and
-  predict](../13_starting-your-own-model/05_recipes-for-models-that-act-and-predict.md)
+  predict](../14_starting-your-own-model/05_recipes-for-models-that-act-and-predict.md)
   says how to start a generative model of your own, and the one question that
   decides whether you need one at all.
 - [Vision backbones](../09_models-that-see/01_vision-backbones.md) is the next
   page, and it explains how a camera picture is turned into the numbers that a
   conditioned generator can be handed.
 - [Diffusion and flow
-  policies](../12_models-that-act/02_diffusion-and-flow-policies.md) puts both
+  policies](../13_models-that-act/02_diffusion-and-flow-policies.md) puts both
   generators on a real arm, with the control rate of section 5 as the deadline.
-- [World models](../12_models-that-act/04_world-models.md) uses the latent
+- [World models](../13_models-that-act/04_world-models.md) uses the latent
   spaces of section 4 to predict what happens next rather than what to do next.
-- [Large language models](../10_language-and-multimodal-models/01_large-language-models.md)
+- [Large language models](../11_language-and-multimodal-models/01_large-language-models.md)
   is the autoregressive generation of section 3 at full size.
 - [World foundation
   models](../../07_lay-of-the-land/04_action-and-policies/04_architecture-overviews/03_world-foundation-models.md)

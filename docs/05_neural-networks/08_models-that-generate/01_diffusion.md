@@ -600,7 +600,7 @@ command. So a network needing 2 ms per pass fits fifty steps and nothing else. A
 thirty commands a second it fits sixteen steps, and at fifty commands a second it
 fits ten. Those numbers decide whether a diffusion model can drive an arm at all,
 which is why [diffusion
-policies](../12_models-that-act/02_diffusion-and-flow-policies.md) care so much
+policies](../13_models-that-act/02_diffusion-and-flow-policies.md) care so much
 about the step count.
 
 There are three ways out of this problem. You can use fewer steps and accept the
@@ -618,11 +618,11 @@ where the next page starts.
   generators](02_flow-matching-and-other-generators.md) is the next page, and it
   takes the hint from section 4 that most of the hundred steps were wasted.
 - [Diffusion and flow
-  policies](../12_models-that-act/02_diffusion-and-flow-policies.md) puts this
+  policies](../13_models-that-act/02_diffusion-and-flow-policies.md) puts this
   page's machinery on a real arm, with camera pictures as the condition.
 - [Vision backbones](../09_models-that-see/01_vision-backbones.md) explains how
   a camera picture becomes the numbers a conditioned denoiser is handed.
-- [World models](../12_models-that-act/04_world-models.md) generates what the
+- [World models](../13_models-that-act/04_world-models.md) generates what the
   scene will look like after an action rather than what action to take.
 - [Diffusion Policy and
   ACT](../../07_lay-of-the-land/04_action-and-policies/04_architecture-overviews/09_diffusion-policy-act.md)

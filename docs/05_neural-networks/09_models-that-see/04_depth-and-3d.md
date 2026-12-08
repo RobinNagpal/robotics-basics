@@ -549,19 +549,19 @@ when you need the whole object or a view from somewhere the camera cannot go.
 ## 8. Where to read next
 
 - [Recipes for models that see and
-  understand](../13_starting-your-own-model/04_recipes-for-models-that-see-and-understand.md)
+  understand](../14_starting-your-own-model/04_recipes-for-models-that-see-and-understand.md)
   gives the starting recipe for each of these: what one training example is, how
   many you need, what to begin from, and the mistake almost everybody makes
   first.
 - [Large language
-  models](../10_language-and-multimodal-models/01_large-language-models.md) is
+  models](../11_language-and-multimodal-models/01_large-language-models.md) is
   the next page, and it starts the chapter on models that read and write words
   rather than look at pictures.
 - [Pictures, sound and robot
   states](../05_turning-the-world-into-numbers/02_pictures-sound-and-robot-states.md)
   explains how a point cloud is fed to a network as numbers, which is the step
   before section 6's layers.
-- [World models](../12_models-that-act/04_world-models.md) uses learned scene
+- [World models](../13_models-that-act/04_world-models.md) uses learned scene
   descriptions of the kind in section 7 to predict what happens next.
 - [Depth Anything
   3](../../07_lay-of-the-land/02_vision/03_architecture-overviews/04_depth-anything-3.md)

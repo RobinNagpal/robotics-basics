@@ -534,7 +534,7 @@ safer.
   explains how a shared picture-and-text space is trained in the first place,
   and what data it needs.
 - [Vision-language
-  models](../10_language-and-multimodal-models/03_vision-language-models.md)
+  models](../11_language-and-multimodal-models/03_vision-language-models.md)
   takes the same idea further, by joining a vision backbone to a language model
   so that the answer can be a sentence rather than a score.
 - [Vision models: now, next and recently

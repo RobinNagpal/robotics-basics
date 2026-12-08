@@ -77,7 +77,7 @@ During 2026 the same arrangement was claimed for robots, with a video in place o
 worked examples. The model is shown one recording of a task, and then performs that
 task, with nothing trained. Little evidence for it has been published so far, and
 [vision-language-action
-models](../12_models-that-act/03_vision-language-action-models.md#8-how-the-task-is-given-words-and-then-a-video)
+models](../13_models-that-act/03_vision-language-action-models.md#8-how-the-task-is-given-words-and-then-a-video)
 looks at the one claim in detail.
 
 The second choice freezes the pretrained model and trains one small new layer on top of
@@ -552,10 +552,10 @@ the conditions its examples contained.
 - [Scale, data and compute](02_scale-data-and-compute.md) gives the arithmetic behind
   section 1's FLOP counts.
 - [Post-training a language
-  model](../10_language-and-multimodal-models/02_post-training-a-language-model.md)
+  model](../11_language-and-multimodal-models/02_post-training-a-language-model.md)
   uses these methods to turn a raw pretrained model into one that follows instructions.
 - [Vision-language-action
-  models](../12_models-that-act/03_vision-language-action-models.md) shows a robot
+  models](../13_models-that-act/03_vision-language-action-models.md) shows a robot
   model that is almost always reached by fine-tuning something larger.
 - [Fine-tuning a pretrained
   VLA](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#fine-tuning-a-pretrained-vla)

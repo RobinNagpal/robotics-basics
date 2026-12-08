@@ -1,4 +1,4 @@
-"""Generate the diagrams for one page of docs/05_neural-networks/13_starting-your-own-model/.
+"""Generate the diagrams for one page of docs/05_neural-networks/14_starting-your-own-model/.
 
     05_recipes-for-models-that-act-and-predict.md
         -> images/starting-your-own-model/recipes-for-models-that-act-and-predict/

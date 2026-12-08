@@ -88,7 +88,7 @@ Nobody ever told that search what the right height was. It found 37.4 millimetre
 from nothing except 400 answers of the form "that worked" or "that did not work".
 The cost is inside that sentence, because the 136 failures were real attempts on a
 real arm, with a real object falling on the floor.
-[Reinforcement learning](../11_learning-from-outcomes/01_reinforcement-learning.md)
+[Reinforcement learning](../12_learning-from-outcomes/01_reinforcement-learning.md)
 goes through how the scores turn into better attempts, and why most of this happens
 in simulation.
 
@@ -105,7 +105,7 @@ Read that chart with care, because the shortest bar is not the cheapest method.
 Writing the scoring rule for reinforcement learning is one line of work, and
 getting that one line slightly wrong produces a robot that scores well while doing
 something useless. The page
-[rewards, preferences and verifiers](../11_learning-from-outcomes/02_rewards-preferences-and-verifiers.md)
+[rewards, preferences and verifiers](../12_learning-from-outcomes/02_rewards-preferences-and-verifiers.md)
 is entirely about that problem. Self-supervised learning needs no labels, and in
 exchange it needs enormous amounts of unlabelled data. The three are usually
 combined rather than chosen between. The next section places all three inside the

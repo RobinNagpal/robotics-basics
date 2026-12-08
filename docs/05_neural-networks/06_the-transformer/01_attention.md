@@ -448,9 +448,9 @@ the words of the order. Cross-attention joins the parts, and it is used wherever
 a small fixed set of outputs has to read a large set of inputs. That is the shape
 of a decoder that produces eight commands for the arm while reading hundreds of
 picture tokens. [Behaviour cloning and action
-chunks](../12_models-that-act/01_behaviour-cloning-and-action-chunks.md)
+chunks](../13_models-that-act/01_behaviour-cloning-and-action-chunks.md)
 describes that decoder, and [vision-language
-models](../10_language-and-multimodal-models/03_vision-language-models.md)
+models](../11_language-and-multimodal-models/03_vision-language-models.md)
 describes the other common use.
 
 Both arrangements also need a way to forbid certain pairs of tokens. An
@@ -566,7 +566,7 @@ subject of [why the transformer won](04_why-the-transformer-won.md).
   self-attention to the patches of a picture, which is how a camera image is
   read by this same machinery.
 - [Vision-language-action
-  models](../12_models-that-act/03_vision-language-action-models.md) shows the
+  models](../13_models-that-act/03_vision-language-action-models.md) shows the
   mixed token stream of section 6 driving a real arm.
 - [Reasoning and planning
   models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)

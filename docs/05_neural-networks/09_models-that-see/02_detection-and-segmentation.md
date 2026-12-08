@@ -550,11 +550,11 @@ how wide to open the fingers, only the mask will do.
 - [Depth and 3D](04_depth-and-3d.md) then turns a mask on a screen into a place
   in the room, which is what the arm actually needs before it can move.
 - [Vision-language
-  models](../10_language-and-multimodal-models/03_vision-language-models.md)
+  models](../11_language-and-multimodal-models/03_vision-language-models.md)
   explains the kind of model that decides what to point a promptable segmenter
   at, by reading an instruction and a picture together.
 - [Behaviour cloning and action
-  chunks](../12_models-that-act/01_behaviour-cloning-and-action-chunks.md)
+  chunks](../13_models-that-act/01_behaviour-cloning-and-action-chunks.md)
   shows what happens after the seeing, when a model turns what it saw into
   movement.
 - [Vision models: now, next and recently

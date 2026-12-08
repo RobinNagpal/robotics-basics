@@ -485,15 +485,15 @@ results these models reach are yet good enough for most production work.
   against five trained models on the same room, the same arm and the same
   camera, so it is the one comparison in this library that nobody else
   published.
-- [Vision-language-action models](../12_models-that-act/03_vision-language-action-models.md)
+- [Vision-language-action models](../13_models-that-act/03_vision-language-action-models.md)
   explains how the models named in section 2 are actually built, instead of only
   reporting what they scored.
 - [Fine-tuning and adapters](../07_pretraining-and-adapting/03_fine-tuning-and-adapters.md)
   explains LoRA, which section 4 used to produce its middle bar.
-- [What to reuse and what to train](../13_starting-your-own-model/03_what-to-reuse-and-what-to-train.md)
+- [What to reuse and what to train](../14_starting-your-own-model/03_what-to-reuse-and-what-to-train.md)
   turns section 7's rule about jobs into a decision you can apply to your own
   project.
-- [Running and evaluating a model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md)
+- [Running and evaluating a model](../15_using-a-model-for-real/01_running-and-evaluating-a-model.md)
   covers the measurement side, which section 6 showed is harder and more
   important than it looks.
 - [Collecting demonstrations](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#1--collecting-demonstrations)

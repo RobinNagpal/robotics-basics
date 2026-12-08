@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YOLO v1 head: from features to the answer grid</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<svg width="100%" viewBox="0 0 680 290" role="img"><title>YOLO v1 head</title><desc>The backbone output of 7 by 7 by 1024 is flattened into 50,176 numbers, passed through a fully connected layer of 4,096, then one of 1,470, and reshaped into a 7 by 7 by 30 grid.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<path d="M45 34 L45 26 L105 26 L105 34" fill="none" stroke="var(--text-muted)" stroke-width="1"/>
+<text class="ts" x="75" y="18" text-anchor="middle">Backbone</text>
+<path d="M190 34 L190 26 L620 26 L620 34" fill="none" stroke="var(--text-muted)" stroke-width="1"/>
+<text class="ts" x="405" y="18" text-anchor="middle">Head</text>
+<g stroke="#D85A30" stroke-width="0.5" opacity="0.35">
+<line x1="205" y1="50" x2="325" y2="80"/><line x1="205" y1="50" x2="325" y2="115"/><line x1="205" y1="50" x2="325" y2="150"/><line x1="205" y1="50" x2="325" y2="185"/>
+<line x1="205" y1="90" x2="325" y2="80"/><line x1="205" y1="90" x2="325" y2="115"/><line x1="205" y1="90" x2="325" y2="150"/><line x1="205" y1="90" x2="325" y2="185"/>
+<line x1="205" y1="130" x2="325" y2="80"/><line x1="205" y1="130" x2="325" y2="115"/><line x1="205" y1="130" x2="325" y2="150"/><line x1="205" y1="130" x2="325" y2="185"/>
+<line x1="205" y1="170" x2="325" y2="80"/><line x1="205" y1="170" x2="325" y2="115"/><line x1="205" y1="170" x2="325" y2="150"/><line x1="205" y1="170" x2="325" y2="185"/>
+<line x1="205" y1="210" x2="325" y2="80"/><line x1="205" y1="210" x2="325" y2="115"/><line x1="205" y1="210" x2="325" y2="150"/><line x1="205" y1="210" x2="325" y2="185"/>
+<line x1="335" y1="80" x2="445" y2="100"/><line x1="335" y1="80" x2="445" y2="130"/><line x1="335" y1="80" x2="445" y2="160"/>
+<line x1="335" y1="115" x2="445" y2="100"/><line x1="335" y1="115" x2="445" y2="130"/><line x1="335" y1="115" x2="445" y2="160"/>
+<line x1="335" y1="150" x2="445" y2="100"/><line x1="335" y1="150" x2="445" y2="130"/><line x1="335" y1="150" x2="445" y2="160"/>
+<line x1="335" y1="185" x2="445" y2="100"/><line x1="335" y1="185" x2="445" y2="130"/><line x1="335" y1="185" x2="445" y2="160"/></g>
+<rect class="c-purple" x="50" y="110" width="50" height="50" rx="3" stroke-width="0.5"/>
+<rect class="c-purple" x="195" y="40" width="10" height="180" rx="2" stroke-width="0.5"/>
+<rect class="c-coral" x="325" y="70" width="10" height="125" rx="2" stroke-width="0.5"/>
+<rect class="c-coral" x="445" y="90" width="10" height="80" rx="2" stroke-width="0.5"/>
+<g class="c-teal"><rect x="565" y="105" width="50" height="50" rx="2" stroke-width="0.5"/></g>
+<g stroke="#0F6E56" stroke-width="0.5"><line x1="572.1" y1="105" x2="572.1" y2="155"/><line x1="579.3" y1="105" x2="579.3" y2="155"/><line x1="586.4" y1="105" x2="586.4" y2="155"/><line x1="593.6" y1="105" x2="593.6" y2="155"/><line x1="600.7" y1="105" x2="600.7" y2="155"/><line x1="607.9" y1="105" x2="607.9" y2="155"/><line x1="565" y1="112.1" x2="615" y2="112.1"/><line x1="565" y1="119.3" x2="615" y2="119.3"/><line x1="565" y1="126.4" x2="615" y2="126.4"/><line x1="565" y1="133.6" x2="615" y2="133.6"/><line x1="565" y1="140.7" x2="615" y2="140.7"/><line x1="565" y1="147.9" x2="615" y2="147.9"/></g>
+<line x1="103" y1="135" x2="191" y2="135" class="arr" marker-end="url(#arrow)"/>
+<line x1="458" y1="130" x2="561" y2="130" class="arr" marker-end="url(#arrow)"/>
+<text class="th" x="75" y="252" text-anchor="middle">Features</text><text class="ts" x="75" y="270" text-anchor="middle">7×7×1024</text>
+<text class="th" x="200" y="252" text-anchor="middle">1. Flatten</text><text class="ts" x="200" y="270" text-anchor="middle">50,176 numbers</text>
+<text class="th" x="330" y="252" text-anchor="middle">2. FC layer</text><text class="ts" x="330" y="270" text-anchor="middle">4,096</text>
+<text class="th" x="450" y="252" text-anchor="middle">3. FC layer</text><text class="ts" x="450" y="270" text-anchor="middle">1,470</text>
+<text class="th" x="590" y="252" text-anchor="middle">4. Reshape</text><text class="ts" x="590" y="270" text-anchor="middle">7×7×30</text>
+</svg>
+
+<script src="../shared.js"></script></body></html>

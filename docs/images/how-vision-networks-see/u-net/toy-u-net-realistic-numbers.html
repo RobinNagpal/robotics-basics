@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toy U-Net with realistic numbers</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<style>
+.nav{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.pips{display:flex;gap:6px;margin-left:auto}
+.pip{width:8px;height:8px;border-radius:50%;background:var(--border-strong)}
+.pip.on{background:var(--text-accent)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin:4px 0}
+.leg span{display:flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+</style>
+<h2 class="sr-only">Toy U-Net with realistic numbers: 16 pixel brightness values go through conv and pooling to feature strengths, down to a 4-box bottleneck, then are stretched back up with skip copies and mixed, ending in per-pixel dog probabilities and a final mask.</h2>
+<svg width="100%" viewBox="0 0 680 420" role="img"><title>Toy U-Net with realistic numbers</title><desc>Rows of numbered boxes in a U shape: brightness, feature strengths, bottleneck, stretched rows, skip copies, mixed rows, probabilities and mask.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g id="A"></g><g id="G"></g>
+</svg>
+<div class="leg">
+<span><i class="sw" style="background:linear-gradient(90deg,#333,#ddd)"></i>Brightness</span>
+<span><i class="sw" style="background:#7F77DD"></i>Encoder feature strength</span>
+<span><i class="sw" style="background:#1D9E75"></i>Decoder feature strength</span>
+<span><i class="sw" style="background:#EF9F27"></i>Dog probability</span>
+<span><i class="sw" style="border:1.5px dashed #1D9E75"></i>Skip copy</span>
+<span><i class="sw" style="border:2px solid #E24B4A"></i>Wrong after stretch</span>
+</div>
+<p id="cap" style="font-size:15px;min-height:110px;margin:6px 0;line-height:1.6"></p>
+<div class="nav">
+<button onclick="go(cur-1)" aria-label="Previous step"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
+<button id="nx" onclick="go(cur+1)">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+<div class="pips" id="pips"></div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg',g=id=>document.getElementById(id);
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const V={
+raw:[20,19,22,24,27,75,80,82,78,73,29,23,20,18,21,19],
+e16:[0.1,0,0.2,0.3,0.6,3.1,3.6,3.8,3.5,2.9,0.7,0.2,0.1,0,0.1,0],
+e8:[0.1,0.3,3.1,3.8,3.5,0.7,0.1,0.1],
+b:[0.3,3.8,3.5,0.1],
+d8s:[0.3,0.3,3.8,3.8,3.5,3.5,0.1,0.1],
+d8c:[0.1,0.3,3.1,3.8,3.5,0.7,0.1,0.1],
+d8m:[0.1,0.2,3.0,3.8,3.4,0.5,0.1,0.1],
+d16s:[0.1,0.1,0.2,0.2,3.0,3.0,3.8,3.8,3.4,3.4,0.5,0.5,0.1,0.1,0.1,0.1],
+d16c:[0.1,0,0.2,0.3,0.6,3.1,3.6,3.8,3.5,2.9,0.7,0.2,0.1,0,0.1,0],
+out:[.02,.01,.03,.04,.12,.91,.96,.98,.95,.88,.10,.04,.02,.01,.02,.01],
+mask:[0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0]};
+const R={
+raw:{x:12,w:300,y:40,t:'raw',l:'Input: brightness, 0 dark to 100 bright'},
+e16:{x:12,w:300,y:124,t:'enc',l:'Conv + ReLU: feature strength (0 to ~4)'},
+e8:{x:12,w:300,y:250,t:'enc',l:'Pool: 8 boxes, keep the stronger of each pair'},
+b:{x:182,w:316,y:360,t:'enc',l:''},
+d8s:{x:368,w:300,y:292,t:'dec',l:'Stretch: each bottleneck box → 2'},
+d8c:{x:368,w:300,y:250,t:'enc',c:1,l:'Skip copy of the saved 8-box row'},
+d8m:{x:368,w:300,y:208,t:'dec',l:'Mix (conv): new 8-box row'},
+d16s:{x:368,w:300,y:166,t:'dec',l:'Stretch: each box → 2'},
+d16c:{x:368,w:300,y:124,t:'enc',c:1,l:'Skip copy of the saved 16-box row'},
+out:{x:368,w:300,y:82,t:'prob',l:'Output: probability of dog (0 to 1)'},
+mask:{x:368,w:300,y:40,t:'mask',l:'Final mask: dog if probability > 0.5'}};
+const order=['raw','e16','e8','b','d8s','d8c','d8m','d16s','d16c','out','mask'];
+const wrong={d8s:[5],d16s:[4]};
+const S=[
+{r:null,t:'The whole toy U-Net with realistic numbers. Left side going down: brightness → feature strengths → smaller and smaller rows. Bottom: the 4-box bottleneck. Right side going up: stretch, skip copy, mix, twice, then probabilities and the final mask. Press Next to follow the numbers one row at a time.'},
+{r:'raw',t:'Input: 16 pixels of brightness (0 = black, 100 = white). The dog is the bright part, pixels 6 to 10 (values 73 to 82). The background is dark (around 20), but not perfectly even: pixels 5 and 11 are a bit brighter (27 and 29), like a shadow or a patch of grass. Real images are messy like this. Before going in, the values are usually scaled to 0–1 (divide by 100 here, by 255 for real images).'},
+{r:'e16',t:'Conv + ReLU: small filters look at each pixel and its neighbours and output how strongly they see a "dog-like" pattern. 0 means nothing found; bigger means stronger, here up to about 4. Dog pixels score 2.9 to 3.8, background scores near 0. The slightly bright pixels 5 and 11 get small scores (0.6 and 0.7): a little bit of noise.'},
+{r:'e8',t:'Pooling: each new box keeps the stronger of the 2 values under it, so 16 boxes become 8. Box 3 gets 3.1 because it covers pixel 5 (0.6) and pixel 6 (3.1). It now only knows "strong dog signal somewhere in my 2 pixels".'},
+{r:'b',t:'Bottleneck: pool again, giving 4 boxes, each covering 4 pixels: 0.3, 3.8, 3.5, 0.1. Two are strong (the dog is in the middle) and two are weak but not exactly zero (a little noise survives). It knows roughly where the dog is (the middle 8 pixels), but not where the edges fall inside each 4-pixel box.'},
+{r:'d8s',t:'Going up, step 1, stretch: each bottleneck box is copied into 2 smaller boxes (4 → 8). Box 6 (red) now says 3.5, "strong dog", but it covers pixels 11–12, which are background. The stretch cannot know better, because that detail was lost in the bottleneck.'},
+{r:'d8c',t:'Step 2, skip copy: the 8-box row saved on the way down is copied straight across (green dashed arrow). It was made before the last shrink, so it still has 2-pixel detail. At box 6 it says 0.7, weak, which is correct.'},
+{r:'d8m',t:'Step 3, mix: a conv layer looks at the stretched row and the skip copy together. Where they disagree, it has learned to trust the skip copy for edges, so box 6 drops to 0.5. The numbers are not exact copies of either row, because the conv uses learned weights to blend them.'},
+{r:'d16s',t:'Repeat at full size. Stretch 8 → 16: each box becomes two. Pixel 5 (red) gets 3.0, "strong dog", but it is really background. The edge comes out one pixel too early.'},
+{r:'d16c',t:'Skip copy of the saved 16-box row from the top of the encoder: pixel-level detail. Here pixel 5 is only 0.6.'},
+{r:'out',t:'Mix + final layer: one more conv mixes both rows, then a sigmoid squashes each pixel\'s features into a probability from 0 to 1. Dog pixels come out .88 to .98; background is .12 or lower. The noisy pixels 5 and 11 end up low (.12 and .10), so the noise is ignored.'},
+{r:'mask',t:'Final mask: if a pixel\'s probability is above 0.5 it is labelled dog (1), otherwise background (0). Result: the dog is exactly at pixels 6 to 10, even though the image was messy and the bottleneck was blurry.'}];
+let cur=0;
+g('pips').innerHTML=S.map(()=>'<span class="pip"></span>').join('');
+const fmt=(t,v)=>t==='raw'?String(v):t==='mask'?String(v):t==='prob'?'.'+String(Math.round(v*100)).padStart(2,'0'):(v===0?'0':v<1?'.'+Math.round(v*10):v.toFixed(1));
+const COL={enc:['#7F77DD','#26215C'],dec:['#1D9E75','#04342C'],prob:['#EF9F27','#412402'],mask:['#EF9F27','#412402']};
+function draw(){const A=g('A'),G=g('G');A.innerHTML='';G.innerHTML='';const st=S[cur];
+const idx=st.r?order.indexOf(st.r):order.length;
+const vis=k=>!st.r?1:(k===st.r?1:(order.indexOf(k)<idx?0.45:0.1));
+mk('line',{x1:162,y1:64,x2:162,y2:104,class:'arr','marker-end':'url(#arrow)',opacity:vis('e16')},A);
+mk('line',{x1:162,y1:148,x2:162,y2:230,class:'arr','marker-end':'url(#arrow)',opacity:vis('e8')},A);
+mk('line',{x1:170,y1:274,x2:226,y2:352,class:'arr','marker-end':'url(#arrow)',opacity:vis('b')},A);
+mk('line',{x1:458,y1:354,x2:508,y2:318,class:'arr','marker-end':'url(#arrow)',opacity:vis('d8s')},A);
+mk('line',{x1:675,y1:312,x2:675,y2:46,class:'arr','marker-end':'url(#arrow)',opacity:0.45},A);
+if(!st.r||idx>=order.indexOf('d8c'))mk('line',{x1:314,y1:261,x2:362,y2:261,stroke:'#1D9E75','stroke-width':1.8,'stroke-dasharray':'5 4','marker-end':'url(#arrow)',opacity:vis('d8c')},A);
+if(!st.r||idx>=order.indexOf('d16c'))mk('line',{x1:314,y1:135,x2:362,y2:135,stroke:'#1D9E75','stroke-width':1.8,'stroke-dasharray':'5 4','marker-end':'url(#arrow)',opacity:vis('d16c')},A);
+for(const k in R){const r=R[k],vals=V[k],cw=r.w/vals.length,grp=mk('g',{opacity:vis(k)},G);
+if(r.l)mk('text',{class:'ts',x:r.x,y:r.y-6},grp).textContent=r.l;
+vals.forEach((v,i)=>{const x=r.x+i*cw;let txtCol='var(--text-secondary)';
+if(r.t==='raw'){const s=Math.round(255*v/100);const hx='#'+s.toString(16).padStart(2,'0').repeat(3);
+mk('rect',{x:x+1,y:r.y,width:cw-2,height:22,rx:3,fill:hx,stroke:'#888780','stroke-width':0.5},grp);txtCol=v<50?'#ffffff':'#2C2C2A';}
+else{const inten=r.t==='prob'?v:r.t==='mask'?v:Math.min(v/4,1);
+mk('rect',{x:x+1,y:r.y,width:cw-2,height:22,rx:3,class:'c-gray','stroke-width':0.5},grp);
+mk('rect',{x:x+1,y:r.y,width:cw-2,height:22,rx:3,fill:COL[r.t][0],opacity:(inten*0.9).toFixed(2)},grp);
+if(inten>0.5)txtCol=COL[r.t][1];}
+if(r.c)mk('rect',{x:x+1,y:r.y,width:cw-2,height:22,rx:3,fill:'none',stroke:'#1D9E75','stroke-width':1.3,'stroke-dasharray':'3 2'},grp);
+if(wrong[k]&&wrong[k].includes(i)&&st.r&&idx>=order.indexOf(k))mk('rect',{x:x+0.5,y:r.y-0.5,width:cw-1,height:23,rx:3,fill:'none',stroke:'#E24B4A','stroke-width':2.2},grp);
+mk('text',{x:x+cw/2,y:r.y+11,'text-anchor':'middle','dominant-baseline':'central',style:'font-size:11px;fill:'+txtCol},grp).textContent=fmt(r.t,v);});}
+mk('text',{class:'ts',x:340,y:400,'text-anchor':'middle',opacity:vis('b')},G).textContent='Bottleneck: 4 boxes, each covers 4 pixels';
+}
+function go(n){cur=(n+S.length)%S.length;g('cap').textContent=S[cur].t;[...g('pips').children].forEach((p,i)=>p.classList.toggle('on',i===cur));
+g('nx').innerHTML=cur===S.length-1?'Start over <i class="ti ti-refresh" aria-hidden="true"></i>':'Next <i class="ti ti-arrow-right" aria-hidden="true"></i>';draw();}
+go(0);
+</script>
+
+<script src="../shared.js"></script></body></html>

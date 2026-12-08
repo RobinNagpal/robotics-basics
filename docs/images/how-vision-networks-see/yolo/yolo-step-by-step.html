@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How YOLO detects objects, step by step</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<style>
+.fade{transition:opacity .6s}
+.nav{display:flex;align-items:center;gap:8px;margin:8px 0}
+.pips{display:flex;gap:6px;margin-left:auto}
+.pip{width:8px;height:8px;border-radius:50%;background:var(--border-strong)}
+.pip.on{background:var(--text-accent)}
+</style>
+<h2 class="sr-only">Step-by-step animation of YOLO object detection: an image with a dog and a car is split into a grid, each cell predicts boxes, confidences and classes, overlapping boxes are removed, and two labelled boxes remain.</h2>
+<svg width="100%" viewBox="0 0 680 360" role="img"><title>How YOLO detects objects</title><desc>An image with a dog and a car, a grid over it, candidate boxes, and final labelled boxes.</desc>
+<rect class="c-gray" x="40" y="30" width="300" height="300" rx="6" stroke-width="0.5"/>
+<g id="tint" class="fade" opacity="0"></g>
+<g class="c-blue"><rect x="215" y="120" width="100" height="40" rx="8" stroke-width="0.5"/><rect x="235" y="100" width="60" height="24" rx="6" stroke-width="0.5"/><circle cx="240" cy="164" r="10" stroke-width="0.5"/><circle cx="292" cy="164" r="10" stroke-width="0.5"/></g>
+<g class="c-amber"><ellipse cx="130" cy="230" rx="55" ry="28" stroke-width="0.5"/><circle cx="190" cy="200" r="22" stroke-width="0.5"/><rect x="88" y="248" width="10" height="16" rx="3" stroke-width="0.5"/><rect x="155" y="248" width="10" height="16" rx="3" stroke-width="0.5"/></g>
+<g id="grid" class="fade" opacity="0" stroke="var(--text-secondary)" stroke-width="1" stroke-dasharray="4 4">
+<line x1="115" y1="30" x2="115" y2="330"/><line x1="190" y1="30" x2="190" y2="330"/><line x1="265" y1="30" x2="265" y2="330"/>
+<line x1="40" y1="105" x2="340" y2="105"/><line x1="40" y1="180" x2="340" y2="180"/><line x1="40" y1="255" x2="340" y2="255"/></g>
+<g id="cands" class="fade" opacity="0" fill="none" stroke-width="1.5"></g>
+<g id="hi" class="fade" opacity="0"><rect x="115" y="180" width="75" height="75" fill="none" stroke="#D85A30" stroke-width="2.5"/><circle cx="140" cy="220" r="4" fill="#D85A30"/></g>
+<g id="final" class="fade" opacity="0">
+<rect x="66" y="172" width="150" height="96" fill="none" stroke="#BA7517" stroke-width="2.5" rx="2"/>
+<rect x="66" y="152" width="78" height="20" fill="#BA7517"/><text x="72" y="162" dominant-baseline="central" style="font-size:12px;fill:#fff">dog 92%</text>
+<rect x="210" y="94" width="110" height="82" fill="none" stroke="#185FA5" stroke-width="2.5" rx="2"/>
+<rect x="210" y="74" width="74" height="20" fill="#185FA5"/><text x="216" y="84" dominant-baseline="central" style="font-size:12px;fill:#fff">car 88%</text></g>
+<g id="card" class="fade" opacity="0">
+<rect class="c-gray" x="385" y="90" width="255" height="170" rx="10" stroke-width="0.5"/>
+<text class="th" x="405" y="118" dominant-baseline="central">One grid cell outputs:</text>
+<text class="t" x="405" y="152" dominant-baseline="central">Box: x, y, width, height</text>
+<text class="t" x="405" y="182" dominant-baseline="central">Confidence: 0.9</text>
+<text class="ts" x="405" y="202" dominant-baseline="central">(is there an object here?)</text>
+<text class="t" x="405" y="234" dominant-baseline="central">Class: dog 0.95, car 0.05</text></g>
+</svg>
+<p id="cap" style="font-size:15px;min-height:64px;margin:4px 0"></p>
+<div class="nav">
+<button onclick="go(cur-1)" aria-label="Previous step"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
+<button id="nx" onclick="go(cur+1)">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+<div class="pips" id="pips"></div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg',g=id=>document.getElementById(id);
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const C=(c,r)=>({x:40+c*75,y:30+r*75});
+[[0,2],[1,2],[2,2],[1,3]].forEach(([c,r])=>{const p=C(c,r);mk('rect',{x:p.x,y:p.y,width:75,height:75,fill:'#EF9F27',opacity:0.28},g('tint'));});
+[[2,1],[3,1],[3,0]].forEach(([c,r])=>{const p=C(c,r);mk('rect',{x:p.x,y:p.y,width:75,height:75,fill:'#378ADD',opacity:0.28},g('tint'));});
+const boxes=[[66,172,150,96,'#BA7517',1],[78,182,130,80,'#BA7517',.6],[56,165,170,110,'#BA7517',.5],[90,190,110,70,'#BA7517',.35],
+[210,94,110,82,'#185FA5',1],[220,104,95,66,'#185FA5',.55],[200,86,130,96,'#185FA5',.45],
+[60,50,60,50,'var(--text-muted)',.3],[260,240,60,60,'var(--text-muted)',.3],[150,60,50,40,'var(--text-muted)',.25]];
+boxes.forEach(b=>mk('rect',{x:b[0],y:b[1],width:b[2],height:b[3],stroke:b[4],opacity:b[5],rx:2,'stroke-dasharray':b[5]<1?'5 4':''},g('cands')));
+const steps=[
+{t:'Step 1, input: YOLO takes the whole image and looks at it only once, in a single pass through one CNN.',s:{}},
+{t:'Step 2, grid: the image is split into a grid (4×4 here; real YOLO uses finer grids like 13×13). Each cell is responsible for objects whose centre falls inside it.',s:{grid:1}},
+{t:'Step 3, each cell predicts: a few boxes (where), a confidence (how sure an object is there) and class scores (what it is). The red cell holds the dog\'s centre, so it predicts the dog.',s:{grid:1,hi:1,card:1}},
+{t:'Step 4, class map: every cell also says which class it likely belongs to. Orange cells think "dog", blue cells think "car".',s:{grid:1,tint:1,card:1}},
+{t:'Step 5, many guesses: all the cells together produce lots of overlapping boxes, some strong (solid) and many weak (dashed).',s:{grid:1,cands:1}},
+{t:'Step 6, clean-up: weak boxes are dropped, and for overlapping boxes of the same object only the most confident is kept. This is called non-max suppression. Result: one box per object, all from one look.',s:{final:1}}];
+g('pips').innerHTML=steps.map(()=>'<span class="pip"></span>').join('');
+let cur=0;
+function go(n){cur=(n+steps.length)%steps.length;const st=steps[cur];
+['grid','tint','cands','hi','final','card'].forEach(id=>g(id).setAttribute('opacity',st.s[id]?1:0));
+g('cap').textContent=st.t;[...g('pips').children].forEach((p,i)=>p.classList.toggle('on',i===cur));
+g('nx').innerHTML=cur===steps.length-1?'Start over <i class="ti ti-refresh" aria-hidden="true"></i>':'Next <i class="ti ti-arrow-right" aria-hidden="true"></i>';}
+go(0);
+</script>
+
+<script src="../shared.js"></script></body></html>

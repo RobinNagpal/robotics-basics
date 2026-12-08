@@ -20,7 +20,7 @@ starting from nothing. It assumes you can do arithmetic and percentages, have me
 little school algebra, can read a graph with two axes, and can read a short program
 with variables, loops and functions. It assumes you know **nothing** about machine
 learning, so every term, from model and gradient to transformer and policy, is
-explained in ordinary words on the page that first needs it. There are fourteen
+explained in ordinary words on the page that first needs it. There are fifteen
 chapters. The early ones take a network apart one neuron at a time and show how
 training finds the numbers inside it; the middle ones explain the one design that
 almost every large model uses today; the later ones go through the families of

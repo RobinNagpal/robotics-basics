@@ -84,6 +84,52 @@ export default function ReaderEffects({ url, title, book, chapter }: Props) {
     };
   }, [url]);
 
+  // Live diagrams run in frames, and a frame cannot size itself to what is
+  // inside it. Each diagram posts its own height and listens for the theme, so
+  // this grows every frame to fit its diagram and keeps the diagram's colours in
+  // step with the site's light or dark choice. A message is only believed when it
+  // comes from one of this page's own diagram frames.
+  useEffect(() => {
+    const frames = () => Array.from(document.querySelectorAll<HTMLIFrameElement>('.doc-diagram iframe'));
+    const theme = () => document.documentElement.dataset.theme ?? '';
+    const sendTheme = (f: HTMLIFrameElement) => f.contentWindow?.postMessage({ theme: theme() }, window.location.origin);
+
+    const setHeight = (f: HTMLIFrameElement, h: number) => {
+      f.style.height = `${Math.max(120, Math.min(h + 4, 3000))}px`;
+    };
+    // The diagrams are served from this site, so a frame that finished loading
+    // before this ran can still be measured directly; its first message is gone.
+    const fit = (f: HTMLIFrameElement) => {
+      const doc = f.contentDocument;
+      if (doc?.readyState === 'complete' && doc.documentElement) setHeight(f, doc.documentElement.scrollHeight);
+      sendTheme(f);
+    };
+
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin) return;
+      const d = e.data as { frame?: unknown; h?: unknown } | null;
+      if (!d || typeof d.frame !== 'string' || typeof d.h !== 'number') return;
+      const f = frames().find((x) => x.name === d.frame && x.contentWindow === e.source);
+      if (f) setHeight(f, d.h);
+    };
+    window.addEventListener('message', onMessage);
+
+    const onLoad = (e: Event) => fit(e.target as HTMLIFrameElement);
+    const list = frames();
+    list.forEach((f) => {
+      f.addEventListener('load', onLoad);
+      fit(f);
+    });
+    const observer = new MutationObserver(() => frames().forEach(sendTheme));
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    return () => {
+      window.removeEventListener('message', onMessage);
+      list.forEach((f) => f.removeEventListener('load', onLoad));
+      observer.disconnect();
+    };
+  }, [url]);
+
   useEffect(() => {
     if (!zoom) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setZoom(null);

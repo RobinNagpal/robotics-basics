@@ -127,7 +127,7 @@ model you can explain is worth losing some accuracy for.
 
 [Rules against models](../01_what-learning-means/04_rules-against-models.md) sets
 out the same trade for written rules against fitted models, and
-[the map of models](../14_using-a-model-for-real/02_the-map-of-models.md) covers
+[the map of models](../15_using-a-model-for-real/02_the-map-of-models.md) covers
 choosing between kinds of model.
 
 ---
@@ -247,5 +247,5 @@ models, which are the other words you will meet in the same sentence.
   deals with the inputs this chapter kept simple, such as text and pictures.
 - [Attention](../06_the-transformer/01_attention.md) begins the architecture that
   nearly every model in this book is built from.
-- [The map of models](../14_using-a-model-for-real/02_the-map-of-models.md) is the
+- [The map of models](../15_using-a-model-for-real/02_the-map-of-models.md) is the
   overview of which kind of model suits which job.

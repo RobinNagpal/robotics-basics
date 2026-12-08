@@ -510,10 +510,10 @@ That adaptation is what the next page is about.
 - [Making a model smaller and faster](04_making-a-model-smaller-and-faster.md)
   picks up section 2's int8 column and turns it into a model that fits on a
   robot's own computer.
-- [Running and evaluating a model](../14_using-a-model-for-real/01_running-and-evaluating-a-model.md)
+- [Running and evaluating a model](../15_using-a-model-for-real/01_running-and-evaluating-a-model.md)
   takes section 1's point about batches and memory and turns it into a latency
   budget for a real arm.
-- [Vision-language-action models](../12_models-that-act/03_vision-language-action-models.md)
+- [Vision-language-action models](../13_models-that-act/03_vision-language-action-models.md)
   shows what is built from web pretraining plus the scarce robot data of section 6.
 - [Scaling data with
   simulation](../../07_lay-of-the-land/04_action-and-policies/05_how-robot-policies-are-taught.md#4--scaling-data-with-simulation)

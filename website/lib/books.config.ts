@@ -182,6 +182,7 @@ export const CHAPTER_TITLES: Record<string, string> = {
   'pretraining-and-adapting': 'Pretraining and Adapting',
   'models-that-generate': 'Models That Generate',
   'models-that-see': 'Models That See',
+  'how-vision-networks-see': 'How Vision Networks See',
   'language-and-multimodal-models': 'Language and Multimodal Models',
   'learning-from-outcomes': 'Learning From Outcomes',
   'models-that-act': 'Models That Act',

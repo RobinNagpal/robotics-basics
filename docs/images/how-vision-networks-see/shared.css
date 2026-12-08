@@ -1,0 +1,35 @@
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121821);--text-primary:light-dark(#1d1d1b,#eceae4);--text-secondary:light-dark(#5f5e5a,#aeaca5);--text-muted:light-dark(#888780,#7d7c76);--border:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.1));--border-strong:light-dark(rgba(0,0,0,.24),rgba(255,255,255,.26));--bg-neutral:light-dark(#f1efe8,#1f2630);--bg-accent:light-dark(#e6f1fb,#0c2a48);--text-accent:light-dark(#185fa5,#85b7eb);--border-accent:#378add;--fill-accent:#378add;--text-danger:light-dark(#a32d2d,#f09595);--radius:8px;--font-sans:"Hanken Grotesk",system-ui,sans-serif;--font-mono:ui-monospace,Menlo,monospace;--p:var(--text-primary);--s:var(--text-secondary);--t:var(--text-muted);--b:var(--border);--bg2:var(--bg-neutral)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.6 var(--font-sans)}
+body{padding:2px}
+svg{display:block;overflow:visible}
+.t{font:400 14px var(--font-sans);fill:var(--text-primary)}.ts{font:400 12px var(--font-sans);fill:var(--text-secondary)}.th{font:500 14px var(--font-sans);fill:var(--text-primary)}
+.box{fill:var(--bg-neutral);stroke:var(--border-strong)}
+.arr{stroke:var(--text-secondary);stroke-width:1.5;fill:none}
+.leader{stroke:var(--text-muted);stroke-width:.5;stroke-dasharray:3 3;fill:none}
+.node{cursor:pointer}.node:hover{opacity:.8}
+button{font:inherit;font-size:14px;color:var(--text-primary);background:transparent;border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 12px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover{background:var(--bg-neutral)}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible{outline:2px solid var(--fill-accent);outline-offset:2px}
+input[type=range],input[type=checkbox]{accent-color:var(--fill-accent)}input[type=checkbox]{width:18px;height:18px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+p{margin:.5em 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+rect.c-purple,circle.c-purple,ellipse.c-purple,polygon.c-purple,.c-purple>rect,.c-purple>circle,.c-purple>ellipse,.c-purple>polygon{fill:light-dark(#EEEDFE,#3C3489);stroke:light-dark(#534AB7,#AFA9EC)}
+.c-purple>text.th,.c-purple>text.t{fill:light-dark(#3C3489,#CECBF6)}.c-purple>text.ts{fill:light-dark(#534AB7,#AFA9EC)}
+rect.c-teal,circle.c-teal,ellipse.c-teal,polygon.c-teal,.c-teal>rect,.c-teal>circle,.c-teal>ellipse,.c-teal>polygon{fill:light-dark(#E1F5EE,#085041);stroke:light-dark(#0F6E56,#5DCAA5)}
+.c-teal>text.th,.c-teal>text.t{fill:light-dark(#085041,#9FE1CB)}.c-teal>text.ts{fill:light-dark(#0F6E56,#5DCAA5)}
+rect.c-coral,circle.c-coral,ellipse.c-coral,polygon.c-coral,.c-coral>rect,.c-coral>circle,.c-coral>ellipse,.c-coral>polygon{fill:light-dark(#FAECE7,#712B13);stroke:light-dark(#993C1D,#F0997B)}
+.c-coral>text.th,.c-coral>text.t{fill:light-dark(#712B13,#F5C4B3)}.c-coral>text.ts{fill:light-dark(#993C1D,#F0997B)}
+rect.c-pink,circle.c-pink,ellipse.c-pink,polygon.c-pink,.c-pink>rect,.c-pink>circle,.c-pink>ellipse,.c-pink>polygon{fill:light-dark(#FBEAF0,#72243E);stroke:light-dark(#993556,#ED93B1)}
+.c-pink>text.th,.c-pink>text.t{fill:light-dark(#72243E,#F4C0D1)}.c-pink>text.ts{fill:light-dark(#993556,#ED93B1)}
+rect.c-gray,circle.c-gray,ellipse.c-gray,polygon.c-gray,.c-gray>rect,.c-gray>circle,.c-gray>ellipse,.c-gray>polygon{fill:light-dark(#F1EFE8,#444441);stroke:light-dark(#5F5E5A,#B4B2A9)}
+.c-gray>text.th,.c-gray>text.t{fill:light-dark(#444441,#D3D1C7)}.c-gray>text.ts{fill:light-dark(#5F5E5A,#B4B2A9)}
+rect.c-blue,circle.c-blue,ellipse.c-blue,polygon.c-blue,.c-blue>rect,.c-blue>circle,.c-blue>ellipse,.c-blue>polygon{fill:light-dark(#E6F1FB,#0C447C);stroke:light-dark(#185FA5,#85B7EB)}
+.c-blue>text.th,.c-blue>text.t{fill:light-dark(#0C447C,#B5D4F4)}.c-blue>text.ts{fill:light-dark(#185FA5,#85B7EB)}
+rect.c-green,circle.c-green,ellipse.c-green,polygon.c-green,.c-green>rect,.c-green>circle,.c-green>ellipse,.c-green>polygon{fill:light-dark(#EAF3DE,#27500A);stroke:light-dark(#3B6D11,#97C459)}
+.c-green>text.th,.c-green>text.t{fill:light-dark(#27500A,#C0DD97)}.c-green>text.ts{fill:light-dark(#3B6D11,#97C459)}
+rect.c-amber,circle.c-amber,ellipse.c-amber,polygon.c-amber,.c-amber>rect,.c-amber>circle,.c-amber>ellipse,.c-amber>polygon{fill:light-dark(#FAEEDA,#633806);stroke:light-dark(#854F0B,#EF9F27)}
+.c-amber>text.th,.c-amber>text.t{fill:light-dark(#633806,#FAC775)}.c-amber>text.ts{fill:light-dark(#854F0B,#EF9F27)}
+rect.c-red,circle.c-red,ellipse.c-red,polygon.c-red,.c-red>rect,.c-red>circle,.c-red>ellipse,.c-red>polygon{fill:light-dark(#FCEBEB,#791F1F);stroke:light-dark(#A32D2D,#F09595)}
+.c-red>text.th,.c-red>text.t{fill:light-dark(#791F1F,#F7C1C1)}.c-red>text.ts{fill:light-dark(#A32D2D,#F09595)}

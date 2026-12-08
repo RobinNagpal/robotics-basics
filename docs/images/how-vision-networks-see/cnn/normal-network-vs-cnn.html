@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Normal network vs CNN, both with 18 hidden nodes</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<style>
+.lab{font-size:14px;font-weight:500;margin:1rem 0 4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0 4px}
+.stat{background:var(--bg-neutral);border-radius:var(--radius);padding:8px 12px;font-size:13px;color:var(--text-secondary)}
+.stat b{display:block;font-size:18px;font-weight:500;color:var(--text-primary)}
+.hn,.mc{cursor:pointer}
+</style>
+<h2 class="sr-only">Side-by-side comparison of a fully connected network and a convolutional network, each with 25 input pixels and 18 hidden nodes, showing which pixels each hidden node is connected to.</h2>
+<p class="lab">1. Normal network (MLP): every hidden node sees all 25 pixels</p>
+<svg id="mlp" width="100%" viewBox="0 0 680 330" role="img"><title>Fully connected network</title><desc>25 input pixels each connect to all 18 hidden nodes.</desc>
+<g id="mL"></g><g id="mG"></g><g id="mH"></g>
+<text class="ts" x="130" y="64" text-anchor="middle">Input image, 25 pixels</text>
+<text class="ts" x="420" y="22" text-anchor="middle">Hidden layer, 18 nodes</text>
+<text class="ts" x="600" y="128" text-anchor="middle">Output</text>
+</svg>
+<div class="stats">
+<div class="stat"><b>All 25</b>pixels seen by each node</div>
+<div class="stat"><b>25 × 18 = 450</b>weights to learn</div>
+<div class="stat"><b>None</b>idea of "nearby pixels"</div>
+</div>
+<p class="lab">2. Convolutional network (CNN): each hidden node sees one 3×3 patch</p>
+<svg id="cnn" width="100%" viewBox="0 0 680 330" role="img"><title>Convolutional network</title><desc>A 3 by 3 filter slides over the 25 pixels, making two 3 by 3 feature maps, 18 hidden nodes in total.</desc>
+<g id="cL"></g><g id="cG"></g><g id="cM"></g>
+<text class="ts" x="130" y="64" text-anchor="middle">Input image, 25 pixels</text>
+<text class="ts" x="482" y="48" text-anchor="middle">Feature map A</text>
+<text class="ts" x="590" y="48" text-anchor="middle">Filter A</text>
+<text class="ts" x="482" y="188" text-anchor="middle">Feature map B</text>
+<text class="ts" x="590" y="188" text-anchor="middle">Filter B</text>
+<text class="ts" x="340" y="314" text-anchor="middle">Darker cell in a feature map = filter found its pattern there</text>
+</svg>
+<div style="display:flex;gap:8px;align-items:center;margin:4px 0;flex-wrap:wrap">
+<button id="play" onclick="togglePlay()"><i class="ti ti-player-play" aria-hidden="true"></i> Slide the filter</button>
+<span id="info" style="font-size:13px;color:var(--text-secondary)"></span>
+</div>
+<div class="stats">
+<div class="stat"><b>9</b>pixels seen by each node</div>
+<div class="stat"><b>2 × 9 = 18</b>weights to learn (shared)</div>
+<div class="stat"><b>Yes</b>keeps the image's layout</div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const img=[...Array(5)].map((_,r)=>[...Array(5)].map((_,c)=>(r===2||c===2)?1:0));
+const cx=c=>60+c*28+12, cy=r=>80+r*28+12;
+const CO='#D85A30';
+function grid(g){for(let r=0;r<5;r++)for(let c=0;c<5;c++)mk('rect',{x:60+c*28,y:80+r*28,width:24,height:24,rx:3,class:img[r][c]?'c-purple':'c-gray','stroke-width':0.5},g);}
+const mL=document.getElementById('mL'),mH=document.getElementById('mH');
+grid(document.getElementById('mG'));
+const hy=k=>40+k*16, lines=[], hn=[];
+for(let k=0;k<18;k++){lines[k]=[];for(let r=0;r<5;r++)for(let c=0;c<5;c++)lines[k].push(mk('line',{x1:cx(c),y1:cy(r),x2:414,y2:hy(k),stroke:'var(--text-muted)','stroke-width':0.5,opacity:0.08},mL));}
+[150,200].forEach(oy=>{for(let k=0;k<18;k++)mk('line',{x1:426,y1:hy(k),x2:594,y2:oy,stroke:'var(--text-muted)','stroke-width':0.5,opacity:0.12},mL);});
+for(let k=0;k<18;k++){const n=mk('circle',{cx:420,cy:hy(k),r:6,class:'c-teal hn','stroke-width':0.5},mH);n.addEventListener('click',()=>selM(k));hn.push(n);}
+[150,200].forEach(oy=>mk('circle',{cx:600,cy:oy,r:9,class:'c-gray','stroke-width':0.5},mH));
+function selM(k){lines.forEach((ls,i)=>ls.forEach(l=>{l.setAttribute('stroke',i===k?CO:'var(--text-muted)');l.setAttribute('opacity',i===k?0.75:0.08);l.setAttribute('stroke-width',i===k?1:0.5);}));hn.forEach((n,i)=>n.setAttribute('class',(i===k?'c-coral':'c-teal')+' hn'));}
+selM(0);
+const F=[[[0,1,0],[0,1,0],[0,1,0]],[[0,0,0],[1,1,1],[0,0,0]]];
+const MY=[60,200];
+const cL=document.getElementById('cL'),cM=document.getElementById('cM');
+grid(document.getElementById('cG'));
+const patch=mk('rect',{x:0,y:0,width:86,height:86,rx:4,fill:'none',stroke:CO,'stroke-width':1.5},document.getElementById('cG'));
+const cells=[];
+for(let m=0;m<2;m++){
+for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+let v=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++)v+=img[i+a][j+b]*F[m][a][b];
+const rc=mk('rect',{x:440+j*28,y:MY[m]+i*28,width:24,height:24,rx:3,class:'c-teal mc','stroke-width':0.5,opacity:(0.2+0.8*v/3).toFixed(2)},cM);
+const idx=cells.length;rc.addEventListener('click',()=>{stop();selC(idx);});cells.push({m,i,j,rc,v});}
+for(let a=0;a<3;a++)for(let b=0;b<3;b++){
+mk('rect',{x:562+b*20,y:MY[m]+8+a*20,width:17,height:17,rx:2,class:F[m][a][b]?'c-amber':'c-gray','stroke-width':0.5},cM);
+mk('text',{class:'ts',x:562+b*20+8.5,y:MY[m]+8+a*20+9,'text-anchor':'middle','dominant-baseline':'central'},cM).textContent=F[m][a][b];}}
+let cur=0,timer=null;
+function selC(idx){cur=idx;const s=cells[idx];
+cL.innerHTML='';
+patch.setAttribute('x',60+s.j*28-3);patch.setAttribute('y',80+s.i*28-3);
+for(let a=0;a<3;a++)for(let b=0;b<3;b++)mk('line',{x1:cx(s.j+b),y1:cy(s.i+a),x2:440+s.j*28,y2:s.m?200+s.i*28+12:60+s.i*28+12,stroke:CO,'stroke-width':1,opacity:0.7},cL);
+cells.forEach((c,k)=>{c.rc.setAttribute('stroke',k===idx?CO:'');c.rc.setAttribute('stroke-width',k===idx?2:0.5);});
+document.getElementById('info').textContent='Filter '+(s.m?'B':'A')+' at row '+(s.i+1)+', col '+(s.j+1)+' → sum = '+s.v+' (same 9 weights every position)';}
+function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('play').innerHTML='<i class="ti ti-player-play" aria-hidden="true"></i> Slide the filter';}}
+function togglePlay(){if(timer){stop();return;}document.getElementById('play').innerHTML='<i class="ti ti-player-pause" aria-hidden="true"></i> Pause';timer=setInterval(()=>selC((cur+1)%18),700);}
+selC(0);
+</script>
+
+<script src="../shared.js"></script></body></html>

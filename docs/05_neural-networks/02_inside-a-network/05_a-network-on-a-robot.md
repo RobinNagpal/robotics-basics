@@ -182,6 +182,6 @@ be found by training on recorded grasps rather than picked by a person.
 - [The score of being wrong](../03_how-training-works/01_the-score-of-being-wrong.md)
   starts the chapter that would find these twenty-one numbers from recorded
   grasps, instead of a person choosing them.
-- [Behaviour cloning and action chunks](../12_models-that-act/01_behaviour-cloning-and-action-chunks.md)
+- [Behaviour cloning and action chunks](../13_models-that-act/01_behaviour-cloning-and-action-chunks.md)
   is where a network stops answering questions about a robot and starts deciding
   what it does next.

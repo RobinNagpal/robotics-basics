@@ -1,4 +1,4 @@
-"""Generate the diagrams for one page of docs/05_neural-networks/13_starting-your-own-model/.
+"""Generate the diagrams for one page of docs/05_neural-networks/14_starting-your-own-model/.
 
     06_when-it-does-not-work.md  -> images/starting-your-own-model/when-it-does-not-work/
 

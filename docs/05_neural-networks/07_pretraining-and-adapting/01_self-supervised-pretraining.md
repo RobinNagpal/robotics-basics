@@ -594,7 +594,7 @@ the page after that.
 - [Open-vocabulary vision](../09_models-that-see/03_open-vocabulary-vision.md)
   picks up the promise at the end of section 4 and shows a robot naming an object
   nobody labelled.
-- [Large language models](../10_language-and-multimodal-models/01_large-language-models.md)
+- [Large language models](../11_language-and-multimodal-models/01_large-language-models.md)
   follows section 2 to its end, where next-word prediction on a very large amount
   of text becomes a model that can be talked to.
 - [Vision models: now, next and recently

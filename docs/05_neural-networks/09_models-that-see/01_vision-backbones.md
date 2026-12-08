@@ -637,7 +637,7 @@ own. That is the plainest statement of what a pretrained backbone gives you.
   such as a distance for every pixel, which is what turns a box on a screen
   into a place an arm can reach.
 - [Vision-language
-  models](../10_language-and-multimodal-models/03_vision-language-models.md)
+  models](../11_language-and-multimodal-models/03_vision-language-models.md)
   shows the other common use of this backbone, which is to feed a language
   model with picture tokens.
 - [Self-supervised

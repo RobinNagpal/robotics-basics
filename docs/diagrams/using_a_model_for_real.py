@@ -1,4 +1,4 @@
-"""Generate the diagrams for both pages of docs/05_neural-networks/14_using-a-model-for-real/.
+"""Generate the diagrams for both pages of docs/05_neural-networks/15_using-a-model-for-real/.
 
     01_running-and-evaluating-a-model.md -> images/using-a-model-for-real/running-and-evaluating-a-model/
     02_the-map-of-models.md              -> images/using-a-model-for-real/the-map-of-models/
@@ -1668,35 +1668,46 @@ def safety_layer() -> None:
 # page 2, section 1: one map of the whole book
 # ==========================================================================
 
-CHAPTERS: list[tuple[int, str, int]] = [
-    (1, 'What learning from data means', 2),
-    (2, 'Inside a neural network', 4),
-    (3, 'How training works', 4),
-    (4, 'Making training work', 2),
-    (5, 'Turning the world into numbers', 2),
-    (6, 'The transformer', 4),
-    (7, 'Pretraining and adapting', 4),
-    (8, 'Models that generate', 2),
-    (9, 'Models that see', 4),
-    (10, 'Language and multimodal models', 4),
-    (11, 'Learning from outcomes', 2),
-    (12, 'Models that act', 4),
-    (13, 'Starting your own model', 6),
-    (14, 'Using a model for real', 2),
-]
+_BOOK: pathlib.Path = pathlib.Path(__file__).resolve().parents[1] / '05_neural-networks'
+
+
+def _pages(num: int) -> int:
+    """The pages a chapter really has, counted from its folder, so the charts cannot drift."""
+    folder = next(_BOOK.glob(f'{num:02d}_*'))
+    return sum(1 for _ in folder.rglob('*.md'))
+
+
+CHAPTERS: list[tuple[int, str, int]] = [(n, t, _pages(n)) for n, t in [
+    (1, 'What learning from data means'),
+    (2, 'Inside a neural network'),
+    (3, 'How training works'),
+    (4, 'Making training work'),
+    (5, 'Turning the world into numbers'),
+    (6, 'The transformer'),
+    (7, 'Pretraining and adapting'),
+    (8, 'Models that generate'),
+    (9, 'Models that see'),
+    (10, 'How vision networks see'),
+    (11, 'Language and multimodal models'),
+    (12, 'Learning from outcomes'),
+    (13, 'Models that act'),
+    (14, 'Starting your own model'),
+    (15, 'Using a model for real'),
+]]
 
 SHORT: dict[int, str] = {
     1: 'What learning means', 2: 'Inside a network', 3: 'How training works',
     4: 'Making training work', 5: 'The world as numbers', 6: 'The transformer',
     7: 'Pretraining and adapting', 8: 'Models that generate', 9: 'Models that see',
-    10: 'Language and multimodal', 11: 'Learning from outcomes', 12: 'Models that act',
-    13: 'Starting your own model', 14: 'Using a model for real',
+    10: 'How vision networks see', 11: 'Language and multimodal',
+    12: 'Learning from outcomes', 13: 'Models that act',
+    14: 'Starting your own model', 15: 'Using a model for real',
 }
 
 NEEDS: list[tuple[int, int]] = [
     (1, 2), (2, 3), (3, 4), (2, 5), (5, 6), (4, 6), (6, 7), (3, 8),
-    (6, 9), (5, 9), (6, 10), (9, 10), (3, 11), (7, 12), (8, 12),
-    (9, 12), (10, 12), (11, 12), (12, 13), (4, 13), (13, 14), (7, 14),
+    (6, 9), (5, 9), (9, 10), (6, 11), (9, 11), (3, 12), (7, 13), (8, 13),
+    (9, 13), (11, 13), (12, 13), (13, 14), (4, 14), (14, 15), (7, 15),
 ]
 
 
@@ -1739,7 +1750,7 @@ def book_map() -> None:
     groups = {1: '#eef3f9', 2: '#eef3f9', 3: '#eef3f9', 4: '#eef3f9',
               5: '#e4f0e4', 6: '#e4f0e4', 7: '#e4f0e4',
               8: '#f6efe0', 9: '#f6efe0', 10: '#f6efe0', 11: '#f6efe0', 12: '#f6efe0',
-              13: '#f3dede', 14: '#f3dede'}
+              13: '#f6efe0', 14: '#f3dede', 15: '#f3dede'}
     lane = 0
     for a, b in NEEDS:
         xa, ya = pos[a]
@@ -1774,18 +1785,20 @@ def book_map() -> None:
 
 
 def pages_per_chapter() -> None:
-    """How the forty pages are shared out, chapter by chapter."""
+    """How the pages are shared out, chapter by chapter."""
     nums = [c for c, _, _ in CHAPTERS]
     pages = [p for _, _, p in CHAPTERS]
     cum = np.cumsum(pages)
     print(f'[p2-s1] pages per chapter: ' + ', '.join(f'{c}:{p}' for c, p in zip(nums, pages)))
     print(f'[p2-s1] the first four chapters are {cum[3]} of the {cum[-1]} pages '
-          f'({100 * cum[3] / cum[-1]:.0f}%), and chapters 8 to 12 are '
-          f'{cum[11] - cum[6]} pages ({100 * (cum[11] - cum[6]) / cum[-1]:.0f}%)')
+          f'({100 * cum[3] / cum[-1]:.0f}%), and chapters 8 to 13 are '
+          f'{cum[12] - cum[6]} pages ({100 * (cum[12] - cum[6]) / cum[-1]:.0f}%)')
+    print(f'[p2-s1] pages read after chapters 4, 7, 13 and 15: {cum[3]}, {cum[6]}, '
+          f'{cum[12]}, {cum[14]}')
 
     fig, ax = plt.subplots(figsize=(12.4, 4.8), facecolor='white')
     _plain(ax)
-    cols = [LINK if c <= 4 else SLIDE if c <= 7 else WRIST if c <= 12 else GRIP for c in nums]
+    cols = [LINK if c <= 4 else SLIDE if c <= 7 else WRIST if c <= 13 else GRIP for c in nums]
     ax.bar(nums, pages, color=cols, width=0.62)
     for c, p in zip(nums, pages):
         ax.text(c, p + 0.12, str(p), ha='center', fontsize=10, color=INK)
@@ -1800,7 +1813,7 @@ def pages_per_chapter() -> None:
     ax2.set_ylim(0, cum[-1] * 1.1)
     ax2.tick_params(labelsize=9.5)
     for c, v in zip(nums, cum):
-        if c in (4, 7, 12, 14):
+        if c in (4, 7, 13, 15):
             ax2.annotate(f'{v} pages read', (c, v), textcoords='offset points',
                          xytext=(-6, 12), ha='right', fontsize=9, color=INK)
     ax.set_title(f'{cum[-1]} pages, and where you are after each chapter',

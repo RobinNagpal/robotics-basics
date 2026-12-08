@@ -2,9 +2,10 @@ import { ImageResponse } from 'next/og';
 import { getLibrary } from '@/lib/content';
 import { OG_IMAGE, ORG_NAME, SITE_NAME } from '@/lib/site';
 
-// The picture shown when a link to any page is shared, on a chat app or a
-// social site. It is drawn once at build time and written to the export as
-// out/og.png, and pageMetadata in lib/site.ts names it on every page.
+// The picture shown when a link to the library itself is shared, on a chat app
+// or a social site. It is drawn once at build time and written to the export
+// as out/og.png. pageMetadata in lib/site.ts uses it for the home page; a book
+// and its sections use the book's own picture, from app/og/[image]/route.tsx.
 //
 // It is a route rather than Next's opengraph-image file convention for two
 // reasons. The convention writes a file with no extension, which S3 then

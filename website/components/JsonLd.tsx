@@ -1,4 +1,4 @@
-import { ORG_NAME, ORG_URL, SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/site';
+import { ORG_LOGO, ORG_NAME, ORG_SAME_AS, ORG_URL, SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/site';
 
 // Structured data: a block of JSON, in the schema.org vocabulary, that tells a
 // search engine what a page is in terms it does not have to guess from the
@@ -20,6 +20,8 @@ export const organization: Thing = {
   '@id': `${ORG_URL}/#organization`,
   name: ORG_NAME,
   url: ORG_URL,
+  logo: { '@type': 'ImageObject', url: ORG_LOGO.url, width: ORG_LOGO.width, height: ORG_LOGO.height },
+  sameAs: ORG_SAME_AS,
 };
 
 /** The docs site itself, published by DoDAO. */

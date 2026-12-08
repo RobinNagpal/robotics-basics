@@ -72,8 +72,8 @@ having to guess. The numbers are the reading order, not an alphabetical accident
 4. Fix every link that pointed at a renumbered file. Resolve each link against the
    file's old location, map it to the new one, and re-relativise it from the new
    location. Then run the link check below.
-5. Give the new doc its date in `docs/last-modified.json`, under the rules in
-   [the section on last-modified dates](#last-modified-dates-what-an-edited-page-owes-the-sitemap).
+5. Give the new doc its dates in `docs/page-dates.json`, under the rules in
+   [the section on page dates](#page-dates-what-an-edited-page-owes-the-sitemap).
 
 **Numbers do not need to be contiguous across a rename**, but they must be
 increasing and unique within their folder. Leave a gap rather than renumbering the
@@ -89,7 +89,7 @@ world if the insert is cosmetic.
   `docs/images/one-arm-training/overview/` holds the pictures for
   `docs/03_frameworks/04_one-arm-training/01_overview.md`. This keeps image paths
   stable when a document is renumbered or moved to another book.
-- `docs/last-modified.json` keeps its plain name. It is a record about the
+- `docs/page-dates.json` keeps its plain name. It is a record about the
   documents, not one of them, and the site does not read it as a page.
 
 ## Parts: the books are grouped
@@ -154,7 +154,7 @@ colcon and colcon builds every package it finds.
 3. Add it to a part in `PARTS`, or make a new part.
 4. Give it a drawing in `components/BookGlyph.tsx`, or it falls back to the arm.
 5. Put its code in `code/src/NN_name/`, named the same.
-6. Give every new page its date in `docs/last-modified.json`.
+6. Give every new page its dates in `docs/page-dates.json`.
 7. Run the link check below, then build the site.
 8. Narrate it when you want it narrated, under the rules below. A new book stays
    silent until somebody asks for it by number.
@@ -292,24 +292,26 @@ after the words, so that they can be read before anything is spoken. `--force`
 redoes the work of the stage you asked for, which means it speaks an unchanged
 transcript again rather than trusting the hashes.
 
-## Last-modified dates: what an edited page owes the sitemap
+## Page dates: what an edited page owes the sitemap
 
-`docs/last-modified.json` records the date each page last changed. The site
-uses that date in three places. It goes into `sitemap.xml` as the page's
-`<lastmod>`, which tells a search engine which pages to fetch again. It goes
-into the page's structured data as `dateModified`. And it is shown under the
-page's title as "Updated 8 Dec 2026", because Google asks for the visible date
-and the structured date to be the same.
+`docs/page-dates.json` records two dates for each page: when it was first
+published and when it last changed. The site uses them in three places. The
+date it last changed goes into `sitemap.xml` as the page's `<lastmod>`, which
+tells a search engine which pages to fetch again. Both dates go into the
+page's structured data, as `datePublished` and `dateModified`. And the date it
+last changed is shown under the page's title as "Updated 8 Dec 2026", because
+Google asks for the visible date and the structured date to be the same.
 
 The dates are written by hand rather than read from git. That is a decision,
 and git is not consulted at all.
 
 Each key is the page's address on the site with no slash at either end, which
-is the address with the reading-order numbers stripped:
+is the address with the reading-order numbers stripped. Each page takes one
+line:
 
 ```json
-"perception/camera/basics": "2026-09-28",
-"seeing-the-glasses/the-cell/the-cell": "2026-10-15"
+"perception/camera/basics": { "published": "2026-09-28", "modified": "2026-09-28" },
+"seeing-the-glasses/the-cell/the-cell": { "published": "2026-10-15", "modified": "2026-10-15" }
 ```
 
 A file directly inside a book is a chapter with one section, so its key repeats
@@ -318,24 +320,31 @@ chapter joins the folder and file names with two hyphens, as in
 `frameworks/one-arm-training/case-study--place-glass`. The key is the same
 `<url>` that the narration files use.
 
-**When you change a page, set its date to today in the same commit.** Use the
-form `YYYY-MM-DD`. Change the date when the page's words, pictures, code or
-links change. Google counts all of those as an update. Leave the date alone
-for a change nobody reading the page would notice, such as reflowing lines or
-fixing whitespace. Google uses these dates only while they stay accurate when
-checked against the pages themselves, so a date that moves when the page did not
-costs the whole site its dates.
+**When you change a page, set its `modified` date to today in the same
+commit.** Use the form `YYYY-MM-DD`. Change the date when the page's words,
+pictures, code or links change. Google counts all of those as an update. Leave
+the date alone for a change nobody reading the page would notice, such as
+reflowing lines or fixing whitespace. Google uses these dates only while they
+stay accurate when checked against the pages themselves, so a date that moves
+when the page did not costs the whole site its dates.
 
-When you add a page, add its key with today's date. When you delete a page,
-delete its key. When you move a page to another chapter or book, its address
-changes, so its key changes too: remove the old key and add the new one with
-today's date. Renumbering alone changes no key, because the numbers are not
-part of the address.
+**Never change a `published` date.** It says when the page first appeared,
+and that does not change when the page is edited. Every page that existed on
+8 Dec 2026 was given its `modified` date as its `published` date, because no
+earlier record was kept.
+
+When you add a page, add its key with both dates set to today. When you delete
+a page, delete its key. When you move a page to another chapter or book, its
+address changes, so its key changes too: remove the old key and add the new
+one, keeping the old `published` date and setting `modified` to today.
+Renumbering alone changes no key, because the numbers are not part of the
+address.
 
 The build checks the file against the docs and stops when they disagree. A page
-with no date, a key that matches no page, or a value that is not a date all fail
-`npm run build`, and the error names each one. So a forgotten date stops the
-deploy rather than going unnoticed.
+with no dates, a key that matches no page, a value that is not a date, or a
+`modified` date earlier than its `published` date all fail `npm run build`, and
+the error names each one. So a forgotten date stops the deploy rather than
+going unnoticed.
 
 ## Bringing in work written elsewhere
 

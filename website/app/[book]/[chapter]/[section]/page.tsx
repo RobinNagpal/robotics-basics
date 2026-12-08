@@ -9,7 +9,9 @@ import Toc from '@/components/Toc';
 import ReaderEffects from '@/components/ReaderEffects';
 import MobileNavToggle from '@/components/MobileNavToggle';
 import PageAudio from '@/components/PageAudio';
-import JsonLd, { breadcrumbs, graph, organization } from '@/components/JsonLd';
+import JsonLd, { authorsOf, breadcrumbs, graph, organization } from '@/components/JsonLd';
+import Byline from '@/components/Byline';
+import { AUTHORS } from '@/lib/authors';
 import { SITE_URL, absoluteUrl, bookImage, pageMetadata } from '@/lib/site';
 import { formatDate, pageDatesFor } from '@/lib/pageDates';
 
@@ -62,6 +64,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     path: section.url,
     type: 'article',
     image: bookImage(book),
+    authors: book.authors.map((id) => AUTHORS[id]),
   });
 }
 
@@ -115,7 +118,7 @@ export default async function SectionPage({ params }: Params) {
             wordCount: section.words,
             timeRequired: `PT${section.minutes}M`,
             isAccessibleForFree: true,
-            author: { '@id': organization['@id'] },
+            author: authorsOf(book.authors),
             publisher: { '@id': organization['@id'] },
             isPartOf: { '@id': `${absoluteUrl(book.url)}#book`, '@type': 'Book', name: book.title, url: absoluteUrl(book.url) },
           },
@@ -164,6 +167,7 @@ export default async function SectionPage({ params }: Params) {
           </p>
           <h1>{section.title}</h1>
           <div className="doc-meta">
+            <Byline authors={book.authors} />
             <span>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 <circle cx="12" cy="12" r="9" />

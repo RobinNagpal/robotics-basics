@@ -1,3 +1,4 @@
+import { authorPerson, type AuthorId } from '@/lib/authors';
 import { ORG_LOGO, ORG_NAME, ORG_SAME_AS, ORG_URL, SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/site';
 
 // Structured data: a block of JSON, in the schema.org vocabulary, that tells a
@@ -23,6 +24,14 @@ export const organization: Thing = {
   logo: { '@type': 'ImageObject', url: ORG_LOGO.url, width: ORG_LOGO.width, height: ORG_LOGO.height },
   sameAs: ORG_SAME_AS,
 };
+
+/**
+ * The authors of a book or a page: the book's people, or DoDAO for a book that
+ * names none, so a page is never left without an author.
+ */
+export function authorsOf(ids: AuthorId[]): Thing | Thing[] {
+  return ids.length ? ids.map(authorPerson) : { '@id': organization['@id'] };
+}
 
 /** The docs site itself, published by DoDAO. */
 export const website: Thing = {

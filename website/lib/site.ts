@@ -51,6 +51,8 @@ type PageMeta = {
   path: string;
   type?: 'website' | 'article';
   image?: ShareImage;
+  /** The page's authors, for the author meta tags. Omitted, the layout's DoDAO stays. */
+  authors?: { name: string; url: string }[];
 };
 
 /**
@@ -61,11 +63,12 @@ type PageMeta = {
  * the layout's `openGraph` entirely instead of adding to it. That is why each
  * page gets the whole set from here rather than only the parts that differ.
  */
-export function pageMetadata({ title, description, path, type = 'website', image = OG_IMAGE }: PageMeta): Metadata {
+export function pageMetadata({ title, description, path, type = 'website', image = OG_IMAGE, authors }: PageMeta): Metadata {
   const url = absoluteUrl(path);
   return {
     title,
     description,
+    ...(authors?.length ? { authors } : {}),
     alternates: { canonical: url },
     openGraph: { type, url, title, description, siteName: `${SITE_NAME} by ${ORG_NAME}`, locale: 'en_US', images: [image] },
     twitter: { card: 'summary_large_image', title, description, images: [image.url] },

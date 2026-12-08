@@ -1457,6 +1457,25 @@ html[data-audio-following] .read-dial {
   gap: 6px;
 }
 
+/* The byline is a sentence, so it keeps its spaces instead of being laid out
+   as flex items like the other entries on the meta lines. */
+.doc-meta .byline,
+.book-hero-meta .byline {
+  display: inline;
+}
+
+.byline a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 3px;
+}
+
+.byline a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
 /* sidebar */
 
 .sidebar-book {

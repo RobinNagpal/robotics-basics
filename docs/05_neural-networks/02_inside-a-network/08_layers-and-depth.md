@@ -501,7 +501,7 @@ network starts out at least as good as a shallower one and can only improve from
 there. That is what made stacks of fifty, a hundred and more layers trainable.
 Almost every model in this book is built from blocks of this shape, including the
 transformer block that the chapter [the
-transformer](../06_the-transformer/02_a-transformer-block.md) explains part by
+transformer](../06_the-transformer/04_a-transformer-block.md) explains part by
 part.
 
 This page has now built layers, stacks and blocks, so the pages below take each
@@ -524,7 +524,7 @@ Each page below picks up one idea from this page and explains it in more depth.
   convolution that [fully connected, and what joining everything
   costs](#2-fully-connected-and-what-joining-everything-costs) compared a fully
   connected layer against.
-- [A transformer block](../06_the-transformer/02_a-transformer-block.md) is [the
+- [A transformer block](../06_the-transformer/04_a-transformer-block.md) is [the
   residual block](#5-residual-connections) as it is actually built today, with
   attention inside it.
 - [Normalisation and stability](../04_making-training-work/02_normalisation-and-stability.md)

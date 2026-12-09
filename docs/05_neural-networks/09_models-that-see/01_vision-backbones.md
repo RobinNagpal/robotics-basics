@@ -19,7 +19,7 @@ several sizes rather than one? And what do the numbers that come out of a
 pretrained backbone look like when you measure them?
 
 It is written for a reader who has read
-[attention](../06_the-transformer/01_attention.md), because this page does not
+[attention](../06_the-transformer/03_attention.md), because this page does not
 explain again what a query, a key and a value are. It also assumes [pictures,
 sound and robot
 states](../05_turning-the-world-into-numbers/02_pictures-sound-and-robot-states.md),
@@ -231,7 +231,7 @@ holds a summary of the whole picture in one vector. That is what the classify
 head reads.
 
 With the tokens built, the rest of the model is the stack of blocks described
-in [attention](../06_the-transformer/01_attention.md). The important thing
+in [attention](../06_the-transformer/03_attention.md). The important thing
 about that stack is that it does not change the shape of anything. The picture
 below lists the shape at every stage, from the picture itself down to the final
 scores.
@@ -345,7 +345,7 @@ which an older block did not do. It also replaces the two small 3 by 3 windows
 with a single wide window of 7 by 7 pixels, applied to each channel separately.
 
 Every one of those habits is taken from the transformer block in
-[attention](../06_the-transformer/01_attention.md), and the smooth activation
+[attention](../06_the-transformer/03_attention.md), and the smooth activation
 rule is the Gaussian error linear unit (GELU) from [one
 neuron](../02_inside-a-network/03_one-neuron.md). The result is cheaper than
 the older design, as the next picture shows. Each bar is one block's arithmetic
@@ -460,7 +460,7 @@ holds 16,785,409 numbers and the same count comes to 4,834 megabytes for a
 single picture.
 
 That is why the work on cheaper attention described in [why the transformer
-won](../06_the-transformer/04_why-the-transformer-won.md) matters so much for
+won](../06_the-transformer/06_why-the-transformer-won.md) matters so much for
 vision, where the number of tokens is large by nature.
 
 ---

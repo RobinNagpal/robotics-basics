@@ -284,6 +284,6 @@ up-convolution, and `torch.cat` to join each skip copy to the grown-back feature
 This page closes the convolutional half of the chapter. You have followed a CNN
 layer, made it deep with ResNet, used it to find boxes with YOLO, and used it to
 label pixels with U-Net. Every one of those networks sees through small windows
-that only grow wide after many layers. The next page, [transformers](05_transformers.md),
-explains the other building block, in which every piece of the input looks at every
-other piece from the first layer, and the rest of the chapter uses it to see.
+that only grow wide after many layers. The next page, [RF-DETR](05_rf-detr.md),
+uses the transformer instead, in which every piece of the input looks at every
+other piece from the first layer, and the rest of the chapter builds on it.

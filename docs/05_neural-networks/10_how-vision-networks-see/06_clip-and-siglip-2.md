@@ -1,6 +1,6 @@
 # CLIP and SigLIP 2: pictures and words in one space
 
-The page before this one, [RF-DETR](06_rf-detr.md), built a detector out of a
+The page before this one, [RF-DETR](05_rf-detr.md), built a detector out of a
 transformer. Its object queries each report one object or "nothing", so it gives
 clean boxes with no clean-up step. That detector still has the limit every
 detector in this chapter has had so far. Its last layer has one output for each
@@ -150,7 +150,8 @@ patch's 768 pixel numbers into a feature list, and a position signal says where
 the patch was. This is exactly the [vision
 transformer](../09_models-that-see/01_vision-backbones.md#2-the-vision-transformer-patch-by-patch)
 described earlier. The patches then pass through a stack of transformer blocks,
-the same block as on [transformers](05_transformers.md), with one difference:
+the same block as in [the transformer, step by
+step](../06_the-transformer/02_the-transformer-step-by-step.md), with one difference:
 there is no mask, so every patch may look at every other patch, left or right.
 
 The table below lists the shape of the data after each step of the image tower for
@@ -331,5 +332,5 @@ every image and text pair you pass in.
 
 CLIP and SigLIP 2 can say how well a whole photo fits some words, but they do not
 say where in the photo the thing is. The next page, [Grounding
-DINO](08_grounding-dino.md), asks how a model can take the words you type and draw
+DINO](07_grounding-dino.md), asks how a model can take the words you type and draw
 a box round each matching object.

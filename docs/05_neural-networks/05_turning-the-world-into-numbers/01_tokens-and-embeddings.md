@@ -141,7 +141,7 @@ Single letters have the opposite problem. A letter vocabulary never fails,
 because every word is made of letters that the vocabulary already holds. The
 sequence, though, is more than four times as long: 44 tokens instead of 10.
 Length is expensive for a transformer. The attention step
-described in [Attention](../06_the-transformer/01_attention.md) compares every
+described in [Attention](../06_the-transformer/03_attention.md) compares every
 token with every other token, so doubling the length makes that step about four
 times as much work.
 
@@ -475,7 +475,7 @@ on how far apart the two tokens are, and not on where either of them sits. One
 row at place 0 multiplied with another row at place 3 gives -0.323777. Places 2
 and 5 give the same. So do places 7 and 10, and places 20 and 23. Attention
 calls those two rows the query and the key, and
-[Attention](../06_the-transformer/01_attention.md) explains what each one is
+[Attention](../06_the-transformer/03_attention.md) explains what each one is
 for. Without any turning the
 answer is +0.453112 whatever the gap, because nothing in the numbers mentions
 the places at all.
@@ -598,13 +598,13 @@ directly.
 - [Pictures, sound and robot states](02_pictures-sound-and-robot-states.md) is
   the next page, and it does this same job for photos, depth pictures, point
   clouds, sound and the arm's own readings.
-- [Attention](../06_the-transformer/01_attention.md) is where these tokens are
+- [Attention](../06_the-transformer/03_attention.md) is where these tokens are
   actually used, and where section 5's rotary position embedding is applied.
-- [A transformer block](../06_the-transformer/02_a-transformer-block.md) shows
+- [A transformer block](../06_the-transformer/04_a-transformer-block.md) shows
   how a stack of such blocks turns the looked-up rows into something that
   depends on the sentence.
 - [Training and running a
-  transformer](../06_the-transformer/03_training-and-running-a-transformer.md)
+  transformer](../06_the-transformer/05_training-and-running-a-transformer.md)
   explains next-token prediction, the job that gives the table its numbers.
 - [Reasoning and planning
   models](../../07_lay-of-the-land/04_action-and-policies/02_reasoning-and-planning-models.md)

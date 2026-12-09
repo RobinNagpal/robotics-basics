@@ -1,7 +1,7 @@
 # Why the transformer won
 
 The page before this one, [training and running a
-transformer](03_training-and-running-a-transformer.md), showed what a transformer
+transformer](05_training-and-running-a-transformer.md), showed what a transformer
 is trained to do and what happens when it writes an answer, and it counted the
 costs of both. This page asks the question that should always follow a design:
 why this design rather than the obvious alternative? Almost every model a robot
@@ -121,9 +121,11 @@ other obvious alternative fails for a completely different reason.
 
 The other way to read a sequence is to walk along it from the start, carrying a
 summary of everything seen so far and updating that summary at each position.
-Networks built this way are called recurrent, and they held this job for years,
-so it is worth one section to say exactly why they lost it. They are no longer
-the thing to learn, and the rest of this book does not use them. However, both of
+Networks built this way are called recurrent, and they held this job for years.
+[Recurrent neural networks](01_recurrent-neural-networks.md), the first page of
+this chapter, showed one at work with a tiny example. This section measures, at
+real sizes, exactly why they lost. They are no longer the thing to learn, and the
+rest of this book does not use them. However, both of
 the reasons they lost matter for what comes later on this page.
 
 The first reason is about hardware rather than about accuracy. A recurrent layer

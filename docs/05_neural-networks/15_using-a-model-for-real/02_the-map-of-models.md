@@ -3,7 +3,7 @@
 The page before this one,
 [running and evaluating a model](01_running-and-evaluating-a-model.md), took a trained file
 and made it drive an arm, and then measured whether it worked. This page is the last page
-of the book, so it teaches nothing new. It gathers what the other sixty-eight pages
+of the book, so it teaches nothing new. It gathers what the other sixty-nine pages
 explained into one map, and then it answers the question a reader is left with, which is
 what to reach for when you have a job to do.
 
@@ -14,7 +14,7 @@ that did the explaining, so this page is a set of signposts rather than an accou
 
 The page has one more duty, which is to be honest about the parts that do not work yet.
 Section 5 is the list of what is not solved, written plainly, because a book that spent
-sixty-nine pages explaining how this machinery works owes its reader a clear account of
+seventy pages explaining how this machinery works owes its reader a clear account of
 where the machinery stops. By the end you will be able to say which family a job calls for,
 whether that family fits inside your control loop, and what it would cost to prove that one
 version of it is better than another.
@@ -51,7 +51,7 @@ that skip a row are routed down the right-hand side so that no line crosses a bo
 
 ![Fifteen chapter boxes arranged in ten rows by how deep each chapter sits in the reading order, with pale blue arrows running from each chapter to the chapters that need it](../../images/using-a-model-for-real/the-map-of-models/book-map.svg)
 
-The book is fifteen chapters and sixty-nine pages, and the arrows say which chapters have
+The book is fifteen chapters and seventy pages, and the arrows say which chapters have
 to be read before which.
 
 Read the picture downwards. Chapter 1 asks why some jobs cannot be written as rules, and
@@ -59,7 +59,7 @@ chapter 2 opens a network up. Chapter 3 trains one, and chapter 5 turns pictures
 and joint readings into numbers. The transformer in chapter 6 needs chapter 5 for its
 inputs and chapter 4 for the training tricks that make it work. After the transformer the
 map widens, because models that see, models that use words and models that act all stand on
-the same machinery and can be read in almost any order. Chapter 10, which opens ten
+the same machinery and can be read in almost any order. Chapter 10, which opens nine
 picture networks step by step, from CNNs to DINOv3, hangs off the chapter on models that see, and no
 later chapter needs it. Chapter 14 shows you how to start your own model, and chapter 15,
 where this page sits, needs everything before it.
@@ -68,14 +68,14 @@ The chapters are not all the same size, and it is worth knowing where the pages 
 are. The chart below gives each chapter one bar for its own page count, and the black line
 running across is the running total, so you can read off how far through the book you are.
 
-![A bar chart of pages per chapter, mostly 2 or 4, with 13 in chapter 2, 10 in chapter 10 and 6 in chapters 1 and 14, and a black line showing the running total reaching 69](../../images/using-a-model-for-real/the-map-of-models/pages-per-chapter.svg)
+![A bar chart of pages per chapter, mostly 2 or 4, with 13 in chapter 2, 9 in chapter 10 and 6 in chapters 1, 6 and 14, and a black line showing the running total reaching 70](../../images/using-a-model-for-real/the-map-of-models/pages-per-chapter.svg)
 
-Twenty-five of the sixty-nine pages are the four chapters on how the machinery works, and
-twenty-six are the six chapters on the families built from it.
+Twenty-five of the seventy pages are the four chapters on how the machinery works, and
+twenty-five are the six chapters on the families built from it.
 
 The running total is the more useful line. After chapter 4 you have read 25 pages, and you
-know what a network is and how one is trained. After chapter 7 you have read 35, and you
-know how a model is pretrained and adapted. The remaining 34 pages are the families
+know what a network is and how one is trained. After chapter 7 you have read 37, and you
+know how a model is pretrained and adapted. The remaining 33 pages are the families
 themselves and the two practical chapters at the end. So the first half of the book is
 machinery, and the second half is what the machinery is used for and how to use it.
 

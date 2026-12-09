@@ -1,8 +1,11 @@
 # RF-DETR: a detector with no clean-up step
 
-The page before this one, [transformers](05_transformers.md), explained attention:
+The page before this one, [U-Net](04_u-net.md), closed the four networks built
+from convolutions, which all see through small windows. This page turns to the
+transformer, which [the transformer, step by
+step](../06_the-transformer/02_the-transformer-step-by-step.md) explained with words:
 every token looks at every other token and takes a mix of what they share. This
-page brings that idea back to pictures. It looks at **RF-DETR**, a detector built
+page brings that idea to pictures. It looks at **RF-DETR**, a detector built
 from transformers that finds objects and draws a box round each one, the same job
 as [YOLO](03_yolo.md). The difference is in how it ends. YOLO makes many guesses
 for each object and then deletes the extras. RF-DETR is trained so that it never
@@ -190,6 +193,6 @@ search over every pairing but stays fast with 300 queries. To run the real model
 Roboflow publishes it as the `rfdetr` Python package.
 
 RF-DETR finds objects by name, but only by the names it was trained on. The next
-page, [CLIP and SigLIP 2](07_clip-and-siglip-2.md), asks how a model can link a
+page, [CLIP and SigLIP 2](06_clip-and-siglip-2.md), asks how a model can link a
 picture with any words you type, which is the first step towards a detector whose
 list of names is open.

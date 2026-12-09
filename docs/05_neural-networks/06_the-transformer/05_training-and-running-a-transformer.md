@@ -1,6 +1,6 @@
 # Training and running a transformer
 
-The page before this one, [a transformer block](02_a-transformer-block.md),
+The page before this one, [a transformer block](04_a-transformer-block.md),
 built one block out of a normalisation step, attention, a residual add and a
 feed-forward part. It then stacked those blocks on top of each other to make a
 model. A stack of blocks is only a shape. The numbers inside it mean nothing
@@ -19,8 +19,8 @@ models comes out of that difference. The cost of a long conversation comes from
 it, and so does the reason a reply arrives slowly.
 
 This page is written for a reader who has already read
-[attention](01_attention.md) and [a transformer
-block](02_a-transformer-block.md), so it does not explain attention, queries,
+[attention](03_attention.md) and [a transformer
+block](04_a-transformer-block.md), so it does not explain attention, queries,
 keys, values, heads or the block again. It also assumes that you know what a
 [token](../05_turning-the-world-into-numbers/01_tokens-and-embeddings.md) is and
 what a [loss](../03_how-training-works/01_the-score-of-being-wrong.md) is. By the
@@ -169,7 +169,7 @@ allowed pairs out of 36. The shape matters more than the exact number, because a
 sequence of any length keeps a little over half of its pairs.
 
 The mask is applied after attention has calculated its scores and before the
-softening step that [attention](01_attention.md) describes, where the softening
+softening step that [attention](03_attention.md) describes, where the softening
 step turns a row of scores into weights that add up to 1. That order matters. The
 next picture shows the same six positions before and after the mask is applied.
 
@@ -541,7 +541,7 @@ The wait for one conversation's next token falls from 873 microseconds at one se
 
 ## 7. Where to read next
 
-- [Why the transformer won](04_why-the-transformer-won.md) is the next page, and
+- [Why the transformer won](06_why-the-transformer-won.md) is the next page, and
   it asks what this design does that a convolution and a recurrent network could
   not, and what is being done about the costs counted here.
 - [Self-supervised

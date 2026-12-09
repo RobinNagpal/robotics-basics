@@ -2,7 +2,7 @@
 
 This page explains the **transformer block**, which is the piece that a
 transformer model is built from by stacking many copies of it. The page before
-this one, [attention](01_attention.md), worked out in full how every token
+this one, [attention](03_attention.md), worked out in full how every token
 builds a new vector for itself by mixing the other tokens, and it left you with
 four tokens whose vectors had been mixed once.
 
@@ -26,7 +26,7 @@ the numbers printed at every stage. It then counts what a whole stack of blocks
 holds. It then explains the one common change to the recipe, which is to give a
 block many feed-forward parts and use only two of them for each token.
 
-You should read [attention](01_attention.md) first, because the attention step is
+You should read [attention](03_attention.md) first, because the attention step is
 used here without being explained again. You should also know what a residual
 connection is, from [layers and
 depth](../02_inside-a-network/08_layers-and-depth.md), what normalisation is,
@@ -40,9 +40,9 @@ is real, but the pattern it produces means nothing.
 
 What this page does not cover is how the stack is trained and how it generates
 text, which is [training and running a
-transformer](03_training-and-running-a-transformer.md), and why this arrangement
+transformer](05_training-and-running-a-transformer.md), and why this arrangement
 beat the alternatives, which is [why the transformer
-won](04_why-the-transformer-won.md).
+won](06_why-the-transformer-won.md).
 
 ## Contents
 
@@ -454,13 +454,13 @@ it usually is not.
 ## 7. Where to read next
 
 - [Training and running a
-  transformer](03_training-and-running-a-transformer.md) takes the stack built
+  transformer](05_training-and-running-a-transformer.md) takes the stack built
   here and shows what it is trained to predict, how the mask makes that
   possible, and what makes generation slow.
-- [Why the transformer won](04_why-the-transformer-won.md) compares this block
+- [Why the transformer won](06_why-the-transformer-won.md) compares this block
   with the alternatives it replaced and with the ones now being tried against
   it.
-- [Attention](01_attention.md) is the step inside the block, and is worth
+- [Attention](03_attention.md) is the step inside the block, and is worth
   rereading once the surrounding parts make sense.
 - [Scale, data and compute](../07_pretraining-and-adapting/02_scale-data-and-compute.md)
   turns the parameter counts of section 5 into training costs, memory and

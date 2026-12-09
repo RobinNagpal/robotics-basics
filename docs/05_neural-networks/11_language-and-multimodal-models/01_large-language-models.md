@@ -1,6 +1,6 @@
 # Large language models
 
-The page before this one, [DINOv3](../10_how-vision-networks-see/10_dinov3.md),
+The page before this one, [DINOv3](../10_how-vision-networks-see/09_dinov3.md),
 closed the chapter on how vision networks see. That chapter started with CNNs that
 slide small filters over a grid of pixels, and it ended with transformers that read
 a picture one patch at a time. This page opens a new chapter, and it changes the
@@ -11,9 +11,9 @@ used to read a picture one patch at a time, and it reads a sentence one token at
 time in the same way. So this page asks what that machinery does when it is trained
 on a very large amount of written text.
 
-The chapter on [the transformer](../06_the-transformer/01_attention.md) built the
+The chapter on [the transformer](../06_the-transformer/03_attention.md) built the
 parts of that machinery. [Training and running a
-transformer](../06_the-transformer/03_training-and-running-a-transformer.md) then
+transformer](../06_the-transformer/05_training-and-running-a-transformer.md) then
 showed four things about it. The model is trained to guess the next token. A mask
 stops it from reading the tokens that come after the one it is working on. Stored
 keys and values let it carry on from where it stopped instead of doing its earlier
@@ -604,7 +604,7 @@ matters, count it in your own code.
   and counting failures from section 7 and shows what writing out the working and
   calling a tool actually fix.
 - [Training and running a
-  transformer](../06_the-transformer/03_training-and-running-a-transformer.md) is
+  transformer](../06_the-transformer/05_training-and-running-a-transformer.md) is
   worth rereading after this page, because the key-value cache and the sampling
   rules it describes are what section 6 was measuring.
 - [Reasoning and planning

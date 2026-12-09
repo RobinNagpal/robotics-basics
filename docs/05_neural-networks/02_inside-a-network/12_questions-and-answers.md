@@ -245,7 +245,7 @@ models, which are the other words you will meet in the same sentence.
   is where the size of a network stops being only a cost and starts being a risk.
 - [Tokens and embeddings](../05_turning-the-world-into-numbers/01_tokens-and-embeddings.md)
   deals with the inputs this chapter kept simple, such as text and pictures.
-- [Attention](../06_the-transformer/01_attention.md) begins the architecture that
+- [Attention](../06_the-transformer/03_attention.md) begins the architecture that
   nearly every model in this book is built from.
 - [The map of models](../15_using-a-model-for-real/02_the-map-of-models.md) is the
   overview of which kind of model suits which job.

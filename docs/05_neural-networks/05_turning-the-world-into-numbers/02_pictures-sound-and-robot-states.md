@@ -616,9 +616,11 @@ amount of further training will fix.
 
 ## 7. Where to read next
 
-- [Attention](../06_the-transformer/01_attention.md) is the next page, and it
-  shows what the tokens built on this page and the last one are actually used
-  for.
+- [Recurrent neural networks](../06_the-transformer/01_recurrent-neural-networks.md)
+  is the next page. It shows the network that read sequences of tokens before the
+  transformer, and why it was replaced. [Attention](../06_the-transformer/03_attention.md)
+  then shows what the tokens built on this page and the last one are actually
+  used for.
 - [Vision backbones](../09_models-that-see/01_vision-backbones.md) follows the
   patches of section 2 through a whole vision transformer.
 - [Depth and 3D](../09_models-that-see/04_depth-and-3d.md) takes the depth

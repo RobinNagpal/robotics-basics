@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transformer as a network</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transformer as a network</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../../how-vision-networks-see/shared.css"></head><body>
 <h2 class="sr-only">One tiny transformer block drawn as nodes and arrows: three tokens with two numbers each, attention arrows between tokens, shortcut arrows, and a per-token MLP with shared weights. Click a node to see what feeds it.</h2>
 <svg id="s" width="100%" viewBox="0 0 680 410" role="img"><title>Toy transformer block as nodes and arrows</title><desc>Columns from left to right: embeddings, attention mix, add shortcut, MLP hidden, MLP out, block output. Rows: the tokens The, cat and sat.</desc></svg>
-<script src="../arch.js"></script>
+<script src="../../how-vision-networks-see/arch.js"></script>
 <script>
 {
 const T=['The','cat','sat'],A=[[1],[.4,.6],[.2,.5,.3]];
@@ -34,4 +34,4 @@ layers:[
 {ids:ids('b'),t:'Layer 6: block output',b:'Second shortcut add. A real model stacks this whole block 12 to 100+ times, then a final layer turns the last token into next-word probabilities.'}]});
 }
 </script>
-<script src="../shared.js"></script></body></html>
+<script src="../../how-vision-networks-see/shared.js"></script></body></html>

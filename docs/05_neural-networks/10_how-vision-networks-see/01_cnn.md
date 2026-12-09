@@ -9,9 +9,11 @@ those models, one step at a time, and each page builds on the one before it.
 The first four pages are about convolutional networks. A **CNN** is the basic part.
 **ResNet** is a way to stack many CNN layers without training breaking down.
 **YOLO** uses such a stack to find objects and draw a box round each one. **U-Net**
-uses one to give a label to every single pixel. The next page explains the
-**transformer**, the other building block, in which every piece of the input can
-look at every other piece at once. The last five pages use it. **RF-DETR** is a
+uses one to give a label to every single pixel. The last five pages use the
+**transformer** instead, the other building block, in which every piece of the
+input can look at every other piece at once. [The transformer, step by
+step](../06_the-transformer/02_the-transformer-step-by-step.md) explained it with
+words, and these pages use it on pictures. **RF-DETR** is a
 transformer detector. **CLIP and SigLIP 2** link pictures with words. **Grounding
 DINO** draws boxes round whatever words you type. **SAM 3** cuts out the exact
 outline of everything that matches a phrase. **DINOv3** learns to see from

@@ -1,6 +1,6 @@
 # DINOv3: learning to see without labels
 
-The page before this one, [SAM 3](09_sam-3.md), cut out every object that matched a
+The page before this one, [SAM 3](08_sam-3.md), cut out every object that matched a
 phrase. SAM 3, like every model in the second half of this chapter, starts from a
 **backbone**: a large network that turns a picture into feature maps before any
 head does a job with them. The question left open is where a good backbone comes
@@ -21,8 +21,9 @@ the trick DINOv3 uses was introduced there in [self-distillation: agreeing with 
 slower copy of
 yourself](../07_pretraining-and-adapting/01_self-supervised-pretraining.md#5-self-distillation-agreeing-with-a-slower-copy-of-yourself).
 This page opens that trick up, with the diagrams you can step through. It uses the
-[vision transformer](05_transformers.md) from earlier in this chapter, so a picture
-is cut into patches and every patch looks at every other patch.
+[vision transformer](../09_models-that-see/01_vision-backbones.md#2-the-vision-transformer-patch-by-patch), the transformer
+from [the transformer, step by step](../06_the-transformer/02_the-transformer-step-by-step.md)
+applied to pictures, so a picture is cut into patches and every patch looks at every other patch.
 
 ## Contents
 
@@ -139,8 +140,8 @@ belongs there from the patches around it.
 
 Steps 4 and 5 are the two networks. The student and the teacher are the same
 [vision transformer](../09_models-that-see/01_vision-backbones.md#2-the-vision-transformer-patch-by-patch)
-design, with the same blocks of attention and MLP as in the
-[transformers](05_transformers.md) page. The position of each patch is given by
+design, with the same blocks of attention and MLP as in
+[the transformer, step by step](../06_the-transformer/02_the-transformer-step-by-step.md). The position of each patch is given by
 **RoPE**, short for rotary position encoding, which builds the position into the
 attention step itself. RoPE lets the finished model read pictures of other sizes
 than the ones it was trained on. The largest DINOv3 model is called ViT-7B. It has

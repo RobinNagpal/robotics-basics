@@ -427,7 +427,7 @@ that the slope changes smoothly and gives the training methods something to work
 with everywhere, instead of nothing on one side and a jump in the middle. The
 second reason is that the large models built today train a little more steadily
 with them. Most transformer models, which the chapter [the
-transformer](../06_the-transformer/02_a-transformer-block.md) explains, use GELU
+transformer](../06_the-transformer/04_a-transformer-block.md) explains, use GELU
 or SiLU inside. The rectified linear unit stays common in smaller vision models
 and wherever speed matters most.
 
@@ -557,7 +557,7 @@ anything in the middle worth thinking about.
 - [Normalisation and stability](../04_making-training-work/02_normalisation-and-stability.md)
   deals with the other half of keeping a deep network trainable, which is holding
   the numbers that reach each rule in a sensible range.
-- [A transformer block](../06_the-transformer/02_a-transformer-block.md) is where
+- [A transformer block](../06_the-transformer/04_a-transformer-block.md) is where
   you meet GELU and SiLU again, inside the models most of this book is about.
 
 ---

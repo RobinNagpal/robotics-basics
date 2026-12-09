@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inside a transformer block</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../shared.css"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inside a transformer block</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../../how-vision-networks-see/shared.css"></head><body>
 <h2 class="sr-only">Step-by-step architecture of a GPT-style transformer: tokens, embedding, then a block of layer norm, multi-head attention with query, key and value, a shortcut add, layer norm, MLP and another shortcut add, repeated, then the output layer and softmax.</h2>
 <svg id="s" width="100%" viewBox="0 0 680 670" role="img"><title>Transformer block architecture</title><desc>Main column on the left from input tokens to next-word probabilities; attention internals on the right.</desc></svg>
-<script src="../arch.js"></script>
+<script src="../../how-vision-networks-see/arch.js"></script>
 <script>
 {
 const R=(x,y,w,t,s,c)=>({x,y,w,h:44,t,s,c});
@@ -44,4 +44,4 @@ steps:[
 {on:['soft'],t:'12. Softmax: probabilities for the next token',a:'Softmax turns the last row of scores into probabilities. One token is picked, added to the text, and everything runs again.',b:'mat 62%, floor 18%, sofa 12%, … (teaching numbers).',c:'Training compares this with the real next token and backprop adjusts every weight above, from the embedding table to the output layer.'}]});
 }
 </script>
-<script src="../shared.js"></script></body></html>
+<script src="../../how-vision-networks-see/shared.js"></script></body></html>

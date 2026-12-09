@@ -1,5 +1,8 @@
 # Attention
 
+The page before this one, [the transformer, step by
+step](02_the-transformer-step-by-step.md), showed the whole transformer as diagrams,
+and it named attention as the one step where words use each other's information.
 This page explains **attention**, which is the step that lets every word in a
 sentence take account of the other words. Attention is the central part of the
 transformer, and nearly every model later in this book is built out of
@@ -15,8 +18,7 @@ are for, why several small copies of the step run side by side, and why the
 whole thing becomes expensive when the input gets long.
 
 Two words are used throughout, so they are worth fixing now. A **token** is one
-piece of text, usually a short word or a part of a word, and the page before
-this one, [tokens and
+piece of text, usually a short word or a part of a word, and [tokens and
 embeddings](../05_turning-the-world-into-numbers/01_tokens-and-embeddings.md),
 explains how a sentence is cut into tokens. A **vector** is a list of numbers in
 a fixed order. That page also explains the **embedding table**, which is a large
@@ -47,7 +49,7 @@ This page stops where text generation starts. How a transformer is trained to
 predict the next token, how a mask stops a token from seeing the future, how the
 key-value cache makes generation faster, and how one word is finally chosen all
 belong to [training and running a
-transformer](03_training-and-running-a-transformer.md).
+transformer](05_training-and-running-a-transformer.md).
 
 ## Contents
 
@@ -478,7 +480,7 @@ rectangular grid, and the short sentences are filled out at the end with empty
 places that must not be looked at. A second job is the causal mask, which forbids
 every token from seeing the tokens after it and so makes next-token prediction
 possible; [training and running a
-transformer](03_training-and-running-a-transformer.md) is the page that uses it.
+transformer](05_training-and-running-a-transformer.md) is the page that uses it.
 A third job is to lay out which parts of a mixed input may see which other parts.
 
 The next picture shows that third job. The rows are the four kinds of token that
@@ -545,21 +547,21 @@ the multiply-and-add steps are still done, however, so the time still grows with
 the square, and that is why long inputs stay expensive even on the newest
 hardware. What else is being done about this, including attention that only
 looks at a nearby window and models that replace attention altogether, is the
-subject of [why the transformer won](04_why-the-transformer-won.md).
+subject of [why the transformer won](06_why-the-transformer-won.md).
 
 ---
 
 ## 8. Where to read next
 
-- [A transformer block](02_a-transformer-block.md) puts this attention inside
+- [A transformer block](04_a-transformer-block.md) puts this attention inside
   the piece that is actually stacked, with the normalisation, the residual add
   and the feed-forward part around it, and counts the parameters of a whole
   model.
 - [Training and running a
-  transformer](03_training-and-running-a-transformer.md) uses the mask of
+  transformer](05_training-and-running-a-transformer.md) uses the mask of
   section 6 to build next-token prediction, and explains the key-value cache and
   the choices made when text is generated.
-- [Why the transformer won](04_why-the-transformer-won.md) weighs attention
+- [Why the transformer won](06_why-the-transformer-won.md) weighs attention
   against the alternatives and describes the work being done on the cost of
   section 7.
 - [Vision backbones](../09_models-that-see/01_vision-backbones.md) applies

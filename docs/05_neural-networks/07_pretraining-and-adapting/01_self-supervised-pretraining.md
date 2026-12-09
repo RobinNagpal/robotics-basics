@@ -1,7 +1,7 @@
 # Self-supervised pretraining
 
 The page before this one, [why the transformer
-won](../06_the-transformer/04_why-the-transformer-won.md), ended with a machine
+won](../06_the-transformer/06_why-the-transformer-won.md), ended with a machine
 that can read a very long piece of text and let every part of it look at every
 other part. That machine needs a very large amount of training data. It needs so
 much because it has hundreds of millions or billions of **parameters**, which are
@@ -28,7 +28,7 @@ worth having.
 This page is for a reader who has already met a neuron, a layer, a loss, gradient
 descent and the transformer. It also assumes you have seen next-word prediction
 once already, on the page about [training and running a
-transformer](../06_the-transformer/03_training-and-running-a-transformer.md). By
+transformer](../06_the-transformer/05_training-and-running-a-transformer.md). By
 the end of this page you will understand four families of pretext task, you will
 have seen one of them worked out in full with real numbers, and you will know what
 you are left with when pretraining finishes.
@@ -136,7 +136,7 @@ already met.
 ## 2. Next-word prediction, which you have already met
 
 The page on [training and running a
-transformer](../06_the-transformer/03_training-and-running-a-transformer.md)
+transformer](../06_the-transformer/05_training-and-running-a-transformer.md)
 showed next-token prediction as the way a language model is trained. A **token**
 is a piece of a word, as [tokens and
 embeddings](../05_turning-the-world-into-numbers/01_tokens-and-embeddings.md)

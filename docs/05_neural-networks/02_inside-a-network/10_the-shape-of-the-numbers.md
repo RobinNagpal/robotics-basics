@@ -234,7 +234,7 @@ Where the twelve comes from is the only part of that count which is not obvious.
 of the grids belong to the attention part of the block. The other eight belong to the
 block's middle layer, whose middle is four times the width: a grid of 2,048 by 8,192
 and a grid of 8,192 by 2,048 cover between them the same area as eight grids of 2,048
-by 2,048. [A transformer block](../06_the-transformer/02_a-transformer-block.md) is
+by 2,048. [A transformer block](../06_the-transformer/04_a-transformer-block.md) is
 the page that explains what those grids do. So one grid holds 2,048 x 2,048 =
 4,194,304 weights, one block holds 12 x 4,194,304 = 50,331,648, and 48 blocks hold
 48 x 50,331,648 = 2,415,919,104 parameters. That count is of the grids only. The two

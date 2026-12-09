@@ -27,7 +27,7 @@ sound and robot
 states](../05_turning-the-world-into-numbers/02_pictures-sound-and-robot-states.md),
 which explains how a camera picture and a joint reading become numbers and what an
 action space is. Section 5 also uses the transformer from
-[attention](../06_the-transformer/01_attention.md), but only its shape.
+[attention](../06_the-transformer/03_attention.md), but only its shape.
 
 Every number in the pictures below is worked out and printed by
 `docs/diagrams/models_that_act_1.py`. The arm and the recordings are simulated.
@@ -378,7 +378,7 @@ about fifty demonstrations, and section 2 measured fifty episodes at fifty minut
 of one person's day.
 
 The arrangement is the encoder and decoder pair from [a transformer
-block](../06_the-transformer/02_a-transformer-block.md). Each camera picture first
+block](../06_the-transformer/04_a-transformer-block.md). Each camera picture first
 goes through a small convolutional network called ResNet-18, which is the kind of
 network described in [vision
 backbones](../09_models-that-see/01_vision-backbones.md), and which turns the
@@ -414,7 +414,7 @@ on top of that number.
 
 Where that work goes explains why chunking is nearly free and cameras are not.
 Attention compares every token with every other token, so its cost is the square of
-the number of tokens, as [attention](../06_the-transformer/01_attention.md)
+the number of tokens, as [attention](../06_the-transformer/03_attention.md)
 explains. The next picture counts those comparisons as the number of cameras grows.
 
 ![Four purple bars of token pairs per head per layer, rising from 0.09 million at one camera and 302 tokens to 1.44 million at four cameras and 1202 tokens](../../images/models-that-act/behaviour-cloning-and-action-chunks/act-attention-cost.svg)

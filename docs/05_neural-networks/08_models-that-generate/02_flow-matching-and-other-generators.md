@@ -228,7 +228,7 @@ final when it is written down. Each piece is chosen in the light of the pieces
 that are already written down. This is called **autoregressive generation**. It
 is what a language model does when it writes one token after another, which the
 page on [training and running a
-transformer](../06_the-transformer/03_training-and-running-a-transformer.md)
+transformer](../06_the-transformer/05_training-and-running-a-transformer.md)
 works through in detail.
 
 A waypoint here has two pieces: its forward position and its sideways position.

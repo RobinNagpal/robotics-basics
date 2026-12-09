@@ -456,7 +456,7 @@ layers, as the reach plot above showed. Attention relates every part of a pictur
 every other part in one step, and it also trains better on very large collections of
 pictures. That is why large vision models, and every model that joins pictures with
 language, are now built from transformers. What attention actually computes is worked
-out with real numbers in [attention](../06_the-transformer/01_attention.md).
+out with real numbers in [attention](../06_the-transformer/03_attention.md).
 
 The cost of that change is real. A transformer needs more examples than a
 convolutional network to reach the same accuracy on pictures, because it starts with
@@ -485,7 +485,7 @@ network finds its weights.
   takes [capacity, too little and too much](#3-capacity-too-little-about-right-and-too-much)
   further and says how to tell honestly whether a model has too much
   capacity.
-- [Attention](../06_the-transformer/01_attention.md) is the operation that replaced
+- [Attention](../06_the-transformer/03_attention.md) is the operation that replaced
   the convolution at the top end of vision, worked out with real numbers.
 - [Vision backbones](../09_models-that-see/01_vision-backbones.md) compares
   convolutional and transformer backbones for pictures and says where each still wins.

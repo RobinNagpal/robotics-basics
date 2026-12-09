@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One step of a recurrent network</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="../../how-vision-networks-see/shared.css">
+<style>
+.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+#dots{margin-left:auto;font-size:14px;color:var(--text-secondary);letter-spacing:4px}
+#ttl{font-size:16px;font-weight:500;margin:0 0 4px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:8px 0;border-top:0.5px solid var(--border)}
+.lb{font-size:13px;color:var(--text-secondary)}
+.tx{font-size:15px;line-height:1.6}
+.dim{opacity:.25;transition:opacity .5s}.lit{opacity:1;transition:opacity .5s}
+.mono{font-family:var(--font-mono)}
+@media (max-width:520px){.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media (prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 6;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-12}}}
+</style></head><body>
+<h2 class="sr-only">A recurrent cell reading the word cat: the word is multiplied by Wx, the memory from the word before by Wh, the two are added with a bias, and tanh gives the new memory, which loops back for the next word.</h2>
+<svg id="s" width="100%" viewBox="0 0 680 330" role="img"><title>One step of a recurrent network</title><desc>A recurrent cell reading the word cat: the word is multiplied by Wx, the memory from the word before by Wh, the two are added with a bias, and tanh gives the new memory, which loops back for the next word.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+</svg>
+<div class="ctl">
+<button id="back"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+<button id="next">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+<button id="replay"><i class="ti ti-refresh" aria-hidden="true"></i> Replay</button>
+<span id="dots"></span>
+</div>
+<p id="ttl"></p>
+<div class="row"><span class="lb">What happens</span><span class="tx" id="d1"></span></div>
+<div class="row"><span class="lb">The numbers</span><span class="tx" id="d2"></span></div>
+<script>
+{
+const NS='http://www.w3.org/2000/svg',S=document.getElementById('s');
+const el=(t,a,p,x)=>{const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;(p||S).appendChild(e);return e;};
+const box=(p,x,y,w,h,cls,txt,sub)=>{const g=el('g',{class:cls},p);el('rect',{x,y,width:w,height:h,rx:6,'stroke-width':0.5},g);el('text',{class:'th',x:x+w/2,y:y+(sub?h/2-8:h/2),'text-anchor':'middle','dominant-baseline':'central'},g,txt);if(sub)el('text',{class:'ts',x:x+w/2,y:y+h/2+10,'text-anchor':'middle','dominant-baseline':'central'},g,sub);return g;};
+const arrow=(p,d,cls)=>el('path',{d,class:'arr '+(cls||''),'marker-end':'url(#arrow)'},p);
+const f2=v=>(Math.round(v*100)/100).toFixed(2);
+const vec=a=>'['+a.map(f2).join(', ')+']';
+
+const Wx=[[0.5,-0.3],[0.2,0.8]],Wh=[[0.6,0.1],[-0.4,0.7]],B=[0,0.1];
+const X={The:[1,0],cat:[0,1],sat:[1,1]};
+const mv=(M,v)=>[M[0][0]*v[0]+M[0][1]*v[1],M[1][0]*v[0]+M[1][1]*v[1]];
+const add=(...vs)=>[vs.reduce((a,v)=>a+v[0],0),vs.reduce((a,v)=>a+v[1],0)];
+const step=(h,x)=>{const a=mv(Wx,x),c=mv(Wh,h),z=add(a,c,B);return {a,c,z,h:z.map(Math.tanh)};};
+
+const h1=step([0,0],X.The).h, r=step(h1,X.cat);
+const D=[
+{t:'1. Two things come in',a:'A recurrent network reads one word at a time. At this moment it is reading "cat". Two lists of numbers arrive at the cell: the word itself, and the memory the cell wrote after the word before it, "The". That memory is called the hidden state.',b:'Word "cat": x = [0.00, 1.00]. Memory from "The": h = '+vec(h1)+'.'},
+{t:'2. Weigh the word',a:'The word is multiplied by a weight matrix called Wx. This is the same weighted sum a normal hidden layer does: each output number is a weighted sum of the inputs.',b:'Wx × x = '+vec(r.a)+'. Wx = [[0.5, −0.3], [0.2, 0.8]].'},
+{t:'3. Weigh the memory',a:'The memory is multiplied by a second weight matrix, Wh. This is the part a normal layer does not have: an input that is the cell\'s own output from one step earlier. The loop is what "recurrent" means.',b:'Wh × h = '+vec(r.c)+'. Wh = [[0.6, 0.1], [−0.4, 0.7]].'},
+{t:'4. Add them, with a bias',a:'The two results are added together, and a bias is added, exactly as in one neuron. The word and the memory are now mixed into one list.',b:'z = '+vec(r.a)+' + '+vec(r.c)+' + [0.00, 0.10] = '+vec(r.z)+'.'},
+{t:'5. Squeeze, and pass the memory on',a:'The activation function tanh squeezes each number into the range −1 to 1, so the memory can never grow without limit. The result is the new hidden state. It is passed to the next step, where it meets the word "sat", and it can also feed an output layer.',b:'h = tanh('+vec(r.z)+') = '+vec(r.h)+'.'}];
+const draw=k=>{S.querySelectorAll('g.L').forEach(g=>g.remove());
+const L=el('g',{class:'L'});
+const on=(n)=>k>=n?'lit':'dim';
+const gx=el('g',{class:on(0)},L);box(gx,40,40,150,56,'c-teal','word "cat"','x = [0.00, 1.00]');
+const gh=el('g',{class:on(0)},L);box(gh,40,200,150,56,'c-purple','memory h','from "The": '+vec(h1));
+const ga=el('g',{class:on(1)},L);arrow(ga,'M190 68 L248 68');box(ga,250,40,130,56,'c-teal','× Wx',k>=1?vec(r.a):'');
+const gc=el('g',{class:on(2)},L);arrow(gc,'M190 228 L248 228');box(gc,250,200,130,56,'c-purple','× Wh',k>=2?vec(r.c):'');
+const gz=el('g',{class:on(3)},L);arrow(gz,'M380 68 L430 68 L430 120');arrow(gz,'M380 228 L430 228 L430 176');box(gz,400,122,60,52,'c-gray','+','b');
+el('text',{class:'ts',x:468,y:196},gz,k>=3?'z = '+vec(r.z):'');
+const gt=el('g',{class:on(4)},L);arrow(gt,'M460 148 L508 148');box(gt,510,120,130,56,'c-amber','tanh',k>=4?'h = '+vec(r.h):'');
+arrow(gt,'M575 176 L575 300 L115 300 L115 260','flow');el('text',{class:'ts',x:345,y:316,'text-anchor':'middle'},gt,'the new memory goes back in when the next word, "sat", arrives');
+arrow(gt,'M575 120 L575 70 L620 70');el('text',{class:'ts',x:626,y:70,'dominant-baseline':'central'},gt,'out');
+};
+
+let s=0;const $=id=>document.getElementById(id);
+const show=()=>{draw(s);const d=D[s];$('ttl').textContent=d.t;$('d1').textContent=d.a;$('d2').textContent=d.b;$('dots').textContent=D.map((_,i)=>i===s?'●':'○').join('');$('back').disabled=s===0;$('next').disabled=s===D.length-1;};
+$('next').addEventListener('click',()=>{if(s<D.length-1){s++;show();}});
+$('back').addEventListener('click',()=>{if(s>0){s--;show();}});
+$('replay').addEventListener('click',()=>{s=0;show();});
+show();
+}
+</script>
+<script src="../../how-vision-networks-see/shared.js"></script></body></html>

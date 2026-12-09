@@ -1,6 +1,6 @@
 # Grounding DINO: type a word, get boxes
 
-The page before this one, [CLIP and SigLIP 2](07_clip-and-siglip-2.md), built a
+The page before this one, [CLIP and SigLIP 2](06_clip-and-siglip-2.md), built a
 model that turns a whole picture into one vector and compares it with the vector
 of a caption. That tells you *whether* a picture shows a dog. It does not tell you
 *where* the dog is, because one vector for the whole picture has no places in it.
@@ -83,7 +83,7 @@ only text, so it can be different every time you run the model.
 
 Step 2 is the **image backbone**, a **Swin transformer**. A Swin transformer works
 like a CNN that shrinks the picture step by step, but inside small windows it uses
-[attention](05_transformers.md) instead of fixed filters. It gives feature maps at
+[attention](../06_the-transformer/02_the-transformer-step-by-step.md) instead of fixed filters. It gives feature maps at
 four sizes. The fine maps help with small objects, and the coarse maps help with
 big ones, which is the idea of [features at several
 sizes](../09_models-that-see/01_vision-backbones.md#5-features-at-several-sizes).
@@ -136,7 +136,7 @@ The last section left every image token aware of the prompt. This section,
 step 5 of the architecture diagram, uses that awareness to decide where boxes
 should start.
 
-Like [RF-DETR](06_rf-detr.md), Grounding DINO finds objects with **queries**. A
+Like [RF-DETR](05_rf-detr.md), Grounding DINO finds objects with **queries**. A
 query is a slot that will end up describing at most one object, with a box. A plain
 detector of this kind starts its queries from learned guesses that are the same for
 every picture. Grounding DINO starts them from the picture and the words instead.
@@ -301,5 +301,5 @@ words.
 
 Grounding DINO gives you a box for anything you can name. A robot that has to pick
 something up needs more than a box, though: it needs the exact outline. The next
-page, [SAM 3](09_sam-3.md), keeps the idea of finding objects from words and adds a
+page, [SAM 3](08_sam-3.md), keeps the idea of finding objects from words and adds a
 mask for every object it finds.

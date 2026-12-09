@@ -523,7 +523,7 @@ lengthen the warmup, or to look again at section 4.
 - [Tokens and embeddings](../05_turning-the-world-into-numbers/01_tokens-and-embeddings.md)
   is the next page, and it turns words and pictures into the vectors this page
   has been normalising.
-- [A transformer block](../06_the-transformer/02_a-transformer-block.md) puts
+- [A transformer block](../06_the-transformer/04_a-transformer-block.md) puts
   section 4's pre-norm arrangement together with attention and a feed-forward
   part.
 - [The shape of the numbers](../02_inside-a-network/10_the-shape-of-the-numbers.md)

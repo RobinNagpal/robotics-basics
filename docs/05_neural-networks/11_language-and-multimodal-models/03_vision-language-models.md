@@ -260,7 +260,7 @@ problem is not storage but work, and the next picture measures that.
 Eight cut-up pictures need 421,686,225 attention comparisons, against 4,422,609
 for eight squeezed ones. That is 95 times the work.
 
-[Attention](../06_the-transformer/01_attention.md) explained why this cost grows
+[Attention](../06_the-transformer/03_attention.md) explained why this cost grows
 with the square of the length of the row. Attention compares every token with
 every other token, so twice the tokens means four times the comparisons. This
 curve is that square drawn out. Doubling the detail in a picture multiplies the

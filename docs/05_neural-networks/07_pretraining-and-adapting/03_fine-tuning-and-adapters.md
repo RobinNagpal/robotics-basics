@@ -22,7 +22,7 @@ many examples a fine-tune needs.
 The page assumes you have read the two pages before it, so you know what pretraining
 is, what a frozen backbone is, and what a floating-point operation (FLOP) is. A FLOP
 is one multiplication or one addition of two numbers. The page also assumes you know
-what a [transformer block](../06_the-transformer/02_a-transformer-block.md) holds, and
+what a [transformer block](../06_the-transformer/04_a-transformer-block.md) holds, and
 what an optimiser keeps in memory, from [the training
 loop](../03_how-training-works/04_the-training-loop.md).
 

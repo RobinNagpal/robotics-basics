@@ -159,12 +159,15 @@ fails, and lists the libraries that already provide it.
 **[Robotics: Lay of the Land](docs/07_lay-of-the-land/01_what-goes-into-a-robot-arm-today.md)**
 is a map of what goes into a robot arm today, as of November 2026. Each chapter
 is one area: vision, grasping, action and policies, motion planning and control,
-and touch and force sensing. Each area sorts its models into those in use now,
+touch and force sensing, and handling failures. Each of the first five areas
+sorts its models into those in use now,
 those coming next and those recently replaced, with a table to compare them, and
 gives every model an architecture overview: its layers in the order data flows,
 what is new about it, where it is better or falls short, and how far it is used
 in real products. Vision and action also have pages on the techniques, pipelines
 and tools around the models.
+The last chapter explains how a robot prevents, notices and recovers from
+failures, and the numbers used to measure it.
 
 **[Neural networks and AI models](docs/05_neural-networks/01_what-learning-means/01_how-rules-do-the-work.md)**
 comes before both of them, and it is the one book that explains the machinery

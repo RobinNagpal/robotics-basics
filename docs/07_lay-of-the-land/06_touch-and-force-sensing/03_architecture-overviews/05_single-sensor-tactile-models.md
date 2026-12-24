@@ -93,4 +93,4 @@ These models do a different job, or do it in a very different way:
 
 - [Vision-tactile-language-action (VTLA) models](04_vtla-models.md) (Upcoming). Full policies with touch.
 
-← [Vision-tactile-language-action (VTLA) models](04_vtla-models.md)
+← [Vision-tactile-language-action (VTLA) models](04_vtla-models.md) · [When a robot fails](../../07_handling-failures/01_when-a-robot-fails.md) →

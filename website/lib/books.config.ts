@@ -162,7 +162,7 @@ export const BOOK_INFO: Record<string, BookInfo> = {
     shortTitle: 'Lay of the Land',
     subtitle: 'What goes into a robot arm today',
     description:
-      'A map of the building blocks used in arm-based robotics in 2026, one area per chapter: vision, grasping, action and policies, motion planning and control, and touch and force sensing. Each area sorts its models into those in use now, those coming next and those recently replaced, gives every model an architecture overview, and for vision and policies also covers the techniques, pipelines and tools around them.',
+      'A map of the building blocks used in arm-based robotics in 2026, one area per chapter: vision, grasping, action and policies, motion planning and control, touch and force sensing, and handling failures. Each of the first five areas sorts its models into those in use now, those coming next and those recently replaced, gives every model an architecture overview, and for vision and policies also covers the techniques, pipelines and tools around them. The last chapter explains how a robot prevents, notices and recovers from failures, and the numbers used to measure it.',
     accent: 'rose',
     authors: ['robin'],
   },
@@ -208,6 +208,7 @@ export const CHAPTER_TITLES: Record<string, string> = {
   'action-and-policies': 'Action & Policies',
   'motion-planning-and-control': 'Motion Planning & Control',
   'touch-and-force-sensing': 'Touch & Force Sensing',
+  'handling-failures': 'Handling Failures',
   'what-techniques-are': 'What Techniques Are',
   'geometry-and-cameras': 'Geometry and Cameras',
   'searching-and-matching': 'Searching and Matching',
